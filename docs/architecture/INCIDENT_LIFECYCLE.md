@@ -1,8 +1,8 @@
 # Incident lifecycle
 
-Status: Target design  
-Owner: Engineering  
-Last reviewed: July 16, 2026
+Status: Current implementation through session lifecycle
+Owner: Engineering
+Last reviewed: July 17, 2026
 
 ## States
 
@@ -26,18 +26,24 @@ stateDiagram-v2
     Abandoned --> [*]
 ```
 
-## Phase 1 implementation
+## Phase 3 implementation
 
-The current static preview represents `Briefing` and `Investigating` visually,
-but does not create a durable state machine. The session identifier
-`preview-worker-queue-outage` is a routing fixture, not a persisted session.
+Sessions are durable, user-owned, version-bound, resumable, and constrained by
+the transition matrix. Runtime provisioning remains a Phase 4 concern, so
+entering `provisioning` does not yet create infrastructure.
 
 ## Authority
 
-The future backend must own:
+The backend owns:
 
 - session state;
 - scenario version;
+- lifecycle status and state version;
+- creation and transition timeline;
+- expiration and abandonment;
+
+The future runtime phases add ownership of:
+
 - provisioned runtime identity;
 - action timeline;
 - health assertions;

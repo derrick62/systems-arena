@@ -16,6 +16,7 @@ costly or confusing to rediscover.
 |---|---|---|
 | [ADR-0001](./ADR-0001-FORK-LIVECODE-ARENA.md) | Accepted | Begin Systems Arena as an independent LiveCode Arena fork |
 | [ADR-0002](./ADR-0002-INCREMENTAL-ROUTE-TRANSITION.md) | Accepted | Transition routes before deleting inherited domains |
+| [ADR-0003](./ADR-0003-INCIDENT-LIFECYCLE-AUTHORITY.md) | Accepted | Backend owns lifecycle, uniqueness, and timeline |
 
 ## Template
 

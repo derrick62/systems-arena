@@ -7,7 +7,15 @@ jest.mock("../../services/api", () => ({
 }));
 
 import api from "../../services/api";
-import { getIncidentSession, getScenario, listScenarios, startScenarioSession } from "../../services/scenarioService";
+import {
+  abandonIncidentSession,
+  getIncidentSession,
+  getScenario,
+  listActiveIncidentSessions,
+  listScenarios,
+  startScenarioSession,
+  transitionIncidentSession,
+} from "../../services/scenarioService";
 
 describe("scenarioService", () => {
   beforeEach(() => jest.clearAllMocks());
@@ -34,5 +42,29 @@ describe("scenarioService", () => {
     api.getDeduped.mockResolvedValue({ data: { data: { publicId: "session-1" } } });
     await getIncidentSession("session-1");
     expect(api.getDeduped).toHaveBeenCalledWith("/api/scenarios/sessions/session-1");
+  });
+
+  test("loads resumable sessions", async () => {
+    api.getDeduped.mockResolvedValue({ data: { data: [{ publicId: "session-1" }] } });
+    await listActiveIncidentSessions();
+    expect(api.getDeduped).toHaveBeenCalledWith("/api/scenarios/sessions/active");
+  });
+
+  test("requests a lifecycle transition with an idempotency key", async () => {
+    api.post.mockResolvedValue({ data: { data: { sessionStatus: "provisioning" } } });
+    await transitionIncidentSession("session-1", "provisioning");
+    expect(api.post).toHaveBeenCalledWith(
+      "/api/scenarios/sessions/session-1/transitions",
+      expect.objectContaining({ toStatus: "provisioning", idempotencyKey: expect.stringContaining("transition-provisioning:") }),
+    );
+  });
+
+  test("abandons a session idempotently", async () => {
+    api.post.mockResolvedValue({ data: { data: { sessionStatus: "abandoned" } } });
+    await abandonIncidentSession("session-1", "Stopped");
+    expect(api.post).toHaveBeenCalledWith(
+      "/api/scenarios/sessions/session-1/abandon",
+      expect.objectContaining({ reason: "Stopped", idempotencyKey: expect.stringContaining("abandon:") }),
+    );
   });
 });

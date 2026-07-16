@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Activity, CheckCircle2, FileCode2, Lightbulb, ScrollText, Server, TerminalSquare } from "lucide-react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { getIncidentSession } from "../../services/scenarioService";
+import { abandonIncidentSession, getIncidentSession } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./IncidentWorkspace.css";
 
@@ -15,16 +15,27 @@ const mockLogs = [
 
 const IncidentWorkspace = () => {
   const { sessionId } = useParams();
+  const navigate = useNavigate();
   const [hypothesis, setHypothesis] = useState("");
   const [session, setSession] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    getIncidentSession(sessionId).then((data) => active && setSession(data)).catch(() => {});
+    getIncidentSession(sessionId).then((data) => active && setSession(data)).catch((requestError) => active && setError(requestError.userMessage || "Incident session could not be loaded."));
     return () => { active = false; };
   }, [sessionId]);
 
   const scenario = session?.scenario;
+  const abandon = async () => {
+    if (!window.confirm("Abandon this incident session? This attempt cannot be resumed.")) return;
+    try {
+      await abandonIncidentSession(sessionId, "Learner abandoned the session.");
+      navigate("/scenarios");
+    } catch (requestError) {
+      setError(requestError.userMessage || "Session could not be abandoned.");
+    }
+  };
 
   return (
     <div className="systems-page incident-page">
@@ -83,8 +94,11 @@ WORKER_CONCURRENCY=4`}</code></pre>
         </aside>
       </main>
       <footer className="incident-actionbar">
-        <span><CheckCircle2 size={16} /> Preview workspace — no infrastructure is changed</span>
+        <span><CheckCircle2 size={16} /> {error || "Lifecycle is durable; runtime remains a Phase 4 preview"}</span>
         <div>
+          {session && !["evaluated", "abandoned", "expired", "provision_failed"].includes(session.sessionStatus) && (
+            <button type="button" onClick={abandon}>Abandon session</button>
+          )}
           <button disabled>Apply mitigation</button>
           <button disabled>Run verification</button>
           <button disabled>Submit report</button>

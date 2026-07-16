@@ -1,5 +1,13 @@
 # Changelog
 
+## Systems Arena - Phase 3 incident lifecycle
+
+- Added database-enforced active-session uniqueness and optimistic state versions.
+- Added create-or-reuse session behavior and resumable active-session listing.
+- Added legal, idempotent lifecycle transitions, abandonment, and expiration.
+- Added the durable incident-session event timeline.
+- Added dashboard resume behavior for active sessions.
+
 ## Systems Arena - Phase 2 scenario domain
 
 - Added persisted scenarios, immutable scenario versions, competencies,

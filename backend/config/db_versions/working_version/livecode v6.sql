@@ -352,7 +352,8 @@ INSERT INTO `schema_migrations` (`migration_id`, `checksum`, `execution_ms`, `st
 ('production_v28_grading_migration_reliability.sql', '87140d4c4e26e228736f9cc03b68fc53f0d663286f0d5c54742dc69a3ce0bc8b', 0, 'applied'),
 ('production_v29_admin_role_integrity.sql', '63fbf4c3b97f3980b88e1761ad86420de8f32c834d7bb456131e3b5c0f07bfbd', 0, 'applied'),
 ('production_v30_submission_attempt_integrity.sql', 'fb17aa3b9f0c8f197efa96f6b88fe54b2a6fc1855ad64ecd4bd7543547cc4053', 0, 'applied'),
-('production_v31_scenario_domain.sql', 'adaf8766585655910480da3b8a23fd104b302c4272dd042947e2e1d06b6ae8c8', 0, 'applied');
+('production_v31_scenario_domain.sql', 'adaf8766585655910480da3b8a23fd104b302c4272dd042947e2e1d06b6ae8c8', 0, 'applied'),
+('production_v32_incident_lifecycle.sql', 'bb7bca25de8ea03ec79adbfbd92649a55e3494d4341b9baed6522fe84c7ac2ad', 0, 'applied');
 
 
 -- ============================================
@@ -1039,15 +1040,32 @@ CREATE TABLE IF NOT EXISTS `incident_sessions` (
   `incident_session_id` bigint unsigned NOT NULL AUTO_INCREMENT, `public_id` char(36) NOT NULL,
   `user_id` int NOT NULL, `scenario_id` int unsigned NOT NULL, `scenario_version_id` int unsigned NOT NULL,
   `status` enum('briefing','provisioning','investigating','mitigating','verifying','reporting','evaluating','evaluated','abandoned','expired','provision_failed') NOT NULL DEFAULT 'briefing',
-  `started_at` datetime DEFAULT NULL, `completed_at` datetime DEFAULT NULL, `expires_at` datetime DEFAULT NULL,
+  `state_version` int unsigned NOT NULL DEFAULT 1, `last_transition_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `started_at` datetime DEFAULT NULL, `completed_at` datetime DEFAULT NULL, `abandoned_at` datetime DEFAULT NULL, `expires_at` datetime DEFAULT NULL,
+  `active_marker` tinyint GENERATED ALWAYS AS (case when `status` in ('briefing','provisioning','investigating','mitigating','verifying','reporting','evaluating') then 1 else NULL end) STORED,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`incident_session_id`), UNIQUE KEY `uq_incident_sessions_public_id` (`public_id`),
+  UNIQUE KEY `uq_incident_sessions_active_scenario` (`user_id`,`scenario_id`,`active_marker`),
   KEY `idx_incident_sessions_user_status` (`user_id`,`status`,`updated_at`),
   KEY `idx_incident_sessions_scenario` (`scenario_id`,`scenario_version_id`),
   CONSTRAINT `fk_incident_sessions_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_incident_sessions_scenario` FOREIGN KEY (`scenario_id`) REFERENCES `scenarios` (`scenario_id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_incident_sessions_version` FOREIGN KEY (`scenario_version_id`) REFERENCES `scenario_versions` (`scenario_version_id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `incident_session_events` (
+  `incident_event_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `incident_session_id` bigint unsigned NOT NULL, `event_type` varchar(80) NOT NULL,
+  `from_status` varchar(40) DEFAULT NULL, `to_status` varchar(40) DEFAULT NULL,
+  `actor_type` enum('learner','system','operator') NOT NULL, `actor_user_id` int DEFAULT NULL,
+  `idempotency_key` varchar(100) DEFAULT NULL, `reason` varchar(500) DEFAULT NULL,
+  `metadata` json DEFAULT NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`incident_event_id`),
+  UNIQUE KEY `uq_incident_event_idempotency` (`incident_session_id`,`idempotency_key`),
+  KEY `idx_incident_events_timeline` (`incident_session_id`,`created_at`,`incident_event_id`),
+  CONSTRAINT `fk_incident_events_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_incident_events_actor` FOREIGN KEY (`actor_user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `competencies` (`competency_key`,`name`,`description`) VALUES

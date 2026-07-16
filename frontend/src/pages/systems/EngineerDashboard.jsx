@@ -2,15 +2,17 @@ import React, { useEffect, useState } from "react";
 import { ArrowRight, BookOpenCheck, Clock3, Radar, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { listScenarios } from "../../services/scenarioService";
+import { listActiveIncidentSessions, listScenarios } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./EngineerDashboard.css";
 
 const EngineerDashboard = () => {
   const [scenario, setScenario] = useState(null);
+  const [activeSession, setActiveSession] = useState(null);
   useEffect(() => {
     let active = true;
     listScenarios().then((items) => active && setScenario(items[0] || null)).catch(() => {});
+    listActiveIncidentSessions().then((items) => active && setActiveSession(items[0] || null)).catch(() => {});
     return () => { active = false; };
   }, []);
   return (
@@ -27,15 +29,15 @@ const EngineerDashboard = () => {
             explain the evidence behind your decision.
           </p>
           <div className="engineer-hero-actions">
-            <Link className="systems-button systems-button-primary" to="/scenarios">
-              Explore scenarios <ArrowRight size={16} />
+            <Link className="systems-button systems-button-primary" to={activeSession ? `/incidents/${activeSession.publicId}` : "/scenarios"}>
+              {activeSession ? "Resume active incident" : "Explore scenarios"} <ArrowRight size={16} />
             </Link>
-            <span className="systems-preview-badge">Phase 1 preview</span>
+            <span className="systems-preview-badge">Phase 3 lifecycle</span>
           </div>
         </div>
         <div className="engineer-system-pulse" aria-label="Preview system health">
           <span className="pulse-label">Training system pulse</span>
-          <strong>1 scenario ready for preview</strong>
+          <strong>{activeSession ? "Active incident ready to resume" : "1 scenario ready for preview"}</strong>
           <div className="pulse-row"><span>API intake</span><b className="healthy">Healthy</b></div>
           <div className="pulse-row"><span>Order worker</span><b className="critical">Critical</b></div>
           <div className="pulse-row"><span>Queue depth</span><b className="warning">Rising</b></div>

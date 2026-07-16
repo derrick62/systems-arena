@@ -3,6 +3,9 @@ jest.mock("../../services/scenarioService", () => ({
   getScenario: jest.fn(),
   startSession: jest.fn(),
   getSession: jest.fn(),
+  listActiveSessions: jest.fn(),
+  transitionSession: jest.fn(),
+  abandonSession: jest.fn(),
 }));
 
 const scenarioService = require("../../services/scenarioService");
@@ -49,5 +52,35 @@ describe("scenarioController", () => {
     const next = jest.fn();
     await scenarioController.startSession({ params: { slug: "worker-queue-outage" } }, response(), next);
     expect(next).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 401, errorCode: "AUTH_REQUIRED" }));
+  });
+
+  test("lists the learner's active sessions", async () => {
+    scenarioService.listActiveSessions.mockResolvedValue([{ publicId: "session-1" }]);
+    const res = response();
+    await scenarioController.listActiveSessions({ user: { userId: 42 } }, res, jest.fn());
+    expect(scenarioService.listActiveSessions).toHaveBeenCalledWith(42);
+    expect(res.json).toHaveBeenCalledWith({ success: true, data: [{ publicId: "session-1" }] });
+  });
+
+  test("transitions a session with an idempotency key", async () => {
+    scenarioService.transitionSession.mockResolvedValue({ publicId: "session-1", sessionStatus: "investigating" });
+    const res = response();
+    await scenarioController.transitionSession({
+      params: { publicId: "session-1" }, user: { userId: 42 },
+      body: { toStatus: "investigating", reason: "Runtime ready", idempotencyKey: "transition-123" },
+    }, res, jest.fn());
+    expect(scenarioService.transitionSession).toHaveBeenCalledWith(expect.objectContaining({
+      publicId: "session-1", userId: 42, toStatus: "investigating", idempotencyKey: "transition-123",
+    }));
+  });
+
+  test("abandons a session explicitly", async () => {
+    scenarioService.abandonSession.mockResolvedValue({ publicId: "session-1", sessionStatus: "abandoned" });
+    const res = response();
+    await scenarioController.abandonSession({
+      params: { publicId: "session-1" }, user: { userId: 42 },
+      body: { reason: "Stopping for now", idempotencyKey: "abandon-123" },
+    }, res, jest.fn());
+    expect(scenarioService.abandonSession).toHaveBeenCalledWith(expect.objectContaining({ publicId: "session-1", userId: 42 }));
   });
 });

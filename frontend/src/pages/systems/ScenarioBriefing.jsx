@@ -86,7 +86,7 @@ const ScenarioBriefing = () => {
             </p>
             {error && <p className="briefing-preview-note">{error}</p>}
             <button className="systems-button systems-button-primary" type="button" onClick={startSession} disabled={starting}>
-              {starting ? "Creating session…" : "Start incident session"} <ArrowRight size={16} />
+              {starting ? "Finding active session…" : "Start or resume incident"} <ArrowRight size={16} />
             </button>
           </aside>
         </div>

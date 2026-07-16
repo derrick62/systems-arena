@@ -32,8 +32,8 @@ record a decision when the change is architecturally significant.
 | 0 | Fork baseline | Complete | Independent, verified Systems Arena repository |
 | 1 | Product shell | Complete | Systems Arena routes, navigation, branding, and previews |
 | 2 | Scenario domain foundation | Complete | Persisted scenarios and incident sessions |
-| 3 | Incident-session lifecycle | Next | Authoritative, resumable session state machine |
-| 4 | First scenario runtime | Planned | Real reproducible Worker Queue Outage environment |
+| 3 | Incident-session lifecycle | Complete | Authoritative, resumable session state machine |
+| 4 | First scenario runtime | Next | Real reproducible Worker Queue Outage environment |
 | 5 | Evidence and observability | Planned | Live logs, health, queue state, and system events |
 | 6 | Controlled engineering workspace | Planned | Safe configuration, terminal, query, and service actions |
 | 7 | Investigation notebook | Planned | Recorded hypotheses, evidence, notes, and timeline |
@@ -177,7 +177,7 @@ frontend scenario fixtures with persisted data.
 
 ## Phase 3 — Incident-session lifecycle
 
-Status: Next
+Status: Complete
 
 ### Objective
 
@@ -207,7 +207,7 @@ Implement the backend-authoritative, resumable incident lifecycle.
 
 ## Phase 4 — First scenario runtime
 
-Status: Planned
+Status: Next
 
 ### Objective
 
@@ -714,6 +714,6 @@ Prepare Systems Arena for a defensible public beta.
 
 ## Immediate next action
 
-Begin Phase 3 by defining legal state transitions, active-session reuse,
-idempotent start behavior, resume authorization, expiration, abandonment, and
-the session timeline contract.
+Begin Phase 4 by accepting the runtime-isolation ADR and implementing
+deterministic provisioning, runtime identity, health monitoring, reset,
+teardown, timeout, and cleanup for Worker Queue Outage v1.

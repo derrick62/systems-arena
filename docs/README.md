@@ -35,6 +35,7 @@ implementation remains operational truth until the relevant phase is completed.
 | [Incident lifecycle](./architecture/INCIDENT_LIFECYCLE.md) | Target design | Session states and future authority |
 | [Canonical roadmap](./product/ROADMAP.md) | Active | Phases 0–18, dependencies, deliverables, and exit criteria |
 | [Phase 2 scenario domain](./planning/PHASE_2_SCENARIO_DOMAIN.md) | Current implementation | Persisted scenario versions, competencies, services, and sessions |
+| [Phase 3 incident lifecycle](./planning/PHASE_3_INCIDENT_LIFECYCLE.md) | Current implementation | Idempotent starts, legal transitions, resume, expiration, and timeline |
 
 ## Documentation areas
 
