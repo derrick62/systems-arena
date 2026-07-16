@@ -8,9 +8,14 @@ jest.mock("../../models/scenarioModel", () => ({
   findEventByIdempotencyKey: jest.fn(),
   transitionSession: jest.fn(),
 }));
+jest.mock("../../services/scenarioRuntimeService", () => ({
+  provision: jest.fn(),
+  teardownRuntime: jest.fn(),
+}));
 
 const scenarioModel = require("../../models/scenarioModel");
 const scenarioService = require("../../services/scenarioService");
+const scenarioRuntimeService = require("../../services/scenarioRuntimeService");
 
 describe("scenarioService lifecycle", () => {
   beforeEach(() => jest.clearAllMocks());
@@ -18,7 +23,9 @@ describe("scenarioService lifecycle", () => {
   test("starts or reuses the active scenario session", async () => {
     scenarioModel.findPublishedBySlug.mockResolvedValue({ scenarioId: 3, versionId: 7 });
     scenarioModel.createOrReuseSession.mockResolvedValue({ publicId: "existing", reused: true });
-    await expect(scenarioService.startSession({ slug: "queue", userId: 42 })).resolves.toEqual({ publicId: "existing", reused: true });
+    scenarioModel.findSessionForUser.mockResolvedValue({ incidentSessionId: 9, publicId: "existing", sessionStatus: "investigating" });
+    scenarioRuntimeService.provision.mockResolvedValue({ runtimeIdentity: "runtime-1" });
+    await expect(scenarioService.startSession({ slug: "queue", userId: 42 })).resolves.toEqual(expect.objectContaining({ publicId: "existing", reused: true }));
     expect(scenarioModel.createOrReuseSession).toHaveBeenCalledWith(expect.objectContaining({ userId: 42, scenarioId: 3, versionId: 7 }));
   });
 
@@ -52,7 +59,9 @@ describe("scenarioService lifecycle", () => {
     scenarioModel.findSessionForUser.mockResolvedValueOnce(session).mockResolvedValueOnce({ ...session, sessionStatus: "abandoned" });
     scenarioModel.findEventByIdempotencyKey.mockResolvedValue(null);
     scenarioModel.transitionSession.mockResolvedValue(true);
+    scenarioRuntimeService.teardownRuntime.mockResolvedValue({ destroyed: true });
     await scenarioService.abandonSession({ publicId: "session-1", userId: 42, reason: "Done", idempotencyKey: "abandon-123" });
     expect(scenarioModel.transitionSession).toHaveBeenCalledWith(expect.objectContaining({ toStatus: "abandoned" }));
+    expect(scenarioRuntimeService.teardownRuntime).toHaveBeenCalledWith({ publicId: "session-1", userId: 42 });
   });
 });

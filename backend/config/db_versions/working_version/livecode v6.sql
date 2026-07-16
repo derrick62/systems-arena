@@ -353,7 +353,8 @@ INSERT INTO `schema_migrations` (`migration_id`, `checksum`, `execution_ms`, `st
 ('production_v29_admin_role_integrity.sql', '63fbf4c3b97f3980b88e1761ad86420de8f32c834d7bb456131e3b5c0f07bfbd', 0, 'applied'),
 ('production_v30_submission_attempt_integrity.sql', 'fb17aa3b9f0c8f197efa96f6b88fe54b2a6fc1855ad64ecd4bd7543547cc4053', 0, 'applied'),
 ('production_v31_scenario_domain.sql', 'adaf8766585655910480da3b8a23fd104b302c4272dd042947e2e1d06b6ae8c8', 0, 'applied'),
-('production_v32_incident_lifecycle.sql', 'bb7bca25de8ea03ec79adbfbd92649a55e3494d4341b9baed6522fe84c7ac2ad', 0, 'applied');
+('production_v32_incident_lifecycle.sql', 'bb7bca25de8ea03ec79adbfbd92649a55e3494d4341b9baed6522fe84c7ac2ad', 0, 'applied'),
+('production_v33_scenario_runtime.sql', '5d70349fadc7344aeabd127af3a54756aa46478320d89436f082e04e8533373c', 0, 'applied');
 
 
 -- ============================================
@@ -1066,6 +1067,43 @@ CREATE TABLE IF NOT EXISTS `incident_session_events` (
   KEY `idx_incident_events_timeline` (`incident_session_id`,`created_at`,`incident_event_id`),
   CONSTRAINT `fk_incident_events_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_incident_events_actor` FOREIGN KEY (`actor_user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `scenario_runtimes` (
+  `scenario_runtime_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `incident_session_id` bigint unsigned NOT NULL, `runtime_identity` char(36) NOT NULL,
+  `provider` enum('embedded','container') NOT NULL DEFAULT 'embedded',
+  `status` enum('provisioning','running','resetting','failed','tearing_down','destroyed') NOT NULL DEFAULT 'provisioning',
+  `generation` int unsigned NOT NULL DEFAULT 1, `fault_key` varchar(120) NOT NULL,
+  `fault_config` json NOT NULL, `health_snapshot` json DEFAULT NULL,
+  `provisioned_at` datetime DEFAULT NULL, `last_heartbeat_at` datetime DEFAULT NULL,
+  `teardown_at` datetime DEFAULT NULL, `failure_reason` varchar(500) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`scenario_runtime_id`), UNIQUE KEY `uq_scenario_runtime_session` (`incident_session_id`),
+  UNIQUE KEY `uq_scenario_runtime_identity` (`runtime_identity`),
+  KEY `idx_scenario_runtime_cleanup` (`status`,`last_heartbeat_at`),
+  CONSTRAINT `fk_scenario_runtime_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `scenario_runtime_services` (
+  `runtime_service_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `scenario_runtime_id` bigint unsigned NOT NULL, `service_key` varchar(80) NOT NULL,
+  `service_type` varchar(60) NOT NULL, `health` enum('healthy','degraded','critical','stopped') NOT NULL,
+  `details` json DEFAULT NULL, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`runtime_service_id`), UNIQUE KEY `uq_runtime_service` (`scenario_runtime_id`,`service_key`),
+  CONSTRAINT `fk_runtime_service_runtime` FOREIGN KEY (`scenario_runtime_id`) REFERENCES `scenario_runtimes` (`scenario_runtime_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `scenario_runtime_jobs` (
+  `runtime_job_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `scenario_runtime_id` bigint unsigned NOT NULL, `correlation_id` varchar(100) NOT NULL,
+  `job_type` varchar(80) NOT NULL, `status` enum('queued','processing','completed','failed') NOT NULL DEFAULT 'queued',
+  `payload` json NOT NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`runtime_job_id`), UNIQUE KEY `uq_runtime_job_correlation` (`scenario_runtime_id`,`correlation_id`),
+  KEY `idx_runtime_jobs_queue` (`scenario_runtime_id`,`status`,`created_at`),
+  CONSTRAINT `fk_runtime_job_runtime` FOREIGN KEY (`scenario_runtime_id`) REFERENCES `scenario_runtimes` (`scenario_runtime_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `competencies` (`competency_key`,`name`,`description`) VALUES

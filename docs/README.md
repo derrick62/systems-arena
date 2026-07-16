@@ -36,6 +36,7 @@ implementation remains operational truth until the relevant phase is completed.
 | [Canonical roadmap](./product/ROADMAP.md) | Active | Phases 0–18, dependencies, deliverables, and exit criteria |
 | [Phase 2 scenario domain](./planning/PHASE_2_SCENARIO_DOMAIN.md) | Current implementation | Persisted scenario versions, competencies, services, and sessions |
 | [Phase 3 incident lifecycle](./planning/PHASE_3_INCIDENT_LIFECYCLE.md) | Current implementation | Idempotent starts, legal transitions, resume, expiration, and timeline |
+| [Phase 4 first scenario runtime](./planning/PHASE_4_FIRST_SCENARIO_RUNTIME.md) | Current implementation | Provisioning, isolation, reset, teardown, and cleanup |
 
 ## Documentation areas
 

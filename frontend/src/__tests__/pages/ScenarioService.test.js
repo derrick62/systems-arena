@@ -11,9 +11,11 @@ import {
   abandonIncidentSession,
   getIncidentSession,
   getScenario,
+  getScenarioRuntime,
   listActiveIncidentSessions,
   listScenarios,
   startScenarioSession,
+  resetScenarioRuntime,
   transitionIncidentSession,
 } from "../../services/scenarioService";
 
@@ -66,5 +68,17 @@ describe("scenarioService", () => {
       "/api/scenarios/sessions/session-1/abandon",
       expect.objectContaining({ reason: "Stopped", idempotencyKey: expect.stringContaining("abandon:") }),
     );
+  });
+
+  test("loads the session runtime snapshot", async () => {
+    api.getDeduped.mockResolvedValue({ data: { data: { runtimeIdentity: "runtime-1" } } });
+    await getScenarioRuntime("session-1");
+    expect(api.getDeduped).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/runtime");
+  });
+
+  test("resets the runtime to its deterministic initial state", async () => {
+    api.post.mockResolvedValue({ data: { data: { generation: 2 } } });
+    await resetScenarioRuntime("session-1");
+    expect(api.post).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/runtime/reset");
   });
 });

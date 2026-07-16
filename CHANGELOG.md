@@ -1,5 +1,13 @@
 # Changelog
 
+## Systems Arena - Phase 4 first scenario runtime
+
+- Added deterministic per-session Worker Queue Outage runtime provisioning.
+- Added persisted runtime identity, services, synthetic queue jobs, health, and generations.
+- Added inspection, reset, teardown, timeout cleanup, and provisioning-failure handling.
+- Connected the incident workspace to its owned runtime snapshot.
+- Documented the embedded and future container-provider isolation boundary.
+
 ## Systems Arena - Phase 3 incident lifecycle
 
 - Added database-enforced active-session uniqueness and optimistic state versions.

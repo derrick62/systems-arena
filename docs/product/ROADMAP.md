@@ -33,8 +33,8 @@ record a decision when the change is architecturally significant.
 | 1 | Product shell | Complete | Systems Arena routes, navigation, branding, and previews |
 | 2 | Scenario domain foundation | Complete | Persisted scenarios and incident sessions |
 | 3 | Incident-session lifecycle | Complete | Authoritative, resumable session state machine |
-| 4 | First scenario runtime | Next | Real reproducible Worker Queue Outage environment |
-| 5 | Evidence and observability | Planned | Live logs, health, queue state, and system events |
+| 4 | First scenario runtime | Complete | Reproducible, session-isolated Worker Queue Outage runtime |
+| 5 | Evidence and observability | Next | Live logs, health, queue state, and system events |
 | 6 | Controlled engineering workspace | Planned | Safe configuration, terminal, query, and service actions |
 | 7 | Investigation notebook | Planned | Recorded hypotheses, evidence, notes, and timeline |
 | 8 | Recovery verification | Planned | Observable and hidden assertions prove safe recovery |
@@ -207,7 +207,7 @@ Implement the backend-authoritative, resumable incident lifecycle.
 
 ## Phase 4 — First scenario runtime
 
-Status: Next
+Status: Complete
 
 ### Objective
 

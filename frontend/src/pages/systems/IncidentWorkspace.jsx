@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Activity, CheckCircle2, FileCode2, Lightbulb, ScrollText, Server, TerminalSquare } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { abandonIncidentSession, getIncidentSession } from "../../services/scenarioService";
+import { abandonIncidentSession, getIncidentSession, getScenarioRuntime, resetScenarioRuntime } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./IncidentWorkspace.css";
 
@@ -19,10 +19,14 @@ const IncidentWorkspace = () => {
   const [hypothesis, setHypothesis] = useState("");
   const [session, setSession] = useState(null);
   const [error, setError] = useState("");
+  const [runtime, setRuntime] = useState(null);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getIncidentSession(sessionId).then((data) => active && setSession(data)).catch((requestError) => active && setError(requestError.userMessage || "Incident session could not be loaded."));
+    Promise.all([getIncidentSession(sessionId), getScenarioRuntime(sessionId)])
+      .then(([sessionData, runtimeData]) => { if (active) { setSession(sessionData); setRuntime(runtimeData); } })
+      .catch((requestError) => active && setError(requestError.userMessage || "Incident runtime could not be loaded."));
     return () => { active = false; };
   }, [sessionId]);
 
@@ -36,6 +40,17 @@ const IncidentWorkspace = () => {
       setError(requestError.userMessage || "Session could not be abandoned.");
     }
   };
+  const reset = async () => {
+    setResetting(true);
+    try {
+      setRuntime(await resetScenarioRuntime(sessionId));
+      setError("");
+    } catch (requestError) {
+      setError(requestError.userMessage || "Runtime could not be reset.");
+    } finally {
+      setResetting(false);
+    }
+  };
 
   return (
     <div className="systems-page incident-page">
@@ -43,18 +58,17 @@ const IncidentWorkspace = () => {
       <div className="incident-statusbar">
         <span>{scenario?.severity || "Incident"}</span>
         <strong>{scenario?.title || "Loading incident session…"}</strong>
-        <span className="incident-state">{session?.sessionStatus || "Loading"} · Preview runtime</span>
+        <span className="incident-state">{session?.sessionStatus || "Loading"} · {runtime?.provider || "Loading"} runtime</span>
       </div>
       <main className="incident-grid">
         <aside className="incident-panel incident-system-panel">
           <div className="incident-panel-heading"><Server size={16} /> System</div>
-          <div className="service-row"><span>orders-api</span><b className="service-healthy">Healthy</b></div>
-          <div className="service-row"><span>order-worker</span><b className="service-critical">Critical</b></div>
-          <div className="service-row"><span>redis-primary</span><b className="service-healthy">Healthy</b></div>
-          <div className="service-row"><span>mysql</span><b className="service-healthy">Healthy</b></div>
+          {(runtime?.services || []).map((service) => (
+            <div className="service-row" key={service.key}><span>{service.key}</span><b className={`service-${service.health}`}>{service.health}</b></div>
+          ))}
           <div className="incident-callout">
             <Activity size={16} />
-            <span>Queue depth is rising while API traffic remains stable.</span>
+            <span>Queue depth: {runtime?.queue?.queued ?? "—"} jobs · generation {runtime?.generation ?? "—"}</span>
           </div>
         </aside>
 
@@ -94,11 +108,12 @@ WORKER_CONCURRENCY=4`}</code></pre>
         </aside>
       </main>
       <footer className="incident-actionbar">
-        <span><CheckCircle2 size={16} /> {error || "Lifecycle is durable; runtime remains a Phase 4 preview"}</span>
+        <span><CheckCircle2 size={16} /> {error || `Runtime ${runtime?.runtimeIdentity || "loading"} is isolated to this session`}</span>
         <div>
           {session && !["evaluated", "abandoned", "expired", "provision_failed"].includes(session.sessionStatus) && (
             <button type="button" onClick={abandon}>Abandon session</button>
           )}
+          <button type="button" onClick={reset} disabled={!runtime || resetting}>{resetting ? "Resetting…" : "Reset runtime"}</button>
           <button disabled>Apply mitigation</button>
           <button disabled>Run verification</button>
           <button disabled>Submit report</button>

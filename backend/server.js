@@ -28,6 +28,7 @@ const logger = require("./config/logger");
 const db = require("./config/database");
 const { registerSubmissionQueueEvents } = require("./queues/submissionQueue");
 const healthService = require("./services/healthService");
+const scenarioRuntimeCleanupWorker = require("./workers/scenarioRuntimeCleanupWorker");
 
 const configureSocketAdapter = async (io) => {
   if (!config.realtime.redisAdapterEnabled) return;
@@ -270,6 +271,7 @@ server.listen(PORT, () => {
   roundService.recoverActiveRounds().catch((error) => {
     logger.error({ err: error }, 'Failed to recover persisted Arena rounds');
   });
+  scenarioRuntimeCleanupWorker.start();
 });
 
 // ==============================
@@ -277,6 +279,7 @@ server.listen(PORT, () => {
 // ==============================
 const gracefulShutdown = (signal) => {
   logger.info({ signal }, 'Received shutdown signal, shutting down gracefully');
+  scenarioRuntimeCleanupWorker.stop();
   server.close(async () => {
     logger.info('HTTP server closed');
     // attempt to close DB connections

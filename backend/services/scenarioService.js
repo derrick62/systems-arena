@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const scenarioModel = require("../models/scenarioModel");
+const scenarioRuntimeService = require("./scenarioRuntimeService");
 const { AppError } = require("../middleware/errorHandler");
 
 const TRANSITIONS = Object.freeze({
@@ -22,12 +23,29 @@ const getScenario = async (slug) => {
 
 const startSession = async ({ slug, userId }) => {
   const scenario = await getScenario(slug);
-  return scenarioModel.createOrReuseSession({
+  const started = await scenarioModel.createOrReuseSession({
     publicId: crypto.randomUUID(),
     userId,
     scenarioId: scenario.scenarioId,
     versionId: scenario.versionId,
   });
+  let session = await scenarioModel.findSessionForUser({ publicId: started.publicId, userId });
+  if (session.sessionStatus === "briefing") {
+    await scenarioModel.transitionSession({ session, toStatus: "provisioning", actorType: "system", actorUserId: userId, reason: "Scenario runtime provisioning started.", idempotencyKey: `runtime:provision:${session.publicId}` });
+    session = await scenarioModel.findSessionForUser({ publicId: started.publicId, userId });
+  }
+  try {
+    const runtime = await scenarioRuntimeService.provision(session);
+    if (session.sessionStatus === "provisioning") {
+      await scenarioModel.transitionSession({ session, toStatus: "investigating", actorType: "system", actorUserId: userId, reason: "Scenario runtime is ready.", idempotencyKey: `runtime:ready:${session.publicId}` });
+    }
+    return { ...(await scenarioModel.findSessionForUser({ publicId: started.publicId, userId })), runtime, reused: started.reused };
+  } catch (error) {
+    if (session.sessionStatus === "provisioning") {
+      await scenarioModel.transitionSession({ session, toStatus: "provision_failed", actorType: "system", actorUserId: userId, reason: String(error.message || "Runtime provisioning failed.").slice(0, 500), idempotencyKey: `runtime:failed:${session.publicId}` });
+    }
+    throw new AppError("Scenario runtime could not be provisioned.", 503, "SCENARIO_PROVISION_FAILED");
+  }
 };
 
 const getSession = async ({ publicId, userId }) => {
@@ -64,7 +82,10 @@ const transitionSession = async ({ publicId, userId, toStatus, reason, idempoten
   return { ...(await scenarioModel.findSessionForUser({ publicId, userId })), idempotentReplay: false };
 };
 
-const abandonSession = ({ publicId, userId, reason, idempotencyKey }) =>
-  transitionSession({ publicId, userId, toStatus: "abandoned", reason, idempotencyKey });
+const abandonSession = async ({ publicId, userId, reason, idempotencyKey }) => {
+  const result = await transitionSession({ publicId, userId, toStatus: "abandoned", reason, idempotencyKey });
+  await scenarioRuntimeService.teardownRuntime({ publicId, userId });
+  return result;
+};
 
 module.exports = { TRANSITIONS, listScenarios, getScenario, startSession, getSession, listActiveSessions, transitionSession, abandonSession };

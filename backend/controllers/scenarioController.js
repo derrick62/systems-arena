@@ -1,5 +1,6 @@
 const scenarioService = require("../services/scenarioService");
 const { AppError } = require("../middleware/errorHandler");
+const scenarioRuntimeService = require("../services/scenarioRuntimeService");
 
 const respond = (res, data, status = 200) => res.status(status).json({ success: true, data });
 
@@ -77,5 +78,35 @@ exports.abandonSession = async (req, res, next) => {
     }));
   } catch (error) {
     return next(error instanceof AppError ? error : new AppError("Failed to abandon incident session.", 500, "INCIDENT_ABANDON_FAILED"));
+  }
+};
+
+exports.getRuntime = async (req, res, next) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) throw new AppError("Authentication required.", 401, "AUTH_REQUIRED");
+    return respond(res, await scenarioRuntimeService.getRuntime({ publicId: req.params.publicId, userId }));
+  } catch (error) {
+    return next(error instanceof AppError ? error : new AppError("Failed to load scenario runtime.", 500, "SCENARIO_RUNTIME_READ_FAILED"));
+  }
+};
+
+exports.resetRuntime = async (req, res, next) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) throw new AppError("Authentication required.", 401, "AUTH_REQUIRED");
+    return respond(res, await scenarioRuntimeService.resetRuntime({ publicId: req.params.publicId, userId }));
+  } catch (error) {
+    return next(error instanceof AppError ? error : new AppError("Failed to reset scenario runtime.", 500, "SCENARIO_RUNTIME_RESET_FAILED"));
+  }
+};
+
+exports.teardownRuntime = async (req, res, next) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) throw new AppError("Authentication required.", 401, "AUTH_REQUIRED");
+    return respond(res, await scenarioRuntimeService.teardownRuntime({ publicId: req.params.publicId, userId }));
+  } catch (error) {
+    return next(error instanceof AppError ? error : new AppError("Failed to tear down scenario runtime.", 500, "SCENARIO_RUNTIME_TEARDOWN_FAILED"));
   }
 };

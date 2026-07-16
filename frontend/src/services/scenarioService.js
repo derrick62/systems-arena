@@ -44,3 +44,13 @@ export const abandonIncidentSession = async (publicId, reason = null) => {
   });
   return response.data?.data || null;
 };
+
+export const getScenarioRuntime = async (publicId) => {
+  const response = await api.getDeduped(`/api/scenarios/sessions/${encodeURIComponent(publicId)}/runtime`);
+  return response.data?.data || null;
+};
+
+export const resetScenarioRuntime = async (publicId) => {
+  const response = await api.post(`/api/scenarios/sessions/${encodeURIComponent(publicId)}/runtime/reset`);
+  return response.data?.data || null;
+};
