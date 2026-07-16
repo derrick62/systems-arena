@@ -1,26 +1,42 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, Clock3, Layers3, Radar } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { scenarioPreviews } from "../../data/scenarioPreview";
+import { listScenarios } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./ScenarioCatalog.css";
 
-const ScenarioCatalog = () => (
+const ScenarioCatalog = () => {
+  const [scenarios, setScenarios] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    listScenarios()
+      .then((data) => active && setScenarios(data))
+      .catch((requestError) => active && setError(requestError.userMessage || "Scenarios could not be loaded."))
+      .finally(() => active && setLoading(false));
+    return () => { active = false; };
+  }, []);
+
+  return (
   <div className="systems-page">
     <Header title="Scenarios" />
     <main className="systems-container">
       <p className="systems-eyebrow">Training catalogue</p>
       <h1 className="systems-heading">Choose a system to investigate.</h1>
       <p className="systems-lead">
-        Scenarios are reproducible environments with intentional failures. Phase 1
-        exposes the product flow as a preview; provisioning and evaluation arrive in
-        the scenario-runtime phase.
+        Scenarios are versioned training definitions with intentional failures.
+        Runtime provisioning and evaluation arrive in later phases.
       </p>
 
+      {loading && <div className="systems-card systems-empty" style={{ marginTop: 32 }}>Loading scenarios…</div>}
+      {error && <div className="systems-card systems-empty" style={{ marginTop: 32 }}><h2>Scenario catalogue unavailable</h2><p>{error}</p></div>}
+
       <div className="scenario-catalog-grid">
-        {scenarioPreviews.map((scenario) => (
-          <article className="systems-card scenario-catalog-card" key={scenario.id}>
+        {scenarios.map((scenario) => (
+          <article className="systems-card scenario-catalog-card" key={scenario.slug}>
             <div className="scenario-card-topline">
               <span className="systems-preview-badge">Preview</span>
               <span className="scenario-severity">{scenario.severity}</span>
@@ -34,12 +50,12 @@ const ScenarioCatalog = () => (
             </div>
             <div className="scenario-competencies">
               {scenario.competencies.map((competency) => (
-                <span className="systems-chip" key={competency}>{competency}</span>
+                <span className="systems-chip" key={competency.key}>{competency.name}</span>
               ))}
             </div>
             <Link
               className="systems-button systems-button-primary"
-              to={`/scenarios/${scenario.id}`}
+              to={`/scenarios/${scenario.slug}`}
             >
               View briefing <ArrowRight size={16} />
             </Link>
@@ -48,7 +64,8 @@ const ScenarioCatalog = () => (
       </div>
     </main>
   </div>
-);
+  );
+};
 
 export default ScenarioCatalog;
 

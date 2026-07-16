@@ -1,5 +1,14 @@
 # Changelog
 
+## Systems Arena - Phase 2 scenario domain
+
+- Added persisted scenarios, immutable scenario versions, competencies,
+  services, artifacts, hints, and incident sessions.
+- Added authenticated scenario catalogue, briefing, and session-start APIs.
+- Installed Worker Queue Outage v1 as the first published scenario.
+- Connected the frontend catalogue and briefing to backend scenario data.
+- Starting the scenario now creates a durable briefing-state session.
+
 ## Systems Arena - Phase 1 product shell
 
 - Replaced primary player navigation with Dashboard, Scenarios, and Activity.

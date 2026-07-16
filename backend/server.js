@@ -69,6 +69,7 @@ const executionRoutes = require("./routes/executionRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const legalRoutes = require("./routes/legalRoutes");
+const scenarioRoutes = require("./routes/scenarioRoutes");
 
 // ==============================
 // Import Middleware
@@ -224,6 +225,7 @@ app.use(
     "/api/analytics",
     "/api/dashboard",
     "/api/notifications",
+    "/api/scenarios",
   ],
   authMiddleware,
   requireCurrentLegalAcceptance,
@@ -242,6 +244,7 @@ app.use("/api/practice", practiceRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/scenarios", scenarioRoutes);
 // ==============================
 // 404 HANDLER
 // Catches requests to undefined routes

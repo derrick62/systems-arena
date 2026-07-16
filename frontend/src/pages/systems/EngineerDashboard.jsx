@@ -1,12 +1,19 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, BookOpenCheck, Clock3, Radar, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { workerQueueScenario } from "../../data/scenarioPreview";
+import { listScenarios } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./EngineerDashboard.css";
 
-const EngineerDashboard = () => (
+const EngineerDashboard = () => {
+  const [scenario, setScenario] = useState(null);
+  useEffect(() => {
+    let active = true;
+    listScenarios().then((items) => active && setScenario(items[0] || null)).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  return (
   <div className="systems-page">
     <Header title="Engineer Dashboard" />
     <main className="systems-container">
@@ -39,23 +46,23 @@ const EngineerDashboard = () => (
         <div className="engineer-section-heading">
           <div>
             <p className="systems-eyebrow">Recommended next incident</p>
-            <h2>{workerQueueScenario.title}</h2>
+            <h2>{scenario?.title || "Scenario catalogue"}</h2>
           </div>
-          <Link to={`/scenarios/${workerQueueScenario.id}`}>View briefing <ArrowRight size={15} /></Link>
+          <Link to={scenario ? `/scenarios/${scenario.slug}` : "/scenarios"}>View briefing <ArrowRight size={15} /></Link>
         </div>
         <article className="systems-card recommended-scenario">
           <div>
             <span className="systems-preview-badge">Preview scenario</span>
-            <p>{workerQueueScenario.summary}</p>
+            <p>{scenario?.summary || "Open the catalogue to choose a systems incident."}</p>
             <div className="scenario-meta-row">
-              <span><Radar size={15} /> {workerQueueScenario.severity}</span>
-              <span><Clock3 size={15} /> {workerQueueScenario.estimatedMinutes} minutes</span>
-              <span><Wrench size={15} /> {workerQueueScenario.difficulty}</span>
+              <span><Radar size={15} /> {scenario?.severity || "—"}</span>
+              <span><Clock3 size={15} /> {scenario?.estimatedMinutes || "—"} minutes</span>
+              <span><Wrench size={15} /> {scenario?.difficulty || "—"}</span>
             </div>
           </div>
           <Link
             className="systems-button systems-button-primary"
-            to={`/scenarios/${workerQueueScenario.id}`}
+            to={scenario ? `/scenarios/${scenario.slug}` : "/scenarios"}
           >
             Open incident briefing
           </Link>
@@ -84,7 +91,8 @@ const EngineerDashboard = () => (
       </section>
     </main>
   </div>
-);
+  );
+};
 
 export default EngineerDashboard;
 

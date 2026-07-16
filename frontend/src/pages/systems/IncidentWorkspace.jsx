@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Activity, CheckCircle2, FileCode2, Lightbulb, ScrollText, Server, TerminalSquare } from "lucide-react";
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { workerQueueScenario } from "../../data/scenarioPreview";
+import { getIncidentSession } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./IncidentWorkspace.css";
 
@@ -16,18 +16,23 @@ const mockLogs = [
 const IncidentWorkspace = () => {
   const { sessionId } = useParams();
   const [hypothesis, setHypothesis] = useState("");
+  const [session, setSession] = useState(null);
 
-  if (sessionId !== `preview-${workerQueueScenario.id}`) {
-    return <Navigate to="/scenarios" replace />;
-  }
+  useEffect(() => {
+    let active = true;
+    getIncidentSession(sessionId).then((data) => active && setSession(data)).catch(() => {});
+    return () => { active = false; };
+  }, [sessionId]);
+
+  const scenario = session?.scenario;
 
   return (
     <div className="systems-page incident-page">
       <Header title="Incident Workspace" />
       <div className="incident-statusbar">
-        <span>{workerQueueScenario.severity}</span>
-        <strong>{workerQueueScenario.title}</strong>
-        <span className="incident-state">Investigating · Preview</span>
+        <span>{scenario?.severity || "Incident"}</span>
+        <strong>{scenario?.title || "Loading incident session…"}</strong>
+        <span className="incident-state">{session?.sessionStatus || "Loading"} · Preview runtime</span>
       </div>
       <main className="incident-grid">
         <aside className="incident-panel incident-system-panel">
