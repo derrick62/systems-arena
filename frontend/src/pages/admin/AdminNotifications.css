@@ -1,0 +1,273 @@
+.admin-notifications-page {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-notifications-page *,
+.admin-notifications-page *::before,
+.admin-notifications-page *::after {
+  box-sizing: border-box;
+}
+
+.admin-notifications-page .page-header > div:first-child {
+  min-width: 0;
+}
+
+.admin-notification-header-actions {
+  flex-shrink: 0;
+}
+
+.admin-retention-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.admin-retention-trigger[aria-expanded="true"] {
+  background: var(--product-hover-surface);
+  border-color: var(--product-text-faint);
+}
+
+.admin-retention-trigger svg {
+  flex-shrink: 0;
+}
+
+.admin-retention-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - var(--app-header-height, 56px) - 24px));
+  max-height: min(560px, calc(100dvh - var(--app-header-height, 56px) - 24px));
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  background: var(--product-surface);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+  z-index: 130;
+  animation: adminRetentionIn 0.16s ease-out;
+}
+
+@keyframes adminRetentionIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-retention-popover-header {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.admin-retention-popover-header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-retention-popover-header svg {
+  flex-shrink: 0;
+  color: var(--product-primary);
+}
+
+.admin-retention-popover-header strong {
+  color: var(--product-text);
+  font-size: 0.96rem;
+  line-height: 1.25;
+}
+
+.admin-retention-popover-header span {
+  color: var(--product-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.admin-notification-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.admin-notification-panel {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 920px;
+}
+
+.admin-notification-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.admin-notification-panel-heading svg {
+  color: var(--product-primary);
+  margin-top: 3px;
+}
+
+.admin-notification-panel-heading h2 {
+  margin: 0 0 3px;
+  color: var(--product-text);
+  font-size: 1.05rem;
+}
+
+.admin-notification-panel-heading p {
+  margin: 0;
+  color: var(--product-text-muted);
+  font-size: 0.88rem;
+}
+
+.admin-announcement-form,
+.admin-cleanup-form {
+  gap: 12px;
+}
+
+.admin-cleanup-form label {
+  display: grid;
+  gap: 6px;
+}
+
+.admin-cleanup-form span {
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.admin-announcement-form input,
+.admin-announcement-form select,
+.admin-announcement-form textarea,
+.admin-cleanup-form input {
+  width: 100%;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 9px 10px;
+}
+
+.admin-cleanup-form input:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.24);
+  outline-offset: 2px;
+  border-color: var(--product-primary);
+}
+
+.admin-announcement-form textarea {
+  resize: vertical;
+}
+
+.admin-retention-warning {
+  padding: 9px 10px;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: var(--product-warning-bg);
+  color: #9a3412;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.admin-notification-success {
+  padding: 10px 12px;
+  border: 1px solid var(--product-success-border);
+  border-radius: 8px;
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .admin-notification-panel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-notifications-page .page-header {
+    align-items: stretch;
+  }
+
+  .admin-notification-header-actions {
+    width: 100%;
+  }
+
+  .admin-retention-wrap {
+    width: 100%;
+  }
+
+  .admin-retention-trigger {
+    width: 100%;
+  }
+
+  .admin-retention-popover {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-notification-panel {
+    padding: 14px;
+  }
+
+  .admin-retention-popover {
+    position: fixed;
+    top: calc(var(--app-header-height, 56px) + 8px);
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - var(--app-header-height, 56px) - 24px);
+    max-height: calc(100dvh - var(--app-header-height, 56px) - 24px);
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-notifications-page {
+    gap: 14px;
+  }
+
+  .admin-notifications-page .page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .admin-notifications-page .page-header p {
+    font-size: 0.86rem;
+  }
+
+  .admin-retention-popover,
+  .admin-notification-panel,
+  .admin-retention-warning,
+  .admin-notification-success {
+    border-radius: 7px;
+  }
+
+  .admin-retention-popover {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-retention-popover,
+  .admin-retention-trigger {
+    animation: none;
+    transition: none;
+  }
+}

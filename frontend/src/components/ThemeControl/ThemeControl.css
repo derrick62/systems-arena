@@ -1,0 +1,28 @@
+.theme-control {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:34px; padding:6px 9px; border:1px solid var(--product-border-strong);
+  border-radius:10px; background:var(--product-surface-soft); color:var(--product-text-muted);
+  cursor:pointer; font:inherit; font-size:.78rem; font-weight:800;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.theme-control:hover { border-color:var(--product-primary); background:var(--product-surface); color:var(--product-primary); transform:translateY(-1px); }
+.theme-control:active { transform:translateY(0) scale(.96); }
+.theme-control:focus-visible { outline:2px solid var(--product-primary); outline-offset:2px; box-shadow:0 0 0 4px var(--product-focus-ring); }
+.theme-control.is-compact { width:34px; padding:0; }
+.app-header .theme-control,.admin-topbar .theme-control {
+  border-color:var(--app-chrome-control-border,var(--admin-chrome-control-border,var(--product-border-strong)));
+  background:var(--app-chrome-control-bg,var(--admin-chrome-control-bg,var(--product-surface-soft)));
+  color:var(--app-chrome-text,var(--admin-chrome-text,var(--product-text)));
+}
+.app-header .theme-control:hover,.admin-topbar .theme-control:hover {
+  border-color:var(--app-chrome-control-border-hover,var(--admin-chrome-accent,var(--product-info-border)));
+  background:var(--app-chrome-control-hover,var(--admin-chrome-control-hover,var(--product-hover-surface)));
+  color:var(--app-chrome-text-strong,var(--admin-chrome-text-strong,var(--product-text)));
+}
+.app-header .theme-control:focus-visible,.admin-topbar .theme-control:focus-visible {
+  outline-color:var(--app-chrome-accent,var(--admin-chrome-accent,var(--product-primary)));
+  box-shadow:0 0 0 4px var(--product-focus-ring);
+}
+@media (max-width:380px) { .app-header .theme-control.is-compact,.admin-topbar .theme-control.is-compact { width:30px; min-height:30px; } }
+@media (prefers-reduced-motion:reduce) { .theme-control { transition:none; } }
+@media (forced-colors:active) { .theme-control { border:1px solid ButtonText; } }

@@ -1,0 +1,12 @@
+{
+  "name": "systems-arena-cpp-runner-service",
+  "version": "0.1.0",
+  "description": "Inherited isolated C++ runner service for Systems Arena",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/runner/compile.js && node --check src/runner/execute.js && node --check src/runner/filesystem.js && node --check src/runner/harnessAdapter.js && node --check src/runner/normalize.js && node --check ../shared/execution/cppFunctionHarness.js && node --check ../shared/execution/normalize.js"
+  },
+  "license": "ISC"
+}

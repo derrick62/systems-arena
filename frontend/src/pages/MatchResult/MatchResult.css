@@ -1,0 +1,399 @@
+/**
+ * MatchResult.css - Match Outcome Page Styles
+ * -------------------------------------------
+ * Celebration/defeat screen with animations.
+ */
+
+/* ============================================
+   Page Layout
+   ============================================ */
+
+.result-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    transition: background 0.5s ease;
+}
+
+.bg-won {
+    background: linear-gradient(135deg, var(--product-success-bg) 0%, var(--product-surface) 100%);
+}
+
+.bg-lost {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+.bg-draw {
+    background: linear-gradient(135deg, var(--product-warning-bg) 0%, var(--product-surface) 100%);
+}
+
+/* ============================================
+   Result Card
+   ============================================ */
+
+.result-shell {
+    display: grid;
+    grid-template-columns: minmax(280px, 390px) minmax(0, 560px);
+    gap: 14px;
+    align-items: stretch;
+    width: min(100%, 980px);
+}
+
+.result-card {
+    background: var(--product-surface);
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid var(--product-border);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    width: 100%;
+    animation: result-card-enter 0.5s ease-out;
+}
+
+.result-outcome-card {
+    text-align: center;
+}
+
+.result-reflection-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+@keyframes result-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================
+   Emoji
+   ============================================ */
+
+.result-icon {
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    background: var(--product-surface-soft);
+    animation: result-icon-pop 0.6s ease-out 0.2s both;
+}
+
+.result-kicker {
+    display: block;
+    color: var(--product-text-muted);
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+@keyframes result-icon-pop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   Title
+   ============================================ */
+
+.result-title {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.result-won { color: #16a34a; }
+.result-lost { color: #dc2626; }
+.result-draw { color: #d2991d; }
+
+/* ============================================
+   Message
+   ============================================ */
+
+.result-message {
+    color: #6b7280;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin: 0 0 18px 0;
+}
+
+/* ============================================
+   Divider
+   ============================================ */
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.result-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+.reflection-heading h2 {
+    margin: 0 0 6px;
+    color: var(--product-text);
+    font-size: 1.18rem;
+}
+
+.reflection-heading p {
+    margin: 0;
+    color: var(--product-text-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.reflection-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.reflection-stats span {
+    display: grid;
+    gap: 2px;
+    padding: 10px;
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    background: var(--product-surface-soft);
+    color: var(--product-text-muted);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.reflection-stats b {
+    color: var(--product-text);
+    font-size: 1.2rem;
+}
+
+.reflection-next-step,
+.reflection-transfer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid var(--product-info-border);
+    background: var(--product-selected-surface);
+    color: var(--product-info-text);
+}
+
+.reflection-status {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--product-border);
+    background: var(--product-surface-soft);
+    color: var(--product-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.reflection-status-warning {
+    border-color: var(--product-warning-border);
+    background: var(--product-warning-bg);
+    color: var(--product-warning-text);
+}
+
+.reflection-next-step strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #1e3a8a;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+.reflection-next-step span,
+.reflection-transfer span {
+    color: var(--product-info-text);
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+.round-review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.round-review-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--product-border);
+    background: var(--product-surface);
+}
+
+.round-review-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--product-hover-surface);
+    color: var(--product-text-muted);
+}
+
+.round-won .round-review-icon {
+    background: var(--product-success-bg);
+    color: var(--product-success-text);
+}
+
+.round-lost .round-review-icon,
+.round-missed .round-review-icon {
+    background: var(--product-error-bg);
+    color: var(--product-error-text);
+}
+
+.round-review-item strong {
+    display: block;
+    color: var(--product-text);
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+}
+
+.round-review-item small {
+    display: block;
+    margin-top: 2px;
+    color: var(--product-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.round-review-outcome {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--product-surface-soft);
+    color: var(--product-text-muted);
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.round-review-empty {
+    margin: 0;
+    color: var(--product-text-faint);
+    font-size: 0.86rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+/* Tablet — collapse side-by-side cards to a single column */
+@media (max-width: 768px) {
+    .result-shell {
+        grid-template-columns: 1fr;
+        width: min(100%, 560px);
+    }
+
+    .result-card {
+        padding: 20px;
+    }
+
+    .reflection-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .result-page {
+        align-items: start;
+        padding: 14px 10px;
+    }
+
+    .result-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .result-card {
+        padding: 18px;
+    }
+
+    .result-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .result-title {
+        font-size: 1.8rem;
+    }
+
+    .reflection-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .round-review-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    /* Stack the outcome chip below the problem name */
+    .round-review-outcome {
+        grid-column: 2;
+        width: fit-content;
+    }
+}
+
+/* Very small phones — iPhone SE, Galaxy A series */
+@media (max-width: 380px) {
+    .result-page {
+        padding: 10px 8px;
+    }
+
+    .result-card {
+        padding: 14px 12px;
+        border-radius: 8px;
+    }
+
+    .result-title {
+        font-size: 1.55rem;
+    }
+
+    .result-message {
+        font-size: 0.9rem;
+    }
+
+    .reflection-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reflection-stats b {
+        font-size: 1.05rem;
+    }
+
+    .result-actions .btn {
+        padding: 10px 12px;
+        font-size: 0.92rem;
+    }
+}
+

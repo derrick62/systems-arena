@@ -1,0 +1,109 @@
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 2px 0;
+}
+
+.admin-pagination-copy {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.admin-pagination-copy span {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.admin-pagination-copy strong {
+  color: var(--product-text);
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.admin-pagination-copy small {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.admin-pagination-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-page-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 7px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.admin-page-btn:hover,
+.admin-page-btn:focus-visible {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+  transform: translateY(-1px);
+}
+
+.admin-page-btn-primary {
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+}
+
+.admin-page-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  transform: none;
+}
+
+.admin-page-index {
+  min-width: 62px;
+  color: var(--product-text);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .admin-pagination {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .admin-pagination-copy {
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .admin-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .admin-page-index {
+    flex: 1;
+  }
+}

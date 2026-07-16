@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Left Sword Blade -->
+  <g transform="translate(20, 6) rotate(-35, 12, 26)">
+    <polygon points="10,0 8,28 6,28 6,0" fill="#cbd5e1"/>
+    <polygon points="12,0 10,28 9,28 10,0" fill="#e2e8f0"/>
+    <polygon points="10,0 9,10 8,28 10,28" fill="#f1f5f9" opacity="0.5"/>
+  </g>
+  
+  <!-- Left Sword Handle -->
+  <g transform="translate(20, 6) rotate(-35, 12, 26)">
+    <rect x="5" y="28" width="10" height="2" rx="1" fill="#fbbf24"/>
+    <rect x="7" y="32" width="6" height="14" rx="2" fill="#d97706"/>
+    <circle cx="10" cy="48" r="3" fill="#f59e0b"/>
+  </g>
+
+  <!-- Right Sword Blade -->
+  <g transform="translate(44, 6) rotate(35, -12, 26)">
+    <polygon points="10,0 8,28 6,28 6,0" fill="#cbd5e1"/>
+    <polygon points="12,0 10,28 9,28 10,0" fill="#e2e8f0"/>
+    <polygon points="10,0 9,10 8,28 10,28" fill="#f1f5f9" opacity="0.5"/>
+  </g>
+  
+  <!-- Right Sword Handle -->
+  <g transform="translate(44, 6) rotate(35, -12, 26)">
+    <rect x="5" y="28" width="10" height="2" rx="1" fill="#fbbf24"/>
+    <rect x="7" y="32" width="6" height="14" rx="2" fill="#d97706"/>
+    <circle cx="10" cy="48" r="3" fill="#f59e0b"/>
+  </g>
+
+  <!-- Sparkle in center where swords cross -->
+  <circle cx="32" cy="28" r="3" fill="#fbbf24"/>
+  <circle cx="32" cy="28" r="5" fill="#fbbf24" opacity="0.3"/>
+</svg>

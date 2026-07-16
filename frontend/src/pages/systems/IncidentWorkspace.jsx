@@ -1,0 +1,93 @@
+import React, { useState } from "react";
+import { Activity, CheckCircle2, FileCode2, Lightbulb, ScrollText, Server, TerminalSquare } from "lucide-react";
+import { Navigate, useParams } from "react-router-dom";
+import Header from "../../components/Header/Header";
+import { workerQueueScenario } from "../../data/scenarioPreview";
+import "./SystemsShell.css";
+import "./IncidentWorkspace.css";
+
+const mockLogs = [
+  "21:14:02 api     INFO  POST /orders 201 order_id=1842",
+  "21:14:04 worker  ERROR Redis connection refused host=redis-primary port=6380",
+  "21:14:09 worker  WARN  retrying connection attempt=6 delay_ms=5000",
+  "21:14:12 queue   WARN  pending_jobs=247 oldest_job_seconds=731",
+];
+
+const IncidentWorkspace = () => {
+  const { sessionId } = useParams();
+  const [hypothesis, setHypothesis] = useState("");
+
+  if (sessionId !== `preview-${workerQueueScenario.id}`) {
+    return <Navigate to="/scenarios" replace />;
+  }
+
+  return (
+    <div className="systems-page incident-page">
+      <Header title="Incident Workspace" />
+      <div className="incident-statusbar">
+        <span>{workerQueueScenario.severity}</span>
+        <strong>{workerQueueScenario.title}</strong>
+        <span className="incident-state">Investigating · Preview</span>
+      </div>
+      <main className="incident-grid">
+        <aside className="incident-panel incident-system-panel">
+          <div className="incident-panel-heading"><Server size={16} /> System</div>
+          <div className="service-row"><span>orders-api</span><b className="service-healthy">Healthy</b></div>
+          <div className="service-row"><span>order-worker</span><b className="service-critical">Critical</b></div>
+          <div className="service-row"><span>redis-primary</span><b className="service-healthy">Healthy</b></div>
+          <div className="service-row"><span>mysql</span><b className="service-healthy">Healthy</b></div>
+          <div className="incident-callout">
+            <Activity size={16} />
+            <span>Queue depth is rising while API traffic remains stable.</span>
+          </div>
+        </aside>
+
+        <section className="incident-panel incident-main-panel">
+          <div className="incident-tabs">
+            <button className="active"><FileCode2 size={15} /> Configuration</button>
+            <button disabled><TerminalSquare size={15} /> Terminal</button>
+          </div>
+          <pre className="incident-code"><code>{`# order-worker.env
+QUEUE_REDIS_HOST=redis-primary
+QUEUE_REDIS_PORT=6380
+QUEUE_NAME=order-processing
+WORKER_CONCURRENCY=4`}</code></pre>
+          <div className="incident-preview-lock">
+            Controlled editing and terminal actions will be enabled by the scenario runtime.
+          </div>
+          <div className="incident-notebook">
+            <label htmlFor="incident-hypothesis"><Lightbulb size={16} /> Working hypothesis</label>
+            <textarea
+              id="incident-hypothesis"
+              value={hypothesis}
+              onChange={(event) => setHypothesis(event.target.value)}
+              placeholder="Record what you think is failing and which evidence supports it..."
+            />
+          </div>
+        </section>
+
+        <aside className="incident-panel incident-evidence-panel">
+          <div className="incident-panel-heading"><ScrollText size={16} /> Evidence</div>
+          <div className="incident-log-viewer">
+            {mockLogs.map((line) => <code key={line}>{line}</code>)}
+          </div>
+          <div className="incident-evidence-summary">
+            <strong>Recent change</strong>
+            <p>Worker Redis configuration updated 18 minutes ago.</p>
+          </div>
+        </aside>
+      </main>
+      <footer className="incident-actionbar">
+        <span><CheckCircle2 size={16} /> Preview workspace — no infrastructure is changed</span>
+        <div>
+          <button disabled>Apply mitigation</button>
+          <button disabled>Run verification</button>
+          <button disabled>Submit report</button>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default IncidentWorkspace;
+

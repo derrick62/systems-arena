@@ -1,0 +1,109 @@
+/**
+ * ErrorMessage.css - Error Display Component Styles
+ * --------------------------------------------------
+ * Consistent styling for error, warning, success, and info messages.
+ */
+
+/* ============================================
+   Base
+   ============================================ */
+
+.error-message-component {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    animation: error-slide-in 0.3s ease-out;
+}
+
+.error-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.error-text {
+    flex: 1;
+}
+
+.error-dismiss {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.error-dismiss:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   Types (Colors)
+   ============================================ */
+
+.error-error {
+    background: var(--product-error-bg);
+    border: 1px solid var(--product-error-border);
+    color: var(--product-error-text);
+}
+
+.error-warning {
+    background: var(--product-warning-bg); border: 1px solid var(--product-warning-border); color: var(--product-warning-text);
+}
+
+.error-success {
+    background: var(--product-success-bg); border: 1px solid var(--product-success-border); color: var(--product-success-text);
+}
+
+.error-info {
+    background: var(--product-info-bg); border: 1px solid var(--product-info-border); color: var(--product-info-text);
+}
+
+/* ============================================
+   Variants
+   ============================================ */
+
+/* Full-width banner with dismiss */
+.error-banner {
+    margin-bottom: 16px;
+}
+
+/* Compact inline message */
+.error-inline {
+    display: inline-flex;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    margin: 4px 0;
+}
+
+/* Floating toast notification */
+.error-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 400px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   Animation
+   ============================================ */
+
+@keyframes error-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

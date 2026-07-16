@@ -1,0 +1,211 @@
+.admin-editor-page h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--product-text);
+}
+
+.editor-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.editor-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--product-text-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.admin-edit-form {
+  background: var(--product-surface);
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 18px;
+  align-items: start;
+}
+
+.admin-edit-form .form-input {
+  width: 100%;
+}
+
+.editor-form-section {
+  padding: 18px;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.editor-section-heading {
+  margin-bottom: 14px;
+}
+
+.editor-section-heading h2 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 1rem;
+}
+
+.editor-section-heading p {
+  margin: 4px 0 0;
+  color: var(--product-text-muted);
+  font-size: 0.84rem;
+}
+
+.editor-success {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--product-success-border);
+  border-radius: 8px;
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #b42318;
+  font-size: 0.78rem;
+}
+
+.input-error {
+  border-color: #f04438 !important;
+}
+
+.editor-sticky-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--product-surface);
+  border-top: 1px solid var(--product-border);
+}
+
+.editor-readiness-panel {
+  position: sticky;
+  top: 18px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.editor-readiness-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.editor-readiness-score span {
+  color: var(--product-text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.editor-readiness-score strong {
+  color: var(--product-text);
+  font-size: 1.3rem;
+}
+
+.editor-readiness-context {
+  margin-top: 4px;
+  color: var(--product-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.editor-readiness-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+  margin: 12px 0 14px;
+}
+
+.editor-readiness-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--product-success), var(--product-primary));
+}
+
+.editor-readiness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-readiness-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--product-text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.editor-readiness-check span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--product-hover-surface);
+  color: var(--product-text-faint);
+  font-size: 0.78rem;
+  flex: 0 0 auto;
+}
+
+.editor-readiness-check.is-done {
+  color: var(--product-success-text);
+}
+
+.editor-readiness-check.is-done span {
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+}
+
+@media (max-width: 980px) {
+  .admin-editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-readiness-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .editor-page-header,
+  .editor-sticky-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-edit-form .form-row {
+    flex-direction: column;
+  }
+
+  .editor-form-section {
+    padding: 14px;
+  }
+}

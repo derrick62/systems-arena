@@ -1,0 +1,863 @@
+.notifications-page {
+  --notif-bg: var(--product-page-bg);
+  --notif-surface: var(--product-surface);
+  --notif-surface-soft: var(--product-surface-soft);
+  --notif-border: var(--product-border);
+  --notif-border-strong: var(--product-border-strong);
+  --notif-text: var(--product-text);
+  --notif-muted: var(--product-text-muted);
+  --notif-faint: var(--product-text-faint);
+  --notif-primary: var(--product-primary);
+  --notif-primary-dark: var(--product-primary-hover);
+  --notif-primary-soft: var(--product-primary-soft);
+  --notif-primary-soft-hover: #dbeafe;
+  --notif-radius: var(--product-radius-panel);
+  --notif-radius-sm: var(--product-radius-card);
+  --notif-shadow: var(--product-shadow-sm);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--app-header-height, 56px);
+  background: var(--notif-bg);
+  overflow-x: hidden;
+}
+
+.notifications-page *,
+.notifications-page *::before,
+.notifications-page *::after {
+  box-sizing: border-box;
+}
+
+/* ── Shell ───────────────────────────────────────────────────── */
+
+.notifications-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 16px 42px;
+}
+
+/* ── Page heading ────────────────────────────────────────────── */
+
+.notifications-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.notifications-heading>div:first-child {
+  min-width: 0;
+}
+
+.notifications-kicker {
+  display: block;
+  color: var(--notif-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.notifications-heading h1 {
+  margin: 3px 0;
+  color: var(--notif-text);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.notifications-heading p {
+  margin: 0;
+  color: var(--notif-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* ── Heading actions ─────────────────────────────────────────── */
+
+.notifications-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.notifications-heading-actions>button,
+.notif-prefs-trigger,
+.notification-save-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--notif-border-strong);
+  border-radius: var(--notif-radius-sm);
+  background: var(--notif-surface);
+  color: var(--product-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.notifications-heading-actions>button:hover:not(:disabled),
+.notifications-heading-actions>button:focus-visible:not(:disabled),
+.notif-prefs-trigger:hover:not(:disabled),
+.notif-prefs-trigger:focus-visible:not(:disabled) {
+  outline: none;
+  background: var(--notif-surface-soft);
+  border-color: var(--notif-faint);
+}
+
+.notifications-heading-actions>button:active:not(:disabled),
+.notif-prefs-trigger:active:not(:disabled),
+.notification-save-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.notifications-heading-actions svg,
+.notification-save-btn svg {
+  flex-shrink: 0;
+}
+
+.notifications-heading-actions>button:disabled,
+.notif-prefs-trigger:disabled,
+.notification-save-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Preferences popover ─────────────────────────────────────── */
+
+.notif-prefs-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.notif-prefs-trigger {
+  width: 100%;
+}
+
+.notif-prefs-trigger[aria-expanded="true"] {
+  background: var(--notif-surface-soft);
+  border-color: var(--notif-faint);
+}
+
+.notif-prefs-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(520px, calc(100vh - var(--app-header-height, 56px) - 24px));
+  max-height: min(520px, calc(100dvh - var(--app-header-height, 56px) - 24px));
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--notif-surface);
+  border: 1px solid var(--notif-border);
+  border-radius: 12px;
+  box-shadow: var(--notif-shadow);
+  z-index: 130;
+  animation: notifPrefsIn 0.16s ease-out;
+}
+
+@keyframes notifPrefsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notif-prefs-popover-header {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--notif-border);
+}
+
+.notif-prefs-popover-header strong {
+  color: var(--notif-text);
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.notif-prefs-popover-header span {
+  color: var(--notif-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ── Layout ──────────────────────────────────────────────────── */
+
+.notifications-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: flex-start;
+  padding: 14px;
+}
+
+.notifications-main {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Filter row ──────────────────────────────────────────────── */
+
+.notifications-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--notif-border);
+  border-radius: var(--notif-radius-sm);
+  background: var(--notif-surface-soft);
+  color: var(--product-text-muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.notifications-filter-row>svg {
+  flex-shrink: 0;
+  color: var(--notif-faint);
+}
+
+.notifications-filter-row select {
+  min-height: 38px;
+  flex: 0 1 190px;
+  min-width: 140px;
+  max-width: 100%;
+  padding: 0 34px 0 10px;
+  border: 1px solid var(--notif-border-strong);
+  border-radius: var(--notif-radius-sm);
+  background-color: var(--notif-surface);
+  color: var(--product-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.notifications-filter-row select:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.24);
+  outline-offset: 2px;
+  border-color: var(--notif-primary);
+}
+
+.notifications-filter-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: max-content;
+  cursor: pointer;
+}
+
+.notifications-filter-row input[type="checkbox"],
+.notification-pref-row input[type="checkbox"] {
+  accent-color: var(--notif-primary);
+}
+
+.notifications-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--notif-border-strong);
+  border-radius: var(--notif-radius-sm);
+  background: var(--notif-surface);
+}
+
+.notifications-view-toggle button {
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--product-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.notifications-view-toggle button:hover,
+.notifications-view-toggle button:focus-visible {
+  outline: none;
+  background: var(--notif-surface-soft);
+  color: var(--notif-text);
+}
+
+.notifications-view-toggle button.is-active {
+  background: var(--notif-primary);
+  color: #ffffff;
+}
+
+.notifications-filter-row span {
+  margin-left: auto;
+  color: var(--notif-primary);
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ── Notification list ───────────────────────────────────────── */
+
+.notifications-list-full {
+  border: 1px solid var(--notif-border);
+  border-radius: var(--notif-radius);
+  background: var(--notif-surface);
+  overflow: hidden;
+  transition:
+    opacity 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.notifications-list-full.is-loading {
+  opacity: 0.72;
+  box-shadow: inset 0 2px 0 #93c5fd;
+}
+
+.notification-date-section + .notification-date-section {
+  border-top: 1px solid var(--notif-border);
+}
+
+.notification-date-section h2 {
+  margin: 0;
+  padding: 10px 13px 7px;
+  background: var(--notif-surface-soft);
+  color: var(--product-text-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.notification-full-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) max-content;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 0;
+  border-bottom: 1px solid var(--notif-border);
+  background: transparent;
+  color: var(--product-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.notification-full-item:last-child {
+  border-bottom: 0;
+}
+
+.notification-date-section .notification-full-item:last-child {
+  border-bottom: 0;
+}
+
+.notification-full-item:hover,
+.notification-full-item:focus-visible {
+  outline: none;
+  background: var(--notif-bg);
+}
+
+.notification-full-item.is-unread {
+  background: var(--notif-primary-soft);
+  box-shadow: inset 3px 0 0 var(--notif-primary);
+}
+
+.notification-full-item.is-unread:hover,
+.notification-full-item.is-unread:focus-visible {
+  background: var(--notif-primary-soft-hover);
+}
+
+.notification-full-item.is-priority:not(.is-unread) {
+  box-shadow: inset 3px 0 0 #cbd5e1;
+}
+
+.notification-full-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--notif-border);
+  border-radius: 8px;
+  background: var(--notif-surface-soft);
+  color: var(--product-text-muted);
+}
+
+.notification-full-item.is-unread .notification-full-icon,
+.notification-full-item.is-priority .notification-full-icon {
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--notif-primary);
+}
+
+.notification-full-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.notification-full-title-row {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.notification-full-item strong {
+  color: var(--notif-text);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.notification-full-item small {
+  color: var(--notif-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.notification-full-item strong,
+.notification-full-item small {
+  overflow-wrap: anywhere;
+}
+
+.notification-full-labels {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notification-full-labels em {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 2px 6px;
+  border: 1px solid var(--notif-border);
+  border-radius: 999px;
+  background: var(--notif-surface);
+  color: var(--product-text-muted);
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.notification-full-labels em.is-unread-label {
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: #1d4ed8;
+}
+
+.notification-full-labels em.is-action {
+  border-color: var(--product-warning-border);
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.notification-full-item time {
+  color: var(--notif-faint);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+
+.notifications-empty {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 24px;
+  color: var(--notif-muted);
+  text-align: center;
+}
+
+.notifications-empty svg {
+  color: var(--notif-faint);
+}
+
+.notifications-empty strong {
+  color: var(--notif-text);
+  font-size: 0.96rem;
+}
+
+.notifications-empty span {
+  max-width: 420px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* ── Preference rows ─────────────────────────────────────────── */
+
+.notification-pref-list {
+  display: grid;
+  gap: 8px;
+}
+
+.notification-pref-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--notif-border);
+  border-radius: var(--notif-radius-sm);
+  background: var(--notif-surface-soft);
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.notification-pref-row:hover,
+.notification-pref-row:focus-within {
+  background: var(--notif-primary-soft);
+  border-color: var(--product-info-border);
+}
+
+.notification-pref-row input {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.notification-pref-row span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.notification-pref-row strong {
+  color: var(--notif-text);
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.notification-pref-row small {
+  color: var(--notif-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.notification-pref-row strong,
+.notification-pref-row small {
+  overflow-wrap: anywhere;
+}
+
+.notification-pref-notice {
+  padding: 9px 10px;
+  border: 1px solid var(--product-info-border);
+  border-radius: var(--notif-radius-sm);
+  background: var(--notif-primary-soft);
+  color: var(--notif-primary-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.notification-save-btn {
+  width: 100%;
+  background: var(--notif-primary);
+  border-color: var(--notif-primary);
+  color: #ffffff;
+}
+
+.notification-save-btn:hover:not(:disabled),
+.notification-save-btn:focus-visible:not(:disabled) {
+  outline: none;
+  background: var(--notif-primary-dark);
+  border-color: var(--notif-primary-dark);
+}
+
+/* ── Tablet ──────────────────────────────────────────────────── */
+
+@media (max-width: 880px) {
+  .notifications-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .notifications-heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .notif-prefs-popover {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* ── Narrow tablet / large phone ─────────────────────────────── */
+
+@media (max-width: 700px) {
+
+  .notifications-heading-actions>button,
+  .notif-prefs-wrap {
+    flex: 1 1 140px;
+  }
+
+  .notifications-heading-actions>button,
+  .notif-prefs-trigger,
+  .notification-save-btn {
+    min-height: 42px;
+  }
+
+  .notifications-filter-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .notifications-filter-row>svg {
+    display: none;
+  }
+
+  .notifications-filter-row select,
+  .notifications-view-toggle,
+  .notifications-filter-row span {
+    width: 100%;
+  }
+
+  .notifications-filter-row select {
+    flex: none;
+    min-width: 0;
+  }
+
+  .notifications-view-toggle {
+    justify-content: stretch;
+  }
+
+  .notifications-view-toggle button {
+    flex: 1 1 0;
+    white-space: normal;
+  }
+
+  .notifications-filter-row span {
+    margin-left: 0;
+    white-space: normal;
+  }
+}
+
+/* ── Phone ───────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  .notifications-shell {
+    padding: 12px 10px 36px;
+  }
+
+  .notifications-heading {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .notification-full-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 6px 10px;
+    padding: 12px;
+  }
+
+  .notification-full-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .notification-full-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .notification-full-title-row {
+    display: grid;
+    gap: 5px;
+  }
+
+  .notification-full-item time {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    white-space: normal;
+  }
+
+  .notifications-empty {
+    min-height: 155px;
+    padding: 22px 14px;
+  }
+
+  .notif-prefs-popover {
+    position: fixed;
+    top: calc(var(--app-header-height, 56px) + 8px);
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - var(--app-header-height, 56px) - 24px);
+    max-height: calc(100dvh - var(--app-header-height, 56px) - 24px);
+  }
+}
+
+/* ── Small phone ─────────────────────────────────────────────── */
+
+@media (max-width: 420px) {
+  .notifications-shell {
+    padding: 10px 8px 32px;
+  }
+
+  .notifications-heading h1 {
+    font-size: 1.25rem;
+  }
+
+  .notifications-heading p {
+    font-size: 0.86rem;
+  }
+
+  .notifications-heading-actions {
+    gap: 6px;
+  }
+
+  .notifications-heading-actions>button,
+  .notif-prefs-wrap {
+    flex: 1 1 100%;
+  }
+
+  .notifications-filter-row,
+  .notifications-list-full,
+  .notification-pref-row,
+  .notification-pref-notice {
+    border-radius: 7px;
+  }
+
+  .notifications-filter-row {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .notification-full-item {
+    padding: 11px;
+    gap: 5px 9px;
+  }
+
+  .notification-pref-row {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .notifications-empty {
+    min-height: 145px;
+    padding: 20px 12px;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .notif-prefs-popover,
+  .notifications-heading-actions>button,
+  .notif-prefs-trigger,
+  .notification-save-btn,
+  .notifications-list-full,
+  .notification-full-item,
+  .notification-pref-row {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Compact rhythm pass: keep the feed quick to scan and reduce empty chrome. */
+.notifications-shell.product-container {
+  padding: 12px 14px 30px;
+  gap: 10px;
+}
+
+.notifications-heading {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.notifications-heading h1 {
+  margin: 1px 0;
+}
+
+.notifications-layout.product-panel {
+  padding: 10px;
+}
+
+.notifications-filter-row {
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.notification-date-section h2 {
+  padding: 8px 11px 6px;
+}
+
+.notification-full-item {
+  gap: 8px;
+  padding: 10px 11px;
+}
+
+.notifications-empty {
+  min-height: 140px;
+  padding: 18px;
+}
+
+.notif-prefs-popover {
+  gap: 10px;
+  padding: 12px;
+}
+
+.notification-pref-row {
+  gap: 8px;
+  padding: 8px;
+}
+
+@media (max-width: 560px) {
+  .notifications-shell.product-container {
+    padding: 10px 8px 26px;
+  }
+
+  .notifications-layout.product-panel,
+  .notifications-filter-row,
+  .notification-full-item {
+    padding: 9px;
+  }
+}

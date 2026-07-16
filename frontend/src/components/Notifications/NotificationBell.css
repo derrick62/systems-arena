@@ -1,0 +1,230 @@
+.notification-bell-wrap {
+  position: relative;
+}
+
+.notification-bell-trigger {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(39, 54, 74, 0.92);
+  color: #e2e8f0;
+  border: 1px solid rgba(71, 85, 105, 0.9);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.notification-bell-trigger:hover,
+.notification-bell-trigger:focus-visible,
+.notification-bell-trigger[aria-expanded="true"] {
+  outline: none;
+  background: rgba(71, 85, 105, 0.92);
+  border-color: rgba(100, 116, 139, 0.95);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 0 0 2px #1e293b;
+}
+
+.notification-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(520px, calc(100vh - 78px));
+  display: flex;
+  flex-direction: column;
+  background: var(--product-surface);
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  z-index: 130;
+  animation: notificationPanelIn 0.16s ease-out;
+}
+
+@keyframes notificationPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notification-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.notification-panel-header div {
+  display: grid;
+  gap: 2px;
+}
+
+.notification-panel-header strong {
+  color: var(--product-text);
+  font-size: 0.94rem;
+}
+
+.notification-panel-header span {
+  color: var(--product-text-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.notification-panel-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--product-border-strong);
+  background: var(--product-surface-soft);
+  color: var(--product-text);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+.notification-panel-header button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.notification-list {
+  overflow-y: auto;
+  padding: 6px;
+  transition: opacity 0.16s ease;
+}
+
+.notification-list.is-loading {
+  opacity: 0.68;
+}
+
+.notification-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: start;
+  border: 0;
+  background: transparent;
+  color: var(--product-text);
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  padding: 10px;
+}
+
+.notification-item:hover,
+.notification-item:focus-visible {
+  outline: none;
+  background: var(--product-hover-surface);
+}
+
+.notification-item.is-unread {
+  background: var(--product-selected-surface);
+}
+
+.notification-item-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--product-info-bg);
+  color: var(--product-info-text);
+}
+
+.notification-item-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.notification-item-body strong {
+  color: var(--product-text);
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+.notification-item-body small {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.notification-item-time {
+  color: var(--product-text-faint);
+  font-size: 0.7rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.notification-empty {
+  padding: 24px 12px;
+  color: var(--product-text-muted);
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.notification-view-all {
+  width: calc(100% - 12px);
+  margin: 0 6px 6px;
+  min-height: 36px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface-soft);
+  color: var(--product-info-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.notification-view-all:hover,
+.notification-view-all:focus-visible {
+  outline: none;
+  background: var(--product-selected-surface);
+  border-color: var(--product-info-border);
+}
+
+@media (max-width: 480px) {
+  .notification-panel {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: calc(var(--app-header-height) + 8px);
+    width: auto;
+  }
+}

@@ -1,0 +1,224 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+  NPM_CONFIG_FETCH_RETRIES: "5"
+  NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: "20000"
+  NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT: "120000"
+
+jobs:
+  backend:
+    name: Backend quality and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      JWT_SECRET: ci_test_secret_for_livecode_arena_please_replace_in_prod
+      FRONTEND_URL: http://localhost:3000
+      EXECUTION_ENGINE: piston
+      SUPPORTED_LANGUAGES: cpp
+      DB_TIMEZONE: Z
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate migration plan
+        run: npm run db:migrations:check-files && npm run db:migrate -- plan
+
+      - name: Verify Phase 6 route handlers
+        run: >
+          node -e "const practice=require('./controllers/practiceController');
+          const auth=require('./controllers/authController');
+          const contentReports=require('./controllers/admin/contentReportsController');
+          const handlers={
+          'practice.reportContent': practice.reportContent,
+          'auth.getAccountSettings': auth.getAccountSettings,
+          'auth.exportAccountData': auth.exportAccountData,
+          'auth.changeUsername': auth.changeUsername,
+          'auth.requestEmailChange': auth.requestEmailChange,
+          'auth.confirmEmailChange': auth.confirmEmailChange,
+          'auth.updatePrivacySettings': auth.updatePrivacySettings,
+          'admin.getContentReports': contentReports.getContentReports,
+          'admin.updateContentReportStatus': contentReports.updateContentReportStatus
+          };
+          for (const [name, handler] of Object.entries(handlers)) {
+          if (typeof handler !== 'function') throw new Error(name + ' is not exported');
+          }
+          console.log('Phase 6 route handlers exported');
+          process.exit(0);"
+
+      - name: Run backend CI checks
+        run: npm run ci
+
+      - name: Run analytics, learner support, and practice focused checks
+        run: >
+          npm test -- --runInBand --coverage=false
+          __tests__/controllers/authController.test.js
+          __tests__/controllers/adminEngagementAnalytics.test.js
+          __tests__/controllers/practiceController.test.js
+          __tests__/services/accountService.test.js
+          __tests__/services/contentReportService.test.js
+          __tests__/services/learnerSupportService.test.js
+
+  curriculum:
+    name: Curriculum integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: live_code_test
+      DB_TIMEZONE: Z
+      JWT_SECRET: ci_test_secret_for_livecode_arena_please_replace_in_prod
+      FRONTEND_URL: http://localhost:3000
+      EXECUTION_ENGINE: piston
+      SUPPORTED_LANGUAGES: cpp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate clean install, upgrade, query paths, and curriculum
+        run: npm run ci:database
+
+  realtime-scale:
+    name: Realtime Redis adapter smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: 6379
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci --no-audit --no-fund
+
+      - name: Install frontend client dependency
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Run Redis adapter smoke
+        working-directory: backend
+        run: npm run smoke:socket:redis
+
+  frontend:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run frontend tests
+        run: npm test -- --watchAll=false --coverage=false
+
+      - name: Build frontend
+        run: npm run build
+
+  cpp-runner:
+    name: C++ runner and shared execution checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate runner and shared execution sources
+        working-directory: cpp-runner-service
+        run: npm run check

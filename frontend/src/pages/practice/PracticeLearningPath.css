@@ -1,0 +1,2350 @@
+.practice-learning-page {
+  min-height: 100vh;
+  background: var(--product-page-bg);
+  padding-top: var(--app-header-height, 56px);
+}
+
+.practice-container {
+  margin: auto;
+}
+
+.practice-learning-page {
+  --lp-surface: var(--product-surface);
+  --lp-surface-soft: var(--product-surface-soft);
+  --lp-surface-tint: var(--product-primary-soft);
+  --lp-border: var(--product-border);
+  --lp-border-strong: var(--product-border-strong);
+  --lp-text: var(--product-text);
+  --lp-muted: var(--product-text-muted);
+  --lp-faint: var(--product-text-faint);
+  --lp-primary: var(--product-primary);
+  --lp-primary-hover: var(--product-primary-hover);
+  --lp-success: var(--product-success);
+  --lp-warning: var(--product-warning);
+  --lp-radius: var(--product-radius-panel);
+  --lp-radius-card: var(--product-radius-card);
+  --lp-radius-pill: var(--product-radius-pill);
+  --lp-shadow: var(--product-shadow-sm);
+}
+
+/* ============================================
+   HERO / GUIDED NEXT STEP
+   ============================================ */
+
+.learning-path-hero {
+  display: grid;
+}
+
+.lp-hero-main,
+.lp-hero-progress,
+.learning-next-step,
+.lp-level-section,
+.lp-snapshot-card,
+.explanation-card {
+  border: 1px solid var(--lp-border);
+}
+
+.learning-kicker,
+.explanation-kicker,
+.briefing-panel-kicker {
+  display: block;
+  color: var(--lp-muted);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.lp-hero-main h1 {
+  margin: 0 0 8px;
+  letter-spacing: 0;
+}
+
+.lp-hero-main p {
+  margin: 0;
+}
+
+.lp-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lp-hero-stats span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--lp-surface-soft);
+  border: 1px solid var(--lp-border);
+  color: var(--lp-muted);
+  font-weight: 800;
+}
+
+.lp-hero-stats b {
+  color: var(--lp-text);
+}
+
+.lp-hero-progress p {
+  margin: 0;
+  color: var(--product-text-muted);
+  font-weight: 800;
+}
+
+.lp-progress-ring-container {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.lp-progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+  filter: drop-shadow(0 2px 5px rgba(37, 99, 235, 0.22));
+}
+
+.lp-progress-ring-bg {
+  fill: none;
+  stroke: #e8eef6;
+  stroke-width: 9;
+}
+
+.lp-progress-ring-fill {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s ease;
+}
+
+.lp-progress-ring-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--product-surface);
+}
+
+.lp-progress-percent {
+  font-weight: 900;
+  color: var(--product-text);
+  line-height: 1;
+}
+
+.lp-progress-label {
+  color: var(--product-text-muted);
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.learning-next-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  border-color: var(--product-info-border);
+  background:
+    linear-gradient(135deg, var(--product-surface) 0%, var(--product-info-bg) 100%);
+}
+
+.learning-next-step-hero {
+  border-left: 4px solid #2563eb;
+}
+
+.learning-next-step-complete {
+  border-left: 4px solid #16a34a;
+  background:
+    linear-gradient(135deg, var(--product-surface) 0%, var(--product-success-bg) 100%);
+}
+
+.learning-next-step h2 {
+  margin: 0 0 6px;
+  color: var(--product-text);
+  line-height: 1.2;
+}
+
+.learning-next-step p {
+  margin: 0;
+  color: var(--product-text-muted);
+}
+
+/* ============================================
+   LEVEL TABS
+   ============================================ */
+
+.lp-level-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lp-level-tabs button {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--product-border);
+  border-radius: 999px;
+  background: var(--product-surface);
+  color: var(--product-text-muted);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.lp-level-tabs button:hover {
+  transform: translateY(-1px);
+  background: var(--product-surface-soft);
+}
+
+.lp-level-tabs button.active {
+  background: var(--product-selected-surface);
+  border-color: var(--product-info-border);
+  color: #1d4ed8;
+}
+
+.lp-level-tabs small {
+  color: var(--product-text-faint);
+  font-weight: 900;
+}
+
+.lp-level-tabs button.active small {
+  color: #2563eb;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+
+.lp-shell {
+  display: grid;
+  align-items: start;
+}
+
+.lp-level-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lp-empty-path {
+  min-height: 240px;
+  display: grid;
+  place-content: center;
+}
+
+.lp-level-section {
+  overflow: hidden;
+}
+
+.lp-level-section.is-locked {
+  opacity: 0.86;
+}
+
+.lp-level-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  background: var(--product-surface);
+  border-bottom: 1px solid #eef2f7;
+}
+
+.lp-level-title-row,
+.lp-topic-title-row,
+.lp-level-footnote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lp-level-index {
+  color: var(--product-text-muted);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lp-level-main h2 {
+  margin: 0 0 5px;
+  color: var(--product-text);
+  letter-spacing: 0;
+}
+
+.lp-level-main p,
+.lp-topic-desc,
+.lp-topic-objectives,
+.lp-topic-readiness,
+.lp-lock-reason {
+  margin: 0;
+  color: var(--product-text-muted);
+}
+
+.lp-lock-reason {
+  color: var(--product-warning-text);
+  font-weight: 700;
+}
+
+.lp-level-progress {
+  display: grid;
+  gap: 2px;
+  min-width: 86px;
+  text-align: right;
+}
+
+.lp-level-progress strong {
+  color: #1d4ed8;
+  line-height: 1;
+}
+
+.lp-level-progress span {
+  color: var(--product-text-muted);
+  font-weight: 900;
+}
+
+/* ============================================
+   TOPIC ROWS
+   ============================================ */
+
+.lp-topic-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-topic-row {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  background: var(--product-surface);
+  position: relative;
+}
+
+.lp-topic-row:last-child {
+  border-bottom: 0;
+}
+
+.lp-topic-row:hover {
+  background: #fbfdff;
+}
+
+.lp-topic-row.is-recommended {
+  background: linear-gradient(90deg, var(--product-info-bg), var(--product-surface) 68%);
+}
+
+.lp-topic-row.is-recommended::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #2563eb;
+}
+
+.lp-topic-row.is-locked {
+  background: var(--product-surface-soft);
+}
+
+.lp-topic-content {
+  min-width: 0;
+}
+
+.lp-topic-title-row h3 {
+  margin: 0;
+  color: var(--product-text);
+  letter-spacing: 0;
+}
+
+.lp-topic-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.lp-topic-metadata {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lp-topic-metadata span {
+  border-radius: 999px;
+  background: var(--product-surface-soft);
+  border: 1px solid var(--product-border);
+  color: var(--product-text-muted);
+  font-weight: 900;
+}
+
+.lp-topic-objectives {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.lp-topic-objectives strong {
+  color: var(--product-text-muted);
+}
+
+.lp-topic-readiness {
+  display: inline-block;
+  border-radius: 6px;
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+  font-weight: 900;
+}
+
+.lp-topic-progress {
+  display: grid;
+  min-width: 0;
+}
+
+.lp-topic-progress-bar {
+  border-radius: 999px;
+  background: #edf2f7;
+  overflow: hidden;
+  border: 1px solid var(--product-border);
+}
+
+.lp-topic-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s ease, background-color 0.2s ease;
+}
+
+.lp-topic-progress span,
+.lp-topic-progress small {
+  color: var(--product-text-muted);
+  font-weight: 900;
+}
+
+.lp-topic-progress small {
+  color: var(--product-text-faint);
+  line-height: 1.25;
+}
+
+.lp-topic-action,
+.btn-topic-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.lp-topic-action:hover:not(:disabled),
+.btn-topic-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-start,
+.btn-continue {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-start:hover,
+.btn-continue:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-next-step {
+  width: 100%;
+}
+
+.btn-review {
+  background: var(--product-surface);
+  color: var(--product-text);
+  border-color: var(--product-border-strong);
+}
+
+.btn-review:hover {
+  background: var(--product-surface-soft);
+  border-color: var(--product-text-faint);
+}
+
+.btn-topic-action.btn-locked,
+.lp-topic-action.btn-locked {
+  background: var(--product-hover-surface);
+  color: var(--product-text-faint);
+  border-color: var(--product-border);
+  cursor: not-allowed;
+}
+
+.lp-level-footnote {
+  background: var(--product-surface-soft);
+  border-top: 1px solid #eef2f7;
+}
+
+.lp-level-footnote span {
+  color: var(--product-text-muted);
+  font-weight: 900;
+}
+
+.lp-locked-preview {
+  display: flex;
+  align-items: flex-start;
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.lp-locked-preview strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #78350f;
+}
+
+.lp-locked-preview p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ============================================
+   ARENA READINESS
+   ============================================ */
+
+.lp-arena-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--product-success-border);
+  border-radius: var(--lp-radius);
+  background: linear-gradient(180deg, var(--product-surface) 0%, var(--product-success-bg) 100%);
+  box-shadow: var(--lp-shadow);
+}
+
+.lp-arena-compact > div:first-child {
+  min-width: 0;
+}
+
+.lp-arena-compact > div:first-child strong {
+  display: block;
+  color: #14532d;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.lp-arena-compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.lp-arena-ready-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: auto;
+  min-width: 190px;
+  padding: 9px;
+  border: 1px solid var(--product-success-border);
+  border-radius: 9px;
+  background: var(--product-surface);
+  color: var(--product-success-text);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.lp-arena-ready-item:hover {
+  transform: translateY(-1px);
+  border-color: #16a34a;
+  background: #f7fef9;
+}
+
+.lp-arena-ready-item span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lp-arena-ready-item strong {
+  color: #14532d;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-arena-ready-item small {
+  color: #15803d;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* ============================================
+   TOPIC BRIEFING
+   ============================================ */
+
+.explanation-card {
+  margin: 0 auto;
+}
+
+.explanation-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.explanation-topbar span {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.explanation-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--product-surface-soft);
+  border: 1px solid var(--product-border);
+  color: var(--product-text-muted);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.explanation-heading h1 {
+  margin: 0 0 6px;
+  color: var(--product-text);
+  letter-spacing: 0;
+}
+
+.explanation-heading p {
+  margin: 0;
+  color: var(--product-text-muted);
+}
+
+.briefing-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.briefing-panel,
+.briefing-note {
+  border: 1px solid var(--product-border);
+  background: var(--product-surface-soft);
+}
+
+.briefing-panel-primary {
+  background: var(--product-surface);
+}
+
+.briefing-panel-stat {
+  background: var(--product-selected-surface);
+  border-color: var(--product-info-border);
+}
+
+.briefing-panel-wide {
+  grid-column: 1 / -1;
+}
+
+.briefing-panel h3 {
+  margin: 0 0 7px;
+  color: var(--product-text);
+}
+
+.briefing-panel p,
+.briefing-note {
+  margin: 0;
+  color: var(--product-text-muted);
+}
+
+.briefing-objectives {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--product-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.briefing-objectives li + li {
+  margin-top: 4px;
+}
+
+.briefing-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.briefing-facts span {
+  border-radius: 999px;
+  background: var(--product-surface);
+  border: 1px solid #dbeafe;
+  color: var(--product-text-muted);
+  font-weight: 900;
+}
+
+.briefing-note {
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+  font-weight: 900;
+}
+
+.explanation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1040px) {
+
+  .learning-next-step {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .btn-next-step {
+    width: auto;
+    min-width: 132px;
+  }
+
+  .lp-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-snapshot {
+    position: static;
+    order: -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lp-snapshot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+
+  .learning-path-hero,
+  .learning-next-step,
+  .lp-level-header,
+  .lp-topic-row,
+  .briefing-grid,
+  .lp-snapshot {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-topic-progress {
+    max-width: none;
+  }
+
+  .lp-topic-action,
+  .btn-topic-action,
+  .explanation-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   COMFORTABLE COMPACT PASS
+   Keeps the guided journey hierarchy while reducing wasted vertical space.
+   ============================================ */
+
+.practice-container {
+  max-width: 1180px;
+  padding: 16px 14px 24px;
+}
+
+.practice-container-briefing {
+  max-width: 900px;
+}
+
+.learning-path-hero {
+  gap: 10px;
+}
+
+.lp-hero-main {
+  padding: 14px;
+}
+
+.learning-kicker,
+.explanation-kicker,
+.briefing-panel-kicker {
+  font-size: 0.64rem;
+  margin-bottom: 4px;
+  letter-spacing: 0.07em;
+}
+
+.lp-hero-main h1 {
+  margin-bottom: 6px;
+  line-height: 1.08;
+}
+
+.lp-hero-main p {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  max-width: 600px;
+}
+
+.lp-hero-stats {
+  gap: 6px;
+}
+
+.lp-hero-stats span {
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 0.7rem;
+}
+
+.lp-hero-progress {
+  padding: 10px;
+}
+
+.lp-hero-progress p {
+  font-size: 0.7rem;
+  line-height: 1.28;
+}
+
+.lp-progress-ring-container {
+  width: 62px;
+  height: 62px;
+}
+
+.lp-progress-ring-container.ring-hero {
+  width: 74px;
+  height: 74px;
+}
+
+.lp-progress-ring-bg,
+.lp-progress-ring-fill {
+  stroke-width: 8;
+}
+
+.lp-progress-ring-text {
+  inset: 6px;
+}
+
+.lp-progress-percent {
+  font-size: 0.92rem;
+}
+
+.ring-hero .lp-progress-percent {
+  font-size: 1.04rem;
+}
+
+.lp-progress-label {
+  font-size: 0.48rem;
+}
+
+.learning-next-step {
+  gap: 10px;
+  padding: 12px;
+}
+
+.learning-next-step h2 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.learning-next-step p {
+  font-size: 0.78rem;
+  line-height: 1.36;
+}
+
+.lp-level-tabs button {
+  gap: 6px;
+  font-size: 0.72rem;
+}
+
+.lp-level-tabs button.active {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.lp-level-tabs small {
+  font-size: 0.62rem;
+}
+
+.lp-shell {
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 12px;
+}
+
+.lp-level-stack,
+.lp-snapshot {
+  gap: 10px;
+}
+
+.lp-snapshot {
+  top: calc(var(--app-header-height, 56px) + 12px);
+}
+
+.lp-level-header {
+  gap: 12px;
+  padding: 12px;
+}
+
+.lp-level-title-row,
+.lp-topic-title-row,
+.lp-level-footnote {
+  gap: 6px;
+}
+
+.lp-level-index {
+  font-size: 0.64rem;
+}
+
+.lp-level-main h2 {
+  margin-bottom: 3px;
+  font-size: 1rem;
+}
+
+.lp-level-main p,
+.lp-topic-desc,
+.lp-topic-objectives,
+.lp-topic-readiness,
+.lp-lock-reason {
+  font-size: 0.76rem;
+  line-height: 1.36;
+}
+
+.lp-lock-reason {
+  margin-top: 4px;
+}
+
+.lp-level-progress strong {
+  font-size: 1.12rem;
+}
+
+.lp-level-progress span {
+  font-size: 0.66rem;
+}
+
+.lp-topic-row {
+  padding: 10px 12px;
+}
+
+.lp-topic-row.is-recommended::before {
+  width: 3px;
+}
+
+.lp-topic-title-row {
+  margin-bottom: 3px;
+}
+
+.lp-topic-title-row h3 {
+  font-size: 0.9rem;
+}
+
+.lp-topic-desc {
+  -webkit-line-clamp: 1;
+}
+
+.lp-topic-metadata {
+  gap: 5px;
+}
+
+.lp-topic-metadata span {
+  padding: 3px 6px;
+  font-size: 0.64rem;
+}
+
+.lp-topic-objectives {
+  margin-top: 5px;
+  -webkit-line-clamp: 1;
+}
+
+.lp-topic-readiness {
+  margin-top: 4px;
+  padding: 3px 6px;
+  font-size: 0.68rem;
+}
+
+.lp-topic-progress {
+  gap: 4px;
+}
+
+.lp-topic-progress-bar {
+  height: 7px;
+}
+
+.lp-topic-progress span,
+.lp-topic-progress small {
+  font-size: 0.64rem;
+}
+
+.lp-topic-action,
+.btn-topic-action {
+  font-size: 0.72rem;
+}
+
+.btn-start,
+.btn-continue {
+  box-shadow: 0 5px 13px rgba(37, 99, 235, 0.14);
+}
+
+.btn-next-step {
+  min-height: 36px;
+}
+
+.lp-level-footnote {
+  padding: 8px 12px;
+}
+
+.lp-level-footnote span {
+  font-size: 0.66rem;
+}
+
+.lp-locked-preview {
+  gap: 8px;
+  padding: 12px;
+}
+
+.lp-locked-preview p {
+  font-size: 0.76rem;
+}
+
+.lp-snapshot-card {
+  padding: 12px;
+}
+
+.lp-snapshot-card h2 {
+  margin-bottom: 6px;
+  font-size: 0.96rem;
+}
+
+.lp-snapshot-card > strong {
+  font-size: 1.64rem;
+}
+
+.lp-snapshot-card p {
+  margin: 6px 0 10px;
+  font-size: 0.76rem;
+  line-height: 1.36;
+}
+
+.lp-guide-focus,
+.lp-guide-unlock {
+  gap: 2px;
+  padding: 8px;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+
+.lp-guide-focus span,
+.lp-guide-unlock span {
+  font-size: 0.62rem;
+}
+
+.lp-guide-focus strong,
+.lp-guide-unlock strong {
+  font-size: 0.82rem;
+}
+
+.lp-guide-focus small,
+.lp-guide-unlock small {
+  font-size: 0.68rem;
+}
+
+.lp-snapshot-grid {
+  gap: 6px;
+}
+
+.lp-snapshot-grid span {
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+}
+
+.explanation-card {
+  padding: 14px;
+  max-width: 860px;
+}
+
+.explanation-topbar {
+  margin-bottom: 10px;
+}
+
+.explanation-back {
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+}
+
+.explanation-heading h1 {
+  margin-bottom: 4px;
+}
+
+.explanation-heading p {
+  font-size: 0.86rem;
+  line-height: 1.44;
+}
+
+.briefing-grid {
+  gap: 10px;
+}
+
+.briefing-panel,
+.briefing-note {
+  border-radius: 10px;
+  padding: 11px;
+}
+
+.briefing-panel h3 {
+  margin-bottom: 5px;
+  font-size: 0.84rem;
+}
+
+.briefing-panel p,
+.briefing-note {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.briefing-facts span {
+  padding: 4px 8px;
+  font-size: 0.68rem;
+}
+
+.briefing-note {
+  margin-top: 10px;
+}
+
+@media (max-width: 1040px) {
+  .learning-path-hero {
+    grid-template-columns: minmax(0, 1fr) 140px;
+  }
+
+  .lp-snapshot {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-container {
+    padding: 12px 8px 18px;
+  }
+
+  .lp-hero-main,
+  .learning-next-step,
+  .lp-level-header,
+  .lp-topic-row,
+  .lp-snapshot-card,
+  .explanation-card {
+    padding: 11px;
+  }
+}
+
+/* ============================================
+   MOBILE RESPONSIVE OVERRIDES ONLY
+   ============================================
+   IMPORTANT MAINTENANCE NOTE
+   --------------------------------------------
+   Everything above this section is treated as the protected desktop/base
+   stylesheet. Do not move desktop rules into this section and do not edit
+   desktop behavior here.
+
+   This section exists only to improve the learning path experience on smaller
+   screens. The app structure and functionality remain the same; these rules
+   only change layout density, stacking, scrolling, and touch comfort.
+
+   Mobile UX goal:
+   - Keep the page feeling like a guided learning journey.
+   - Keep the recommended next step visible and easy to act on.
+   - Prevent hero stats, level tabs, topic metadata, and snapshot cards from
+     crowding narrow screens.
+   - Turn desktop table-like topic rows into readable mobile cards.
+   - Keep action buttons thumb-friendly without changing what they do.
+   ============================================ */
+
+/* --------------------------------------------
+   Tablet and large-phone layout
+   Breakpoint: <= 760px
+
+   Why this breakpoint:
+   The existing desktop design uses multi-column hero, topic rows, briefing
+   panels, and a sidebar. Below this width, those patterns become cramped, so
+   the page switches into a vertical guided flow.
+   -------------------------------------------- */
+@media (max-width: 760px) {
+  /*
+   * Page shell
+   * Keep the same page identity, but reduce horizontal padding so cards do not
+   * feel squeezed. `100dvh` handles mobile browser chrome better than `100vh`.
+   */
+  .practice-learning-page {
+    min-height: 100dvh;
+  }
+
+  .practice-container,
+  .practice-container-briefing {
+    width: 100%;
+    max-width: none;
+    padding: 12px 10px 20px;
+  }
+
+  /*
+   * Hero section
+   * Desktop shows hero copy, progress ring, and next step in separate columns.
+   * Mobile stacks them so the user reads the context first, then sees progress,
+   * then gets the recommended action.
+   */
+  .learning-path-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .lp-hero-main,
+  .lp-hero-progress,
+  .learning-next-step,
+  .lp-level-section,
+  .lp-snapshot-card,
+  .explanation-card {
+    border-radius: 12px;
+  }
+
+  .lp-hero-main {
+    padding: 14px;
+  }
+
+  .lp-hero-main h1 {
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .lp-hero-main p {
+    font-size: 0.82rem;
+    line-height: 1.48;
+    max-width: none;
+  }
+
+  /*
+   * Hero stats
+   * The stats remain visible, but switch from wrapping pills into a compact grid.
+   * This prevents the hero from becoming too tall on phones.
+   */
+  .lp-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .lp-hero-stats span {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.68rem;
+  }
+
+  /*
+   * Progress ring
+   * On desktop this is a standalone dashboard card. On mobile it becomes a
+   * compact progress summary so it supports the journey without dominating it.
+   */
+  .lp-hero-progress {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: start;
+    place-items: center start;
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .lp-progress-ring-container.ring-hero {
+    width: 64px;
+    height: 64px;
+  }
+
+  .ring-hero .lp-progress-percent {
+    font-size: 0.95rem;
+  }
+
+  .lp-progress-label {
+    font-size: 0.46rem;
+  }
+
+  /*
+   * Recommended next step
+   * This is the most important card on the learning path. Keep it prominent,
+   * full-width, and easy to tap.
+   */
+  .learning-next-step {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .learning-next-step h2 {
+    font-size: 1rem;
+  }
+
+  .learning-next-step p {
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+
+  .btn-next-step {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+  }
+
+  /*
+   * Level tabs
+   * Tabs should remain accessible, but they should not wrap into multiple rows.
+   * A horizontal rail keeps the navigation compact and natural on touch screens.
+   */
+  .lp-level-tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -2px 12px;
+    padding: 0 2px 4px;
+  }
+
+  .lp-level-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-level-tabs button {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+  }
+
+  /*
+   * Main shell and sidebar snapshot
+   * The desktop sticky sidebar becomes normal stacked content. We place it above
+   * the level list so the user sees their progress and guidance before scrolling.
+   */
+  .lp-shell {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lp-snapshot {
+    position: static;
+    order: -1;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lp-snapshot-card {
+    padding: 12px;
+  }
+
+  .lp-snapshot-card h2 {
+    font-size: 0.95rem;
+  }
+
+  .lp-snapshot-card > strong {
+    font-size: 1.45rem;
+  }
+
+  .lp-snapshot-card p {
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .lp-snapshot-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lp-snapshot-grid span {
+    padding: 8px;
+  }
+
+  /*
+   * Level headers
+   * The desktop header has title/details on one side and progress on the other.
+   * Mobile stacks the layout while keeping progress visible near the title.
+   */
+  .lp-level-header {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .lp-level-title-row,
+  .lp-topic-title-row,
+  .lp-level-footnote {
+    gap: 6px;
+  }
+
+  .lp-level-progress {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .lp-level-progress strong {
+    font-size: 1.05rem;
+  }
+
+  .lp-level-progress span {
+    font-size: 0.66rem;
+  }
+
+  /*
+   * Topic rows
+   * Desktop uses a row with content, progress, and action columns. Mobile turns
+   * each row into a card so the learner can scan one topic at a time.
+   */
+  .lp-topic-row {
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .lp-topic-row.is-recommended {
+    background: linear-gradient(180deg, var(--product-info-bg), var(--product-surface) 72%);
+  }
+
+  .lp-topic-row.is-recommended::before {
+    width: 3px;
+  }
+
+  .lp-topic-title-row {
+    justify-content: space-between;
+  }
+
+  .lp-topic-title-row h3 {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+
+  .lp-status {
+    flex: 0 0 auto;
+    font-size: 0.62rem;
+  }
+
+  .lp-topic-desc,
+  .lp-topic-objectives {
+    -webkit-line-clamp: 2;
+  }
+
+  /*
+   * Topic metadata
+   * Metadata is useful, but it is not the main decision point on mobile. Keep a
+   * few chips visible and hide overflow chips to prevent noisy cards.
+   */
+  .lp-topic-metadata {
+    gap: 4px;
+    margin-top: 7px;
+  }
+
+  .lp-topic-metadata span {
+    padding: 3px 6px;
+    font-size: 0.63rem;
+  }
+
+  .lp-topic-metadata span:nth-of-type(n + 5) {
+    display: none;
+  }
+
+  .lp-topic-readiness {
+    width: fit-content;
+    max-width: 100%;
+    font-size: 0.68rem;
+  }
+
+  /*
+   * Topic progress and actions
+   * Progress stays visible. The action becomes full-width so it is easy to tap.
+   */
+  .lp-topic-progress {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .lp-topic-progress-bar {
+    height: 8px;
+  }
+
+  .lp-topic-progress span,
+  .lp-topic-progress small {
+    font-size: 0.66rem;
+  }
+
+  .lp-topic-action,
+  .btn-topic-action {
+    width: 100%;
+  }
+
+  .lp-level-footnote {
+    padding: 9px 12px;
+  }
+
+  .lp-locked-preview {
+    padding: 12px;
+  }
+
+  /*
+   * Topic briefing page
+   * The desktop briefing grid becomes a single readable article-like flow.
+   */
+  .explanation-card {
+    padding: 14px;
+  }
+
+  .explanation-topbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .explanation-topbar span {
+    font-size: 0.7rem;
+  }
+
+  .explanation-back {
+    min-height: 34px;
+  }
+
+  .explanation-heading h1 {
+    line-height: 1.12;
+  }
+
+  .explanation-heading p {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .briefing-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .briefing-panel,
+  .briefing-note {
+    padding: 12px;
+  }
+
+  .briefing-panel p,
+  .briefing-note,
+  .briefing-objectives {
+    font-size: 0.8rem;
+  }
+
+  .explanation-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .explanation-actions .btn,
+  .explanation-actions .btn-topic-action,
+  .explanation-actions .lp-topic-action {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------
+   Standard phone refinement
+   Breakpoint: <= 520px
+
+   Purpose:
+   This is where we reduce secondary visual details further. The learner should
+   still see the same information, but the page should not feel crowded on a
+   normal phone screen.
+   -------------------------------------------- */
+@media (max-width: 520px) {
+  /* Tighten the outer page rhythm without making cards touch the screen edge. */
+  .practice-container,
+  .practice-container-briefing {
+    padding: 10px 8px 18px;
+  }
+
+  .lp-hero-main,
+  .lp-hero-progress,
+  .learning-next-step,
+  .lp-level-header,
+  .lp-topic-row,
+  .lp-snapshot-card,
+  .explanation-card {
+    padding: 11px;
+  }
+
+  .lp-hero-main h1 {
+    font-size: 1.34rem;
+  }
+
+  .lp-hero-main p {
+    font-size: 0.8rem;
+  }
+
+  /* Hero stats become one per row for easier scanning on narrow phones. */
+  .lp-hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-hero-stats span {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  /* Center the progress summary once side-by-side layout becomes too tight. */
+  .lp-hero-progress {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .lp-progress-ring-container.ring-hero {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Hide small tab count labels first; tab names remain accessible. */
+  .lp-level-tabs button {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .lp-level-tabs small {
+    display: none;
+  }
+
+  /* Let long topic titles breathe instead of squeezing the status badge. */
+  .lp-topic-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Keep fewer chips on narrower phones. The main title/status/action remain. */
+  .lp-topic-metadata span:nth-of-type(n + 4) {
+    display: none;
+  }
+
+  .lp-topic-readiness {
+    width: 100%;
+    text-align: center;
+  }
+
+  .lp-status {
+    white-space: normal;
+  }
+
+  .lp-snapshot-card > strong {
+    font-size: 1.32rem;
+  }
+
+  .lp-guide-focus,
+  .lp-guide-unlock {
+    padding: 8px;
+  }
+
+  /* Briefing facts become stacked facts instead of a crowded chip row. */
+  .briefing-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .briefing-facts span {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------
+   Very narrow phone refinement
+   Breakpoint: <= 380px
+
+   Purpose:
+   Protect usability on small/older phones. At this size we remove the least
+   important visual density first: extra metadata, tall text blocks, and wide
+   spacing. Primary content and actions remain available.
+   -------------------------------------------- */
+@media (max-width: 380px) {
+  .practice-container,
+  .practice-container-briefing {
+    padding: 8px 6px 16px;
+  }
+
+  .lp-hero-main,
+  .lp-hero-progress,
+  .learning-next-step,
+  .lp-level-header,
+  .lp-topic-row,
+  .lp-snapshot-card,
+  .explanation-card {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .lp-hero-main h1 {
+    font-size: 1.24rem;
+  }
+
+  .lp-hero-main p,
+  .learning-next-step p,
+  .lp-level-main p,
+  .lp-topic-desc,
+  .lp-topic-objectives,
+  .lp-topic-readiness,
+  .lp-lock-reason,
+  .lp-snapshot-card p {
+    font-size: 0.74rem;
+  }
+
+  .lp-progress-ring-container.ring-hero {
+    width: 56px;
+    height: 56px;
+  }
+
+  .lp-topic-desc,
+  .lp-topic-objectives {
+    -webkit-line-clamp: 1;
+  }
+
+  /*
+   * Hide metadata only on very narrow phones. The card still keeps title,
+   * status, description/objective, progress, readiness, and action.
+   */
+  .lp-topic-metadata {
+    display: none;
+  }
+
+  .lp-snapshot-grid span {
+    padding: 7px;
+    font-size: 0.66rem;
+  }
+
+  .explanation-heading h1 {
+    font-size: 1.18rem;
+  }
+
+  .briefing-panel,
+  .briefing-note {
+    padding: 10px;
+  }
+}
+
+/* --------------------------------------------
+   Touch-device polish
+   Breakpoint: <= 760px and coarse pointer
+
+   Purpose:
+   On touch screens, hover lift effects can feel like jumpy movement. Keep the
+   UI stable while preserving the same buttons and interactions.
+   -------------------------------------------- */
+@media (max-width: 760px) and (hover: none) and (pointer: coarse) {
+  .lp-level-tabs button:hover,
+  .lp-topic-action:hover:not(:disabled),
+  .btn-topic-action:hover:not(:disabled),
+  .lp-arena-ready-item:hover {
+    transform: none;
+  }
+}
+
+/* ============================================
+   RESPONSIVE STABILITY + DEVICE POLISH PASS
+   --------------------------------------------
+   Append-only layer: protects the compact desktop look while correcting
+   tablet/mobile cascade conflicts, overflow edge-cases, touch targets,
+   and keyboard accessibility.
+   ============================================ */
+
+.practice-learning-page,
+.practice-learning-page * {
+  box-sizing: border-box;
+}
+
+.learning-path-hero > *,
+.lp-shell > *,
+.briefing-grid > *,
+.lp-topic-row > *,
+.lp-level-header > *,
+.learning-next-step > * {
+  min-width: 0;
+}
+
+.lp-topic-title-row h3,
+.lp-level-main h2,
+.learning-next-step h2,
+.lp-snapshot-card h2,
+.explanation-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.lp-level-tabs button:focus-visible,
+.lp-topic-action:focus-visible,
+.btn-topic-action:focus-visible,
+.lp-arena-ready-item:focus-visible,
+.explanation-back:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.26);
+  outline-offset: 2px;
+}
+
+/* Tablet correction: the compact desktop pass reintroduced the sidebar column.
+   This restores the intended tablet flow without touching desktop. */
+@media (max-width: 1040px) and (min-width: 761px) {
+  .practice-container {
+    padding-inline: 12px;
+  }
+
+  .learning-path-hero {
+    grid-template-columns: minmax(0, 1fr) 140px;
+  }
+
+  .learning-next-step {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .btn-next-step {
+    width: auto;
+    min-width: 132px;
+  }
+
+  .lp-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-snapshot {
+    position: static;
+    order: -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .lp-snapshot-card {
+    height: 100%;
+  }
+
+  .lp-snapshot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-topic-row {
+    grid-template-columns: minmax(0, 1fr) 128px 98px;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .lp-snapshot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-snapshot-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-learning-page {
+    overflow-x: hidden;
+  }
+
+  .lp-arena-compact {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lp-arena-compact-actions {
+    justify-content: stretch;
+  }
+
+  .lp-arena-ready-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .practice-container,
+  .practice-container-briefing {
+    padding-inline: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+
+  .lp-level-tabs {
+    scroll-padding-inline: 10px;
+    mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  }
+
+  .lp-level-tabs button {
+    min-height: 38px;
+  }
+
+  .learning-next-step {
+    align-content: start;
+  }
+
+  .lp-topic-title-row {
+    align-items: flex-start;
+  }
+
+  .lp-topic-title-row h3 {
+    flex: 1 1 13rem;
+    min-width: 0;
+  }
+
+  .lp-status {
+    min-height: 22px;
+    align-items: center;
+  }
+
+  .lp-topic-action,
+  .btn-topic-action,
+  .explanation-actions .btn {
+    min-height: 42px;
+  }
+
+  .lp-arena-ready-item {
+    min-height: 42px;
+  }
+
+  .lp-topic-progress-bar {
+    min-width: 100%;
+  }
+
+  .briefing-objectives {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lp-level-tabs {
+    margin-inline: -6px;
+    padding-inline: 6px;
+  }
+
+  .lp-topic-title-row h3 {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .lp-topic-metadata {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .lp-topic-metadata span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .lp-level-footnote {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-level-footnote span {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .lp-level-footnote {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-topic-action,
+  .btn-topic-action,
+  .explanation-actions .btn {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-progress-ring-fill,
+  .lp-level-tabs button,
+  .lp-topic-action,
+  .btn-topic-action,
+  .lp-arena-ready-item {
+    transition: none;
+  }
+
+  .lp-level-tabs button:hover,
+  .lp-topic-action:hover:not(:disabled),
+  .btn-topic-action:hover:not(:disabled),
+  .lp-arena-ready-item:hover {
+    transform: none;
+  }
+}
+
+/* Shared product foundation alignment.
+   This final layer keeps the existing learning journey intact while resolving
+   earlier cascade duplication into common product surfaces, status pills,
+   compact grids, and mobile touch sizing. */
+.practice-container.product-container {
+  max-width: 1180px;
+}
+
+.lp-hero-main,
+.lp-hero-progress,
+.learning-next-step,
+.lp-level-section,
+.lp-snapshot-card,
+.explanation-card {
+  background: var(--lp-surface);
+  border-color: var(--lp-border);
+  border-radius: var(--lp-radius);
+  box-shadow: var(--lp-shadow);
+}
+
+.lp-level-header,
+.lp-topic-row,
+.lp-progress-ring-text,
+.briefing-panel-primary,
+.concept-browser-panel {
+  background: var(--lp-surface);
+}
+
+.lp-hero-stats span,
+.lp-topic-metadata span,
+.lp-level-footnote,
+.lp-guide-focus,
+.lp-guide-unlock,
+.lp-snapshot-grid span,
+.briefing-panel,
+.briefing-note {
+  background: var(--lp-surface-soft);
+  border-color: var(--lp-border);
+  border-radius: var(--lp-radius-card);
+}
+
+.learning-kicker,
+.explanation-kicker,
+.briefing-panel-kicker,
+.lp-level-index,
+.lp-level-main p,
+.lp-topic-desc,
+.lp-topic-objectives,
+.lp-topic-progress span,
+.lp-topic-progress small,
+.lp-snapshot-card p,
+.lp-snapshot-grid span,
+.lp-guide-focus span,
+.lp-guide-unlock span,
+.briefing-panel p,
+.briefing-note {
+  color: var(--lp-muted);
+  letter-spacing: 0;
+}
+
+.lp-hero-main h1,
+.learning-next-step h2,
+.lp-level-main h2,
+.lp-topic-title-row h3,
+.lp-snapshot-card h2,
+.lp-snapshot-card > strong,
+.lp-snapshot-grid b,
+.lp-guide-focus strong,
+.lp-guide-unlock strong,
+.briefing-panel h3,
+.explanation-heading h1 {
+  color: var(--lp-text);
+  letter-spacing: 0;
+}
+
+.explanation-heading h1 {
+  font-size: 1.64rem;
+}
+
+.lp-status.product-status-pill {
+  padding: 4px 8px;
+  font-size: 0.68rem;
+}
+
+.lp-topic-action,
+.btn-topic-action {
+  border-radius: var(--product-radius-control);
+}
+
+@media (max-width: 760px) {
+
+  .lp-hero-main h1 {
+    font-size: 1.38rem;
+  }
+
+  .explanation-heading h1 {
+    font-size: 1.34rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .practice-container.product-container,
+  .practice-container-briefing.product-container {
+    padding: 10px 8px 18px;
+  }
+}
+
+/* Minimal top layout pass: use the freed sidebar space for a clear mission area. */
+.learning-path-hero {
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  grid-template-areas:
+    "intro progress"
+    "intro next";
+  align-items: stretch;
+}
+
+.lp-hero-main {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e5eefb;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(59, 130, 246, 0.28), transparent 34%),
+    linear-gradient(135deg, #0f172a, #172554 62%, #1e293b);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+}
+
+.lp-hero-main .learning-kicker {
+  color: #bfdbfe;
+}
+
+.lp-hero-main h1 {
+  color: #ffffff;
+}
+
+.lp-hero-main p {
+  color: #cbd5e1;
+}
+
+.lp-hero-progress {
+  grid-area: progress;
+  display: grid;
+  place-items: stretch;
+  align-content: start;
+  gap: 10px;
+  text-align: left;
+}
+
+.learning-next-step {
+  grid-area: next;
+}
+
+.lp-progress-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lp-progress-summary-head strong {
+  color: var(--lp-primary);
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.lp-progress-linear {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius-pill);
+  background: #e8eef6;
+}
+
+.lp-progress-linear span {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lp-primary), #3b82f6);
+  transition: width 0.45s ease;
+}
+
+.lp-progress-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.lp-progress-summary-grid span {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius-card);
+  background: var(--lp-surface-soft);
+  color: var(--lp-muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.lp-progress-summary-grid b {
+  color: var(--lp-text);
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 900px) {
+  .learning-path-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "progress"
+      "next";
+  }
+}
+
+@media (max-width: 520px) {
+  .lp-progress-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-progress-summary-grid span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Compact rhythm pass: preserve the guided path while reducing duplicate air. */
+.practice-container.product-container,
+.practice-container-briefing.product-container {
+  padding: 12px 14px 18px;
+}
+
+.learning-path-hero,
+.lp-shell,
+.lp-level-stack,
+.lp-snapshot,
+.briefing-grid {
+  gap: 10px;
+}
+
+.learning-path-hero {
+  margin-bottom: 8px;
+}
+
+.lp-hero-main,
+.lp-hero-progress,
+.learning-next-step,
+.lp-level-header,
+.lp-topic-row,
+.lp-snapshot-card,
+.explanation-card {
+  padding: 10px;
+}
+
+.lp-hero-main h1 {
+  font-size: 1.46rem;
+}
+
+.lp-hero-main p,
+.learning-next-step p,
+.lp-level-main p,
+.lp-topic-desc,
+.lp-snapshot-card p {
+  font-size: 0.8rem;
+}
+
+.lp-hero-stats {
+  margin-top: 8px;
+}
+
+.lp-level-tabs {
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lp-level-tabs button {
+  min-height: 32px;
+  padding: 5px 10px;
+}
+
+.lp-topic-row {
+  grid-template-columns: minmax(0, 1fr) 130px 100px;
+  gap: 10px;
+}
+
+.lp-topic-metadata {
+  margin-top: 6px;
+}
+
+.lp-topic-action,
+.btn-topic-action {
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.lp-level-footnote,
+.lp-locked-preview,
+.briefing-panel,
+.briefing-note {
+  padding: 9px 10px;
+}
+
+.explanation-heading {
+  margin-bottom: 8px;
+}
+
+.explanation-actions {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .practice-container.product-container,
+  .practice-container-briefing.product-container {
+    padding: 10px 8px 16px;
+  }
+
+  .lp-topic-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lp-topic-action,
+  .btn-topic-action {
+    min-height: 40px;
+  }
+}
+
+/* Desktop hero organization: mission first, progress and next step second. */
+@media (min-width: 901px) {
+  .learning-path-hero {
+    grid-template-columns: minmax(260px, 0.85fr) minmax(360px, 1.15fr);
+    grid-template-areas:
+      "intro intro"
+      "progress next";
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .lp-hero-main {
+    min-height: 180px;
+    padding: 18px;
+  }
+
+  .lp-hero-main h1 {
+    max-width: 760px;
+    font-size: 1.72rem;
+  }
+
+  .lp-hero-main p {
+    max-width: 720px;
+    font-size: 0.9rem;
+  }
+
+  .lp-hero-progress,
+  .learning-next-step {
+    min-height: 150px;
+  }
+
+  .lp-shell,
+  .lp-level-stack,
+  .lp-level-section {
+    width: 100%;
+  }
+
+  .lp-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

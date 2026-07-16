@@ -1,0 +1,63 @@
+{
+  "name": "systems-arena-frontend",
+  "version": "2.1.0",
+  "author": "Derrick Bwalya",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "private": true,
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^14.1.0",
+    "@testing-library/user-event": "^14.5.0",
+    "axios": "^1.6.2",
+    "lucide-react": "^1.16.0",
+    "monaco-editor": "0.55.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "react-scripts": "5.0.1",
+    "socket.io-client": "^4.8.3"
+  },
+  "scripts": {
+    "copy:monaco": "node scripts/copyMonacoAssets.js",
+    "prestart": "npm run copy:monaco",
+    "start": "vite",
+    "prebuild": "npm run copy:monaco",
+    "build": "vite build",
+    "build:summary": "node scripts/summarizeBuild.js",
+    "preview": "vite preview",
+    "ci": "npm run test:ci && npm run build",
+    "verify": "npm run test:ci && npm run build && npm run build:summary",
+    "smoke:production": "node scripts/productionSmoke.js",
+    "test": "react-scripts test --watchAll=false --coverage",
+    "test:ci": "react-scripts test --watchAll=false --coverage",
+    "test:watch": "react-scripts test"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx}",
+      "!src/components/CodeEditor/CodeEditor.jsx"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@vitejs/plugin-react": "^6.0.2",
+    "vite": "^8.0.16"
+  }
+}

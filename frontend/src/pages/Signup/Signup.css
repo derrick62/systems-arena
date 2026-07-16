@@ -1,0 +1,130 @@
+/**
+ * Signup.css - Signup-specific auth accents
+ * -----------------------------------------
+ * The shared auth shell lives in Login.css. This file only keeps the signup
+ * accent and password-strength controls.
+ */
+
+@import "../Login/Login.css";
+
+.signup-page {
+    --auth-accent: var(--product-success, #16a34a);
+    --auth-accent-hover: var(--color-success-hover, #15803d);
+}
+
+.signup-container .btn-signup {
+    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.18);
+}
+
+.password-strength {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin: -2px 0 2px;
+    padding: 2px 1px 0;
+}
+
+.strength-bar-container {
+    min-width: 0;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--product-radius-pill, 999px);
+    background: var(--product-border);
+}
+
+.strength-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.strength-label {
+    color: var(--product-text-muted, #64748b);
+    font-size: 0.72rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.legal-acceptance {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 10px;
+    border: 1px solid var(--auth-border, var(--product-border));
+    border-radius: 8px;
+    background: var(--auth-surface-soft, #f8fafc);
+    color: var(--auth-text, #0f172a);
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.legal-acceptance a, .all-policies-link { color:var(--auth-accent-hover); font-weight:900; }
+.all-policies-link { justify-self:start; font-size:.75rem; }
+
+.legal-acceptance input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--auth-accent, #16a34a);
+}
+
+.legal-acceptance small {
+    display: block;
+    margin-top: 2px;
+    color: var(--auth-muted, #64748b);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.legal-meaning-panel {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--auth-border, var(--product-border));
+    border-radius: 8px;
+    background: var(--auth-surface);
+}
+
+.legal-meaning-panel strong {
+    color: var(--auth-text, #0f172a);
+    font-size: 0.78rem;
+    font-weight: 900;
+}
+
+.legal-meaning-panel ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-left: 18px;
+}
+
+.legal-meaning-panel li {
+    color: var(--auth-muted, #64748b);
+    font-size: 0.75rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.legal-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: -3px;
+}
+
+.legal-link-list a {
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+@media (max-width: 380px) {
+    .password-strength {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+}

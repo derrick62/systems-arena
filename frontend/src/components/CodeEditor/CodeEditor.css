@@ -1,0 +1,10 @@
+.editor-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.editor-loading-error {
+  color: #b42318;
+}

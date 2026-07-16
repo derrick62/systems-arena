@@ -1,0 +1,39 @@
+/* Theme composition rules. Component colors live in semantic tokens. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+  background:var(--product-page-bg);
+  color:var(--product-text);
+}
+
+html[data-theme="dark"] :is(input,textarea,select) {
+  border-color:var(--product-border-strong);
+  background:var(--product-surface);
+  color:var(--product-text);
+}
+html[data-theme="dark"] :is(input,textarea)::placeholder { color:var(--product-text-faint); }
+html[data-theme="dark"] :is(input,textarea,select):hover:not(:disabled) { border-color:var(--product-border-strong); }
+html[data-theme="dark"] :is(input,textarea,select):focus { border-color:var(--product-primary); box-shadow:0 0 0 4px var(--product-focus-ring); }
+html[data-theme="dark"] :is(input,textarea):read-only { background:var(--product-surface-soft); color:var(--product-text-muted); }
+html[data-theme="dark"] :is(input,textarea,select,button,.btn):disabled {
+  background:var(--product-disabled-bg);
+  border-color:var(--product-border);
+  color:var(--product-disabled-text);
+  opacity:.72;
+  box-shadow:none;
+}
+
+html[data-theme="dark"] a { color:var(--product-primary); }
+html[data-theme="dark"] a:hover { color:var(--product-primary-hover); }
+html[data-theme="dark"] :is(button,a,input,textarea,select) {
+  transition:border-color .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+html[data-theme="dark"] :is(button,a,input,textarea,select):focus-visible { outline-color:var(--product-primary); }
+
+html[data-theme="dark"] :is(.practice-learning-page,.practice-arena-page,.arena-page,.admin-layout,.admin-content) {
+  background:var(--product-page-bg);
+  color:var(--product-text);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme="dark"] :is(button,a,input,textarea,select) { transition:none; }
+}

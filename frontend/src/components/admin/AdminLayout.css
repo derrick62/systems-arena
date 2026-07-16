@@ -1,0 +1,873 @@
+/**
+ * AdminLayout.css - Admin Panel Layout Styles
+ * --------------------------------------------
+ * Fixed topbar, fixed sidebar, responsive with icon-only mode.
+ * Mobile-friendly with hamburger menu.
+ */
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+
+:root {
+    --topbar-height: 56px;
+    --sidebar-width: 210px;
+    --sidebar-collapsed-width: 70px;
+    --admin-chrome-bg: #1e293b;
+    --admin-chrome-bg-strong: #182234;
+    --admin-chrome-border: #334155;
+    --admin-chrome-control-bg: #27364a;
+    --admin-chrome-control-hover: #334155;
+    --admin-chrome-control-border: #475569;
+    --admin-chrome-text: #e2e8f0;
+    --admin-chrome-text-muted: #cbd5e1;
+    --admin-chrome-text-strong: #f8fafc;
+    --admin-chrome-accent: #60a5fa;
+}
+
+/* ============================================
+   LAYOUT BASE
+   ============================================ */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--product-page-bg);
+}
+
+/* ============================================
+   TOPBAR (Fixed)
+   ============================================ */
+
+.admin-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topbar-height);
+    background: var(--admin-chrome-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 100;
+    border-bottom: 1px solid var(--admin-chrome-border);
+}
+
+.admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.admin-hamburger {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    background: var(--admin-chrome-control-bg);
+    border: 1px solid var(--admin-chrome-control-border);
+    color: var(--admin-chrome-text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.admin-hamburger:hover {
+    background: var(--admin-chrome-control-hover);
+}
+
+.admin-collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--admin-chrome-control-bg);
+    border: 1px solid var(--admin-chrome-control-border);
+    color: var(--admin-chrome-text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.15s;
+}
+
+.admin-collapse-btn:hover {
+    background: var(--admin-chrome-control-hover);
+    color: var(--admin-chrome-text);
+}
+
+.admin-hamburger svg,
+.admin-collapse-btn svg,
+.admin-account-trigger svg,
+.admin-account-menu button svg,
+.nav-icon svg {
+    flex-shrink: 0;
+}
+
+.admin-topbar-context {
+    min-width: 0;
+}
+
+.admin-topbar-context span {
+    display: block;
+    color: var(--product-text-faint);
+    font-size: 0.66rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.admin-topbar-title {
+    margin: 2px 0 0;
+    font-size: 1rem;
+    color: var(--admin-chrome-text-strong);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-user-avatar {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--product-info-bg);
+    color: var(--product-info-text);
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.admin-user-info {
+    color: var(--admin-chrome-text);
+    font-size: 0.84rem;
+    font-weight: 800;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-account-menu-wrap {
+    position: relative;
+}
+
+.admin-account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 5px 9px;
+    border: 1px solid var(--admin-chrome-control-border);
+    border-radius: 8px;
+    background: var(--admin-chrome-control-bg);
+    color: var(--admin-chrome-text);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.admin-account-trigger:hover,
+.admin-account-trigger:focus-visible {
+    outline: none;
+    border-color: var(--admin-chrome-accent);
+    background: var(--admin-chrome-control-hover);
+    color: var(--admin-chrome-text-strong);
+}
+
+.admin-account-chevron {
+    color: var(--product-text-faint);
+    font-size: 0.72rem;
+}
+
+.admin-account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 130;
+    width: 190px;
+    padding: 6px;
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    background: var(--product-surface);
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.18);
+}
+
+.admin-account-section-label {
+    display: block;
+    padding: 7px 10px 3px;
+    color: var(--product-text-faint);
+    font-size: 0.66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.admin-account-menu button {
+    width: 100%;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--product-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.admin-account-menu button:hover,
+.admin-account-menu button:focus-visible {
+    outline: none;
+    background: var(--product-hover-surface);
+    color: var(--product-text);
+}
+
+.admin-account-menu .danger {
+    color: var(--product-error-text);
+}
+
+/* ============================================
+   SIDEBAR OVERLAY (Mobile)
+   ============================================ */
+
+.admin-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+}
+
+/* ============================================
+   SIDEBAR (Fixed)
+   ============================================ */
+
+.admin-sidebar {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--topbar-height));
+    background: var(--admin-chrome-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 95;
+    transition: width 0.2s ease;
+    overflow-y: auto;   /* Changed from hidden to auto */
+    overflow-x: hidden;
+}
+
+.admin-nav {
+    flex: 1;
+    padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.admin-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px 0;
+}
+
+.admin-nav-group-label {
+    padding: 6px 16px 3px;
+    color: var(--product-text-muted);
+    font-size: 0.62rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 32px;
+    padding: 6px 14px;
+    color: var(--admin-chrome-text-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.admin-nav-link:hover {
+    background: var(--admin-chrome-control-bg);
+    color: var(--admin-chrome-text);
+}
+
+.admin-nav-link.active {
+    background: var(--admin-chrome-control-hover);
+    color: var(--admin-chrome-text-strong);
+    border-left-color: var(--admin-chrome-accent);
+}
+
+.nav-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--admin-chrome-control-hover);
+    color: var(--admin-chrome-text-muted);
+    font-size: 0.62rem;
+    font-weight: 900;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.admin-nav-link.active .nav-icon {
+    background: var(--product-info-bg);
+    color: var(--product-info-text);
+}
+
+.nav-label {
+    transition: opacity 0.15s;
+}
+
+/* Sidebar Footer */
+.admin-sidebar-footer {
+    border-top: 1px solid var(--admin-chrome-border);
+    padding: 7px 0;
+}
+
+.nav-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.logout-link {
+    margin: 0 8px;
+    min-height: 34px;
+    border: 1px solid rgba(248, 113, 113, 0.32);
+    border-radius: 8px;
+    background: rgba(127, 29, 29, 0.22);
+    color: var(--product-error-border) !important;
+}
+
+.logout-link:hover {
+    background: rgba(127, 29, 29, 0.45) !important;
+    color: #ffffff !important;
+}
+
+.logout-link .nav-icon {
+    background: rgba(127, 29, 29, 0.5);
+    color: var(--product-error-border);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.admin-content {
+    margin-left: var(--sidebar-width);
+    margin-top: var(--topbar-height);
+    padding: 22px;
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    transition: margin-left 0.2s ease;
+}
+
+.admin-account-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--product-info-border);
+    border-radius: 8px;
+    background: var(--product-info-bg);
+    color: var(--product-info-text);
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+.admin-account-notice button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--product-info-text);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.admin-account-notice button:hover,
+.admin-account-notice button:focus-visible {
+    outline: none;
+    background: var(--product-info-bg);
+}
+
+/* ============================================
+   COLLAPSED SIDEBAR (Tablet)
+   ============================================ */
+
+.sidebar-collapsed .admin-sidebar {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-collapsed .admin-content {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+.sidebar-collapsed .nav-label {
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.sidebar-collapsed .admin-nav-link {
+    justify-content: center;
+    padding: 8px;
+}
+
+.sidebar-collapsed .admin-nav-group-label {
+    opacity: 0;
+    height: 4px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.sidebar-collapsed .logout-link {
+    margin: 0 6px;
+}
+
+/* ============================================
+   MOBILE (Hamburger Menu)
+   ============================================ */
+
+@media (max-width: 767px) {
+    .admin-hamburger {
+        display: inline-flex;
+    }
+
+    .admin-collapse-btn {
+        display: none;
+    }
+
+    .admin-topbar-title {
+        font-size: 0.9rem;
+    }
+
+    .admin-topbar-context span {
+        display: none;
+    }
+
+    .admin-account-trigger .admin-user-info,
+    .admin-account-chevron {
+        display: none;
+    }
+
+    .admin-account-trigger {
+        padding: 5px;
+    }
+
+    /* Sidebar hidden by default, slides in */
+    .admin-sidebar {
+        left: calc(-1 * var(--sidebar-width));
+        width: var(--sidebar-width);
+        z-index: 95;
+    }
+
+    .admin-sidebar.sidebar-open {
+        left: 0;
+    }
+
+    .admin-sidebar-overlay {
+        display: block;
+    }
+
+    /* Content takes full width */
+    .admin-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .sidebar-collapsed .admin-content {
+        margin-left: 0;
+    }
+
+    .sidebar-collapsed .admin-sidebar {
+        width: var(--sidebar-width);
+    }
+}
+
+/* ============================================
+   LOADING
+   ============================================ */
+
+.admin-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 12px;
+    color: var(--product-text-muted);
+}
+
+.admin-loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--product-border);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   MOBILE ADMIN DRAWER ENHANCEMENT
+   ============================================
+   Desktop/base layout remains protected above this point.
+   These rules only refine the existing mobile hamburger/sidebar behavior.
+   The same sidebarOpen state, permission-filtered nav groups, account menu,
+   logout flow, and route handling continue to work exactly as before.
+   ============================================ */
+
+/*
+ * The optional mobile drawer header is added in AdminLayout.jsx for context.
+ * It must stay hidden on desktop so the fixed sidebar/collapsed-sidebar layout
+ * remains exactly as it was before this mobile refinement.
+ */
+.admin-sidebar-mobile-header {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    :root {
+        /* A phone drawer should feel intentional, but never cover the whole screen. */
+        --admin-mobile-drawer-width: min(86vw, 320px);
+    }
+
+    /* Keep the topbar compact and stable on mobile. */
+    .admin-topbar {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .admin-topbar-left {
+        flex: 1 1 auto;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .admin-topbar-right {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    .admin-hamburger {
+        min-height: 36px;
+        border-radius: 10px;
+    }
+
+    .admin-topbar-title {
+        max-width: min(48vw, 230px);
+        font-size: 0.92rem;
+    }
+
+    .admin-account-trigger {
+        min-height: 36px;
+        border-radius: 10px;
+    }
+
+    .admin-user-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Keep the account menu reachable and inside narrow screens. */
+    .admin-account-menu {
+        position: fixed;
+        top: calc(var(--topbar-height) + 8px);
+        right: 10px;
+        width: min(220px, calc(100vw - 20px));
+        max-height: calc(100dvh - var(--topbar-height) - 18px);
+        overflow-y: auto;
+    }
+
+    /* The overlay is rendered only when sidebarOpen is true. */
+    .admin-sidebar-overlay {
+        display: block;
+        z-index: 90;
+        background: rgba(15, 23, 42, 0.62);
+        backdrop-filter: blur(3px);
+    }
+
+    /*
+     * Convert the existing fixed sidebar into a mobile drawer.
+     * We use transform instead of animating left so the drawer is smoother and
+     * the desktop left/margin layout remains untouched outside this breakpoint.
+     */
+    .admin-sidebar,
+    .sidebar-collapsed .admin-sidebar {
+        left: 0;
+        width: var(--admin-mobile-drawer-width);
+        max-width: var(--admin-mobile-drawer-width);
+        height: calc(100dvh - var(--topbar-height));
+        transform: translateX(-105%);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        box-shadow: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .admin-sidebar.sidebar-open,
+    .sidebar-collapsed .admin-sidebar.sidebar-open {
+        transform: translateX(0);
+        box-shadow: 18px 0 38px rgba(15, 23, 42, 0.26);
+    }
+
+    /* Drawer header appears only on mobile to orient the admin. */
+    .admin-sidebar-mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 14px 12px;
+        background: linear-gradient(180deg, var(--admin-chrome-bg) 0%, var(--admin-chrome-bg-strong) 100%);
+        border-bottom: 1px solid var(--admin-chrome-border);
+    }
+
+    .admin-sidebar-mobile-header div {
+        min-width: 0;
+    }
+
+    .admin-sidebar-mobile-header span {
+        display: block;
+        color: var(--product-text-faint);
+        font-size: 0.66rem;
+        font-weight: 900;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .admin-sidebar-mobile-header strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--admin-chrome-text-strong);
+        font-size: 1rem;
+        font-weight: 900;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-sidebar-mobile-close {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--admin-chrome-control-border);
+        border-radius: 10px;
+        background: var(--admin-chrome-control-bg);
+        color: var(--admin-chrome-text);
+        cursor: pointer;
+        font: inherit;
+        font-size: 1.25rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .admin-sidebar-mobile-close:hover,
+    .admin-sidebar-mobile-close:focus-visible {
+        outline: none;
+        background: var(--admin-chrome-control-hover);
+        border-color: var(--admin-chrome-accent);
+    }
+
+    /* Larger touch targets make admin navigation less error-prone on phones. */
+    .admin-nav {
+        padding: 8px 0;
+        gap: 4px;
+    }
+
+    .admin-nav-group {
+        gap: 3px;
+        padding: 7px 0;
+    }
+
+    .admin-nav-group + .admin-nav-group {
+        border-top: 1px solid rgba(51, 65, 85, 0.72);
+    }
+
+    .admin-nav-group-label {
+        padding: 7px 16px 5px;
+        color: var(--product-text-faint);
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+    }
+
+    .admin-nav-link {
+        min-height: 44px;
+        margin: 0 8px;
+        padding: 10px 12px;
+        border-left-width: 0;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        white-space: normal;
+    }
+
+    .admin-nav-link.active {
+        border-left-color: transparent;
+        background: rgba(37, 99, 235, 0.24);
+        box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.28);
+    }
+
+    /*
+     * Mobile ignores desktop/tablet collapsed-sidebar presentation.
+     * If an admin collapses the sidebar on desktop and then resizes to mobile,
+     * the drawer should still show readable labels and normal row alignment.
+     */
+    .sidebar-collapsed .admin-nav-link {
+        justify-content: flex-start;
+        padding: 10px 12px;
+    }
+
+    .sidebar-collapsed .admin-nav-group-label {
+        opacity: 1;
+        height: auto;
+        padding: 7px 16px 5px;
+        overflow: visible;
+    }
+
+    .sidebar-collapsed .nav-label {
+        opacity: 1;
+        position: static;
+        pointer-events: auto;
+    }
+
+    .sidebar-collapsed .logout-link {
+        margin: 0 8px;
+    }
+
+    .nav-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+    }
+
+    .nav-label {
+        opacity: 1;
+        position: static;
+        pointer-events: auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .admin-sidebar-footer {
+        padding: 10px 0 12px;
+    }
+
+    .logout-link {
+        min-height: 44px;
+        margin: 0 8px;
+        border-radius: 10px;
+    }
+
+    /* Main admin pages get the full phone width while the drawer owns navigation. */
+    .admin-content,
+    .sidebar-collapsed .admin-content {
+        margin-left: 0;
+        max-width: none;
+        width: 100%;
+        padding: 14px 12px 22px;
+    }
+
+    .admin-account-notice {
+        align-items: flex-start;
+        padding: 10px;
+        font-size: 0.82rem;
+    }
+}
+
+html[data-theme="dark"] {
+    --admin-chrome-bg: #0d1422;
+    --admin-chrome-bg-strong: #090e1a;
+    --admin-chrome-border: #344258;
+    --admin-chrome-control-bg: #111827;
+    --admin-chrome-control-hover: #263750;
+    --admin-chrome-control-border: #344258;
+    --admin-chrome-text: #e5edf7;
+    --admin-chrome-text-muted: #c8d4e3;
+    --admin-chrome-text-strong: #f8fbff;
+    --admin-chrome-accent: #9cc9ff;
+}
+
+html[data-theme="dark"] .admin-account-menu {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] .admin-account-menu button:hover,
+html[data-theme="dark"] .admin-account-menu button:focus-visible {
+    border-color: var(--product-border-strong);
+    background: var(--product-hover-surface);
+}
+
+@media (max-width: 420px) {
+    /* Very small phones need the title and controls to stay compact. */
+    .admin-topbar {
+        padding: 0 8px;
+    }
+
+    .admin-hamburger span {
+        display: none;
+    }
+
+    .admin-topbar-title {
+        max-width: 45vw;
+        font-size: 0.86rem;
+    }
+
+    .admin-sidebar,
+    .sidebar-collapsed .admin-sidebar {
+        width: min(90vw, 310px);
+        max-width: min(90vw, 310px);
+    }
+
+    .admin-content,
+    .sidebar-collapsed .admin-content {
+        padding: 12px 10px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar,
+    .sidebar-collapsed .admin-sidebar {
+        transition: none;
+    }
+}

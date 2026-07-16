@@ -1,0 +1,1860 @@
+/**
+ * Lobby.css - Matchmaking Lobby Styles
+ * -------------------------------------
+ * Polished lobby with live status hierarchy, scrollable player list,
+ * bounded concept selection modal, incoming challenge urgency, and
+ * responsive design. Uses the app's shared header-height contract.
+ */
+
+/* ============================================
+   Page
+   ============================================ */
+
+.lobby-page {
+  --lobby-surface: var(--product-surface);
+  --lobby-surface-soft: var(--product-surface-soft);
+  --lobby-border: var(--product-border);
+  --lobby-border-strong: var(--product-border-strong);
+  --lobby-text: var(--product-text);
+  --lobby-muted: var(--product-text-muted);
+  --lobby-faint: var(--product-text-faint);
+  --lobby-primary: var(--product-primary);
+  --lobby-primary-hover: var(--product-primary-hover);
+  --lobby-primary-soft: var(--product-primary-soft);
+  --lobby-radius: var(--product-radius-panel);
+  --lobby-radius-card: var(--product-radius-card);
+  --lobby-shadow: var(--product-shadow-sm);
+
+  min-height: 100vh;
+  background: var(--product-page-bg);
+  color: var(--lobby-text);
+}
+
+.lobby-container {
+  max-width: 1040px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--app-header-height, 56px) - 32px);
+  gap: 10px;
+  min-height: 0;
+}
+
+/* ============================================
+   Lobby Status Hero
+   ============================================ */
+
+.lobby-status-hero {
+  background: var(--lobby-surface);
+  padding: 14px 16px;
+  border-radius: var(--lobby-radius);
+  border: 1px solid var(--lobby-border);
+  box-shadow: var(--lobby-shadow);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lobby-hero-main h2 {
+  margin: 0;
+  font-size: 1.24rem;
+  color: var(--lobby-text);
+  letter-spacing: 0;
+}
+
+.lobby-hero-main p {
+  margin: 5px 0 0;
+  color: var(--lobby-muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.lobby-state-card {
+  border: 1px solid var(--lobby-border-strong);
+  border-radius: var(--lobby-radius-card);
+  background: var(--lobby-surface-soft);
+  padding: 10px;
+  display: grid;
+  gap: 9px;
+}
+
+.lobby-state-topline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lobby-state-topline strong {
+  color: var(--lobby-text);
+  font-size: 0.88rem;
+}
+
+.lobby-state-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lobby-state-grid span {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: var(--lobby-surface);
+  border: 1px solid var(--lobby-border);
+  color: var(--lobby-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lobby-state-grid b {
+  color: var(--lobby-text);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.connected {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+}
+
+.status-dot.disconnected {
+  background: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* ============================================
+   Lobby Notices
+   ============================================ */
+
+.lobby-notice {
+  padding: 9px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  animation: slideDown 0.22s ease-out;
+  flex-shrink: 0;
+}
+
+.lobby-notice div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lobby-notice strong {
+  font-size: 0.82rem;
+}
+
+.lobby-notice span {
+  font-size: 0.79rem;
+}
+
+.lobby-notice-info {
+  background: var(--product-warning-bg);
+  border: 1px solid var(--product-warning-border);
+  color: var(--product-warning-text);
+}
+
+.lobby-notice-error {
+  background: var(--product-error-bg);
+  border: 1px solid var(--product-error-border);
+  color: var(--product-error-text);
+}
+
+.lobby-notice button {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Challenge Notification
+   ============================================ */
+
+.challenge-notification {
+  background: var(--product-surface);
+  border: 1px solid var(--product-info-border);
+  border-left: 4px solid #2563eb;
+  padding: 12px 14px;
+  border-radius: 10px;
+  animation: slideDown 0.22s ease-out;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, auto) minmax(130px, auto) auto;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.challenge-request-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.challenge-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--product-selected-surface);
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.challenge-kicker {
+  color: var(--product-text-muted);
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.challenge-notification h3 {
+  margin: 2px 0;
+  color: var(--product-text);
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+.challenge-notification p {
+  margin: 0;
+  color: var(--product-text-muted);
+  font-size: 0.8rem;
+}
+
+.challenge-concept-summary {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--product-border);
+  border-radius: 9px;
+  background: var(--product-surface-soft);
+  padding: 8px 10px;
+}
+
+.challenge-concept-summary span,
+.challenge-expiry-row span {
+  color: var(--product-text-muted);
+  font-size: 0.67rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.challenge-concept-summary strong,
+.challenge-expiry-row strong {
+  color: var(--product-text);
+  font-size: 0.86rem;
+}
+
+.challenge-concept-summary small {
+  color: var(--product-text-muted);
+  font-size: 0.73rem;
+}
+
+.challenge-expiry-row {
+  display: grid;
+  gap: 6px;
+  min-width: 130px;
+}
+
+.challenge-expiry-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--product-info-bg);
+  overflow: hidden;
+}
+
+.challenge-expiry-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: #2563eb;
+  transition: width 0.25s linear;
+}
+
+.challenge-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ============================================
+   Challenge Pending
+   ============================================ */
+
+.challenge-pending {
+  background: var(--product-surface);
+  border: 1px solid var(--product-info-border);
+  border-left: 4px solid #2563eb;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--product-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.challenge-pending span:not(.pending-spinner) {
+  display: grid;
+  gap: 2px;
+}
+
+.challenge-pending small {
+  color: var(--product-text-muted);
+  font-size: 0.75rem;
+}
+
+.pending-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #3b82f6;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   Players Section (Scrollable)
+   ============================================ */
+
+.players-section {
+  background: var(--product-surface);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--product-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.players-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.players-section h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--product-text);
+}
+
+.players-section-header h3 {
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.players-reconnect-inline {
+  border-radius: 999px;
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+  border: 1px solid var(--product-error-border);
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  font-weight: 900;
+}
+
+.players-section-header span {
+  color: var(--product-text-muted);
+  font-size: 0.8rem;
+}
+
+.players-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.players-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.players-list::-webkit-scrollbar-track {
+  background: var(--product-hover-surface);
+  border-radius: 3px;
+}
+
+.players-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.players-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.player-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--product-border);
+  border-radius: 10px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  flex-shrink: 0;
+}
+
+.player-card:hover {
+  border-color: var(--product-info-border);
+  background: #fbfdff;
+}
+
+.player-card.is-pending {
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.player-busy,
+.player-in_match,
+.player-away {
+  background: var(--product-surface-soft);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.player-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--product-selected-surface);
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.player-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.player-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.player-name {
+  font-weight: 900;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.player-presence {
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.status-available {
+  color: var(--product-success-text);
+  background: var(--product-success-bg);
+}
+
+.status-busy {
+  color: var(--product-warning-text);
+  background: var(--product-warning-bg);
+}
+
+.status-in-match {
+  color: var(--product-info-text);
+  background: var(--product-info-bg);
+}
+
+.status-away {
+  color: var(--product-text-muted);
+  background: #e2e8f0;
+}
+
+.player-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.player-stat-row span {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--product-hover-surface);
+  color: var(--product-text-muted);
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+.btn-challenge {
+  min-height: 34px;
+  padding: 8px 14px;
+  color: #ffffff;
+  border: 1px solid var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-challenge:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-challenge:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  background: #cbd5e1;
+  color: var(--product-text-muted);
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   Concept Selection Modal
+   Professional challenge setup flow
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.64);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 18px;
+}
+
+.concept-modal {
+  width: min(960px, 100%);
+  background: var(--product-surface);
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+  animation: modalIn 0.22s ease-out;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.challenge-setup-modal {
+  min-height: min(620px, calc(100vh - 36px));
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.concept-modal-header {
+  min-height: 72px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--product-border);
+  background: var(--product-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.concept-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.concept-modal-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--product-selected-surface);
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.concept-modal-kicker {
+  display: block;
+  color: var(--product-text-muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+
+.concept-modal-header h3 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 1.08rem;
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.concept-modal-header p {
+  margin: 2px 0 0;
+  color: var(--product-text-muted);
+  font-size: 0.82rem;
+}
+
+.modal-close-btn {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid var(--product-border);
+  border-radius: 7px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 850;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus-visible {
+  outline: none;
+  background: var(--product-surface-soft);
+  border-color: var(--product-text-faint);
+  color: var(--product-text);
+  transform: translateY(-1px);
+}
+
+.challenge-setup-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  background: var(--product-surface-soft);
+}
+
+.concept-browser-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  border-right: 1px solid var(--product-border);
+  background: var(--product-surface);
+}
+
+.concept-browser-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.concept-browser-heading h4 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 0.96rem;
+  font-weight: 850;
+}
+
+.concept-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border: 1px solid var(--product-border);
+  border-radius: 999px;
+  background: var(--product-surface-soft);
+  color: var(--product-text-muted);
+  font-size: 0.72rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.concept-modal-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.concept-search-wrap {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--product-border);
+  border-radius: 9px;
+  background: var(--product-surface);
+  color: var(--product-text-muted);
+  padding: 0 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.concept-search-wrap:focus-within {
+  border-color: var(--product-info-border);
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.18);
+}
+
+.concept-search-wrap input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  border: 0;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--product-text);
+  background: transparent;
+}
+
+.concept-search-wrap input[type="search"]:focus {
+  outline: none;
+}
+
+.concept-filter-toggle {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--product-border);
+  border-radius: 9px;
+  background: var(--product-surface);
+  padding: 8px 10px;
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  font-weight: 850;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.concept-filter-toggle input {
+  width: 14px;
+  height: 14px;
+  accent-color: #2563eb;
+}
+
+.concept-picker {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 8px;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.concept-picker::-webkit-scrollbar {
+  width: 6px;
+}
+
+.concept-picker::-webkit-scrollbar-track {
+  background: var(--product-hover-surface);
+  border-radius: 999px;
+}
+
+.concept-picker::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.concept-picker::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.concept-option {
+  width: 100%;
+  min-height: 72px;
+  border: 1px solid var(--product-border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: var(--product-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.concept-option:hover:not(:disabled) {
+  border-color: var(--product-info-border);
+  background: #fbfdff;
+}
+
+.concept-option:focus-visible {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.concept-option.selected {
+  border-color: #2563eb;
+  background: var(--product-selected-surface);
+  box-shadow: inset 4px 0 0 #2563eb;
+}
+
+.concept-option-random {
+  border-color: var(--product-info-border);
+  background: linear-gradient(180deg, var(--product-surface) 0%, var(--product-surface-soft) 100%);
+}
+
+.concept-option.is-disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  background: var(--product-surface-soft);
+}
+
+.concept-option-check {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 2px solid var(--product-border-strong);
+  background: var(--product-surface);
+  justify-self: center;
+}
+
+.concept-option.selected .concept-option-check {
+  border-color: #2563eb;
+  background: radial-gradient(circle at center, #2563eb 42%, #ffffff 45%);
+}
+
+.concept-option-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.concept-option-copy strong {
+  color: var(--product-text);
+  font-size: 0.9rem;
+  font-weight: 850;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.concept-option-copy small {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.concept-option-count {
+  justify-self: end;
+  width: fit-content;
+  max-width: 118px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--product-hover-surface);
+  color: var(--product-text-muted);
+  font-size: 0.7rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.concept-option.selected .concept-option-count {
+  background: var(--product-info-bg);
+  color: #1d4ed8;
+}
+
+.concept-picker-empty {
+  border: 1px dashed var(--product-border-strong);
+  border-radius: 10px;
+  background: var(--product-surface-soft);
+  color: var(--product-text-muted);
+  padding: 18px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 850;
+}
+
+.match-summary-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  background: var(--product-surface-soft);
+}
+
+.match-summary-card {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  border: 1px solid var(--product-border);
+  border-radius: 11px;
+  background: var(--product-surface);
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.summary-opponent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--product-border);
+  border-radius: 10px;
+  background: var(--product-surface-soft);
+}
+
+.summary-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--product-selected-surface);
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.summary-opponent span,
+.summary-block span {
+  display: block;
+  color: var(--product-text-muted);
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.summary-opponent strong,
+.summary-block strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--product-text);
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.summary-divider {
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.summary-block {
+  display: grid;
+  gap: 2px;
+}
+
+.summary-block small {
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.summary-note {
+  margin-top: auto;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--product-info-border);
+  border-radius: 10px;
+  background: var(--product-selected-surface);
+}
+
+.summary-note strong {
+  color: var(--product-info-text);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.summary-note span {
+  color: #1e3a8a;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.concept-modal-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.concept-modal-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.concept-modal-actions .btn-primary {
+  min-height: 38px;
+}
+
+/* ============================================
+   Countdown Screen
+   ============================================ */
+
+.lobby-countdown-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lobby-countdown-card {
+  background: var(--product-surface);
+  padding: 34px 32px;
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+  text-align: center;
+  max-width: 400px;
+  width: min(100%, 400px);
+  animation: scaleIn 0.25s ease-out;
+}
+
+.lobby-countdown-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: var(--product-text);
+}
+
+.lobby-matchup {
+  font-size: 1.02rem;
+  color: var(--product-text-muted);
+  margin: 0 0 22px 0;
+}
+
+.lobby-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #2563eb;
+  font-family: "JetBrains Mono", monospace;
+  line-height: 1;
+}
+
+.timer-label {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 900px) {
+  .lobby-status-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .lobby-state-card {
+    max-width: none;
+  }
+
+  .challenge-notification {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .challenge-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 820px) {
+  .concept-modal {
+    width: min(720px, 100%);
+    max-height: calc(100vh - 28px);
+  }
+
+  .challenge-setup-modal {
+    min-height: 0;
+  }
+
+  .challenge-setup-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-browser-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--product-border);
+    max-height: 58vh;
+  }
+
+  .match-summary-panel {
+    padding: 12px 14px 14px;
+  }
+
+  .match-summary-card {
+    position: static;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .match-summary-card > .concept-modal-kicker,
+  .summary-divider {
+    display: none;
+  }
+
+  .summary-opponent,
+  .summary-note {
+    display: none;
+  }
+
+  .summary-block {
+    min-width: 0;
+  }
+
+  .concept-modal-actions {
+    grid-template-columns: auto auto;
+  }
+
+  .concept-modal-actions .btn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+}
+
+@media (max-width: 560px) {
+  .lobby-status-hero,
+  .players-section {
+    padding: 12px;
+  }
+
+  .lobby-state-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .challenge-actions {
+    justify-content: stretch;
+  }
+
+  .challenge-actions .btn {
+    flex: 1;
+  }
+
+  .player-card {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-challenge {
+    width: 100%;
+    text-align: center;
+  }
+
+  .concept-modal-header {
+    padding: 12px;
+  }
+
+  .concept-modal-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .concept-modal-header h3 {
+    font-size: 0.98rem;
+  }
+
+  .concept-modal-header p {
+    display: none;
+  }
+
+  .modal-close-btn {
+    padding: 6px 9px;
+  }
+
+  .concept-modal-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-filter-toggle {
+    justify-content: space-between;
+  }
+
+  .concept-option {
+    grid-template-columns: 18px minmax(0, 1fr);
+    min-height: 74px;
+  }
+
+  .concept-option-count {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .match-summary-card {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-modal-actions .btn {
+    width: 100%;
+  }
+
+  .lobby-countdown-card {
+    padding: 30px 22px;
+  }
+
+  .lobby-countdown-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .timer-number {
+    font-size: 2.8rem;
+  }
+}
+/* ============================================
+   Mobile Experience Refinement Only
+   --------------------------------------------
+   Desktop remains controlled by the base rules above.
+   These overrides make the lobby feel like a natural
+   mobile page instead of a fixed desktop workspace.
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Let the lobby scroll naturally on phones.
+     Desktop keeps the bounded, app-like panel above. */
+  .lobby-page {
+    min-height: 100dvh;
+    padding: 12px;
+    padding-top: calc(var(--app-header-height, 56px) + 12px);
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  .lobby-container {
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    gap: 10px;
+  }
+
+  /* Keep the status summary useful but compact. */
+  .lobby-status-hero {
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .lobby-hero-main h2 {
+    font-size: 1.12rem;
+  }
+
+  .lobby-hero-main p {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .lobby-state-card {
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .lobby-state-grid span {
+    padding: 7px 6px;
+  }
+
+  /* Notices and challenge states should stay visible without
+     becoming a second header. */
+  .lobby-notice,
+  .challenge-pending,
+  .challenge-notification {
+    border-radius: 12px;
+  }
+
+  .challenge-notification,
+  .challenge-pending {
+    position: sticky;
+    top: calc(var(--app-header-height, 56px) + 8px);
+    z-index: 20;
+  }
+
+  .challenge-notification {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .challenge-request-main {
+    align-items: flex-start;
+  }
+
+  .challenge-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .challenge-concept-summary {
+    padding: 8px;
+  }
+
+  .challenge-expiry-row {
+    min-width: 0;
+  }
+
+  /* On mobile the player list should not be a nested scroll area.
+     The page itself scrolls, which feels more natural on touch screens. */
+  .players-section {
+    flex: initial;
+    min-height: 0;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .players-list {
+    flex: initial;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    gap: 8px;
+  }
+
+  .players-section-header {
+    margin-bottom: 9px;
+  }
+
+  .players-section-header span {
+    font-size: 0.78rem;
+  }
+
+  .player-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .player-info {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .player-details {
+    flex: 1;
+  }
+
+  .player-name-row {
+    align-items: center;
+  }
+
+  .player-stat-row {
+    gap: 5px;
+  }
+
+  .player-stat-row span {
+    font-size: 0.66rem;
+  }
+
+  .btn-challenge {
+    min-height: 40px;
+    border-radius: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Very small phones need the hero copy to step back so
+     the lobby state and player actions appear sooner. */
+  .lobby-hero-main p {
+    display: none;
+  }
+
+  .lobby-state-topline {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lobby-state-grid {
+    gap: 5px;
+  }
+
+  .lobby-state-grid b {
+    font-size: 0.96rem;
+  }
+
+  /* Incoming challenge hierarchy: identity, topic, timer, then actions. */
+  .challenge-notification {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .challenge-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .challenge-pending {
+    align-items: flex-start;
+  }
+
+  .pending-spinner {
+    margin-top: 2px;
+  }
+
+  .player-card {
+    align-items: stretch;
+  }
+
+  .player-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .player-name {
+    font-size: 0.94rem;
+  }
+
+  .player-presence {
+    font-size: 0.64rem;
+  }
+
+  /* Make the challenge setup behave like a mobile sheet.
+     The header stays at the top, the topic list scrolls,
+     and the final actions remain easy to reach. */
+  .modal-overlay {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+  }
+
+  .concept-modal {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .concept-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    min-height: 62px;
+    background: var(--product-surface);
+  }
+
+  .challenge-setup-layout {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .concept-browser-panel {
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .concept-browser-heading {
+    align-items: center;
+  }
+
+  .concept-count-pill {
+    flex-shrink: 0;
+  }
+
+  .concept-picker {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+    padding-bottom: 8px;
+  }
+
+  .concept-option {
+    border-radius: 12px;
+  }
+
+  .concept-option-copy strong {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .match-summary-panel {
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--product-border);
+    background: var(--product-surface);
+  }
+
+  .match-summary-card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .summary-block small {
+    display: none;
+  }
+
+  .concept-modal-actions {
+    gap: 8px;
+  }
+
+  .concept-modal-actions .btn {
+    min-height: 42px;
+    border-radius: 9px;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Tight-phone polish: keep tap targets usable while reducing text pressure. */
+  .lobby-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .lobby-status-hero,
+  .players-section,
+  .player-card,
+  .challenge-notification,
+  .challenge-pending,
+  .lobby-notice {
+    border-radius: 10px;
+  }
+
+  .lobby-state-grid span {
+    font-size: 0.62rem;
+  }
+
+  .player-stat-row span:nth-child(3) {
+    display: none;
+  }
+
+  .challenge-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-modal-header {
+    gap: 8px;
+  }
+
+  .modal-close-btn {
+    min-height: 34px;
+    padding-inline: 8px;
+  }
+}
+
+/* Shared product foundation alignment.
+   Preserve the compact lobby workflow while using the common product surface,
+   border, status, action, and mobile sizing primitives. */
+.challenge-notification,
+.challenge-pending,
+.players-section,
+.concept-modal,
+.lobby-countdown-card,
+.match-summary-card {
+  background: var(--lobby-surface);
+  border-color: var(--lobby-border);
+  border-radius: var(--lobby-radius);
+  box-shadow: var(--lobby-shadow);
+}
+
+.lobby-state-card,
+.challenge-concept-summary,
+.player-busy,
+.player-in_match,
+.player-away,
+.empty-state,
+.concept-browser-panel,
+.match-summary-panel,
+.summary-opponent,
+.concept-picker-empty,
+.summary-block,
+.summary-note {
+  background: var(--lobby-surface-soft);
+}
+
+.players-section h3,
+.challenge-notification h3,
+.player-name,
+.concept-modal-header h3,
+.concept-browser-heading h4,
+.concept-option-copy strong,
+.summary-opponent strong,
+.summary-block strong,
+.lobby-countdown-card h2 {
+  color: var(--lobby-text);
+}
+
+.players-section-header span,
+.challenge-kicker,
+.challenge-notification p,
+.challenge-concept-summary span,
+.challenge-concept-summary small,
+.challenge-expiry-row span,
+.player-stat-row span,
+.concept-modal-kicker,
+.concept-modal-header p,
+.concept-option-copy small,
+.concept-option-count,
+.summary-opponent span,
+.summary-block span,
+.summary-block small,
+.lobby-matchup {
+  color: var(--lobby-muted);
+}
+
+.btn-challenge {
+  background: var(--product-action-bg);
+  border-color: var(--product-action-bg);
+  border-radius: var(--product-radius-control);
+  box-shadow: var(--product-shadow-action);
+}
+
+.btn-challenge:hover:not(:disabled) {
+  background: var(--product-action-bg-hover);
+  border-color: var(--product-action-bg-hover);
+}
+
+.player-presence,
+.players-reconnect-inline,
+.concept-count-pill,
+.concept-option-count,
+.timer-number {
+  border-radius: var(--product-radius-pill);
+}
+
+.concept-option,
+.summary-opponent,
+.summary-note,
+.challenge-concept-summary,
+.player-card {
+  border-color: var(--lobby-border);
+  border-radius: var(--lobby-radius-card);
+}
+
+@media (max-width: 768px) {
+  .lobby-container.product-container {
+    padding: 0;
+  }
+}
+
+/* Compact rhythm pass: show more opponents and challenge context at once. */
+.lobby-page {
+  padding: 12px;
+  padding-top: calc(var(--app-header-height, 56px) + 12px);
+}
+
+.lobby-container.product-container {
+  gap: 8px;
+  max-height: calc(100vh - var(--app-header-height, 56px) - 24px);
+  padding: 0;
+}
+
+.lobby-status-hero,
+.players-section {
+  padding: 12px;
+}
+
+.lobby-status-hero {
+  gap: 12px;
+}
+
+.lobby-state-card,
+.challenge-notification,
+.challenge-pending,
+.player-card,
+.concept-modal-header,
+.concept-browser-panel,
+.match-summary-panel,
+.match-summary-card {
+  padding: 9px;
+}
+
+.lobby-state-card,
+.players-loading,
+.players-list,
+.concept-picker,
+.match-summary-card {
+  gap: 7px;
+}
+
+.players-section-header {
+  margin-bottom: 8px;
+}
+
+.player-card {
+  gap: 10px;
+}
+
+.empty-state {
+  padding: 24px 12px;
+}
+
+.concept-modal {
+  max-height: min(680px, calc(100vh - 28px));
+}
+
+@media (max-width: 560px) {
+  .lobby-page {
+    padding: 10px 8px;
+    padding-top: calc(var(--app-header-height, 56px) + 10px);
+  }
+
+  .lobby-status-hero,
+  .players-section,
+  .challenge-notification,
+  .concept-browser-panel,
+  .match-summary-panel {
+    padding: 10px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  /* Landscape phones are height-constrained. Keep the modal usable
+     without changing desktop/tablet behavior. */
+  .concept-modal {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .concept-modal-header {
+    min-height: 56px;
+    padding-block: 9px;
+  }
+
+  .concept-browser-panel {
+    padding-block: 10px;
+  }
+}

@@ -1,0 +1,145 @@
+.admin-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--product-surface);
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.admin-profile-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.admin-profile-identity h1 {
+    margin: 2px 0;
+    color: var(--product-text);
+    font-size: 1.35rem;
+}
+
+.admin-profile-identity p {
+    margin: 0;
+    color: var(--product-text-muted);
+    font-size: 0.88rem;
+}
+
+.admin-profile-actions {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.admin-profile-actions .btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+.admin-profile-actions .btn-danger:hover {
+    background: #b91c1c;
+}
+
+.admin-profile-grid,
+.admin-profile-workflows {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-profile-panel,
+.admin-profile-workflows button {
+    background: var(--product-surface);
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.admin-profile-panel strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--product-text);
+    font-size: 1.25rem;
+}
+
+.admin-profile-panel small {
+    color: var(--product-text-muted);
+}
+
+.admin-profile-workflows {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-profile-workflows button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.admin-profile-workflows button svg {
+    grid-row: span 2;
+    color: var(--product-primary);
+}
+
+.admin-profile-workflows button:hover {
+    border-color: var(--product-primary);
+}
+
+.admin-profile-workflows span,
+.admin-profile-workflows strong {
+    display: block;
+}
+
+.admin-profile-workflows span {
+    color: var(--product-text-muted);
+    font-size: 0.76rem;
+}
+
+.admin-profile-workflows strong {
+    margin-top: 4px;
+    color: var(--product-text);
+    font-size: 1rem;
+}
+
+@media (max-width: 860px) {
+    .admin-profile-identity {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-profile-actions {
+        margin-left: 0;
+        justify-content: flex-start;
+    }
+
+    .admin-profile-grid,
+    .admin-profile-workflows {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "watch": ["controllers", "services", "routes", "server.js", "config", "models", "database.js"],
+  "ext": "js,json",
+  "ignore": ["temp/*"],
+  "delay": "200"
+}

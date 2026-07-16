@@ -1,0 +1,184 @@
+/**
+ * LoadingSkeleton.css - Skeleton Loading Placeholder Styles
+ * ---------------------------------------------------------
+ * Animated placeholder elements shown while content loads.
+ * Uses a subtle shimmer animation to indicate activity.
+ */
+
+/* ============================================
+   Base Skeleton
+   ============================================ */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--product-border) 25%,
+        var(--product-surface) 50%,
+        var(--product-border) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+    display: block;
+}
+
+
+/* ============================================
+   Variants
+   ============================================ */
+
+/* Single text line */
+.skeleton-text {
+    height: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.skeleton-text-small {
+    height: 11px;
+}
+
+/* Button shape */
+.skeleton-button {
+    height: 42px;
+    width: 160px;
+    border-radius: 6px;
+}
+
+/* Circular avatar */
+.skeleton-avatar {
+    height: 48px;
+    width: 48px;
+    border-radius: 50%;
+}
+
+/* Card wrapper (groups multiple skeleton elements) */
+.skeleton-card {
+    padding: 14px;
+    border-radius: var(--product-radius-card, 8px);
+    background: var(--product-surface-soft, #f9fafb);
+    border: 1px solid var(--product-border, var(--product-border));
+    box-shadow: var(--product-shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.04));
+}
+
+.skeleton-list,
+.skeleton-table,
+.skeleton-page {
+    display: grid;
+    gap: 10px;
+}
+
+.skeleton-list-row,
+.skeleton-table,
+.skeleton-page-header {
+    border: 1px solid var(--product-border, var(--product-border));
+    border-radius: var(--product-radius-card, 8px);
+    background: var(--product-surface, #ffffff);
+}
+
+.skeleton-list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.skeleton-list-row .skeleton-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.skeleton-list-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.skeleton-table {
+    overflow: hidden;
+}
+
+.skeleton-table-head,
+.skeleton-table-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) 120px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+}
+
+.skeleton-table-head {
+    background: var(--product-surface-soft, #f8fafc);
+    border-bottom: 1px solid var(--product-border, var(--product-border));
+}
+
+.skeleton-table-row + .skeleton-table-row {
+    border-top: 1px solid var(--product-border, var(--product-border));
+}
+
+.skeleton-table-row .skeleton-button {
+    width: 92px;
+    height: 30px;
+    justify-self: end;
+}
+
+.skeleton-page-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px;
+}
+
+.skeleton-page-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.skeleton-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+/* ============================================
+   Animation
+   ============================================ */
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+
+/* Screen readers will ignore skeleton elements */
+[aria-hidden="true"] {
+    user-select: none;
+}
+
+@media (max-width: 560px) {
+    .skeleton-page-header,
+    .skeleton-list-row {
+        padding: 10px;
+    }
+
+    .skeleton-page-header {
+        display: grid;
+    }
+
+    .skeleton-table-head,
+    .skeleton-table-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .skeleton-table-row .skeleton-button {
+        justify-self: stretch;
+        width: 100%;
+    }
+}

@@ -1,0 +1,99 @@
+.admin-step-up-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.admin-step-up-modal {
+  width: min(440px, 100%);
+  padding: 22px;
+  border-radius: 8px;
+  background: var(--product-surface);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+}
+
+.admin-step-up-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-step-up-modal h2 {
+  margin: 0 0 8px;
+  color: var(--product-text);
+  font-size: 1.25rem;
+}
+
+.admin-step-up-modal p {
+  margin: 0 0 18px;
+  color: var(--product-text-muted);
+  line-height: 1.5;
+}
+
+.admin-step-up-field {
+  display: grid;
+  gap: 7px;
+}
+
+.admin-step-up-field span {
+  color: var(--product-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.admin-step-up-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-step-up-field input:focus {
+  border-color: var(--product-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  outline: none;
+}
+
+.admin-step-up-field input[aria-invalid="true"] {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.admin-step-up-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--product-error-border);
+  border-radius: 8px;
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+  font-size: 0.84rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.admin-step-up-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .admin-step-up-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-step-up-actions .btn {
+    width: 100%;
+  }
+}

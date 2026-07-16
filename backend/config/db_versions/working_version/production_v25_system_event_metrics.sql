@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS `system_event_metrics` (
+  `metric_id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `event_type` varchar(80) NOT NULL,
+  `context` varchar(64) DEFAULT NULL,
+  `entity_type` varchar(64) DEFAULT NULL,
+  `entity_id` varchar(80) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `session_id` int(11) DEFAULT NULL,
+  `round_id` int(11) DEFAULT NULL,
+  `submission_id` int(11) DEFAULT NULL,
+  `socket_id` varchar(128) DEFAULT NULL,
+  `duration_ms` int(11) DEFAULT NULL,
+  `status` varchar(40) DEFAULT NULL,
+  `reason` varchar(120) DEFAULT NULL,
+  `metadata` json DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`metric_id`),
+  KEY `idx_system_event_metrics_event_created` (`event_type`, `created_at`),
+  KEY `idx_system_event_metrics_context_created` (`context`, `created_at`),
+  KEY `idx_system_event_metrics_entity_created` (`entity_type`, `entity_id`, `created_at`),
+  KEY `idx_system_event_metrics_user_created` (`user_id`, `created_at`),
+  KEY `idx_system_event_metrics_session_created` (`session_id`, `created_at`),
+  KEY `idx_system_event_metrics_status_created` (`status`, `created_at`),
+  CONSTRAINT `fk_system_event_metrics_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

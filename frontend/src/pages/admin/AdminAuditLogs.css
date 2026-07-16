@@ -1,0 +1,275 @@
+.admin-audit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-audit-page .page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-audit-page .page-header h1 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 1.5rem;
+}
+
+.admin-audit-page .page-header p {
+  margin: 4px 0 0;
+  color: var(--product-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.admin-audit-page .admin-kicker {
+  display: inline-flex;
+  margin-bottom: 4px;
+  color: var(--product-primary);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.admin-audit-page .admin-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.admin-audit-page .admin-refresh-btn {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.admin-audit-page .admin-refresh-btn:hover,
+.admin-audit-page .admin-refresh-btn:focus-visible {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+}
+
+.admin-audit-page .form-input {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.admin-audit-page .form-input:focus {
+  outline: none;
+  border-color: var(--product-info-border);
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.2);
+}
+
+.audit-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+}
+
+.audit-filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr)) repeat(3, minmax(130px, 0.8fr)) auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.audit-table th,
+.audit-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--product-border);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.9rem;
+}
+
+.audit-table th {
+  background: var(--product-surface-soft);
+  color: var(--product-text);
+  font-weight: 700;
+}
+
+.audit-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.audit-action-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--product-info-bg);
+  color: var(--product-info-text);
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.audit-empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text-muted);
+  text-align: center;
+}
+
+.audit-empty-state h2 {
+  margin: 4px 0 0;
+  color: var(--product-text);
+  font-size: 1.05rem;
+}
+
+.audit-empty-state p {
+  margin: 0;
+}
+
+.audit-badge-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 210px;
+}
+
+.audit-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.audit-badge-category {
+  background: var(--product-info-bg);
+  color: var(--product-info-text);
+}
+
+.audit-badge-severity {
+  background: var(--product-surface-soft);
+  color: var(--product-text-muted);
+}
+
+.audit-severity-warning {
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.audit-severity-critical,
+.audit-status-failed,
+.audit-status-denied {
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.audit-status-success {
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+}
+
+.audit-summary-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--product-text);
+  display: inline-flex;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.audit-detail-row td {
+  background: var(--product-surface-soft);
+}
+
+.audit-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.55fr) minmax(180px, 0.65fr) minmax(260px, 1fr);
+  gap: 18px;
+}
+
+.audit-detail-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.audit-detail-grid strong {
+  color: var(--product-text);
+}
+
+.audit-detail-grid span,
+.audit-detail-grid small {
+  color: var(--product-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.audit-detail-grid pre {
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .admin-audit-page .page-header {
+    flex-direction: column;
+  }
+
+  .admin-audit-page .admin-page-actions {
+    justify-content: flex-start;
+  }
+
+  .audit-filter-row,
+  .audit-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

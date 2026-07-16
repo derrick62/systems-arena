@@ -1,0 +1,305 @@
+.admin-content-reports {
+  display: grid;
+  gap: 14px;
+}
+
+.content-report-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.content-report-summary-card {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.content-report-summary-card.active,
+.content-report-summary-card:hover,
+.content-report-summary-card:focus-visible {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.1);
+}
+
+.content-report-summary-card:hover,
+.content-report-summary-card:focus-visible {
+  transform: translateY(-1px);
+}
+
+.content-report-summary-card span {
+  color: var(--product-text-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.content-report-summary-card strong {
+  color: var(--product-text);
+  font-size: 1.35rem;
+}
+
+.content-report-toolbar {
+  grid-template-columns: minmax(260px, 1fr) 170px 210px;
+}
+
+.content-report-search input,
+.content-report-toolbar select {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  padding: 8px 10px;
+}
+
+.content-report-search input {
+  border: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.content-report-list {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.content-report-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 12px;
+  border: 1px solid var(--product-border);
+  border-left: 4px solid var(--product-text-muted);
+  border-radius: 8px;
+  background: var(--product-surface);
+  padding: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.content-report-card:hover,
+.content-report-card:focus-within {
+  border-color: var(--product-border-strong);
+  background: var(--product-hover-surface);
+  box-shadow: var(--product-shadow-md);
+}
+
+.content-report-card.status-open {
+  border-left-color: var(--product-danger);
+}
+
+.content-report-card.status-reviewing {
+  border-left-color: var(--product-warning);
+}
+
+.content-report-card.status-resolved {
+  border-left-color: var(--product-success);
+}
+
+.content-report-card.status-dismissed {
+  border-left-color: var(--product-text-muted);
+}
+
+.content-report-main {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.content-report-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.content-report-status,
+.content-report-category {
+  border: 1px solid var(--product-border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.content-report-category {
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+}
+
+.content-report-title-row small {
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.content-report-card h2 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 1rem;
+}
+
+.content-report-card p {
+  margin: 0;
+  color: var(--product-text);
+  line-height: 1.5;
+}
+
+.content-report-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.content-report-meta span,
+.content-report-test-case span {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface-soft);
+  padding: 8px;
+  color: var(--product-text-muted);
+  font-size: 0.76rem;
+  min-width: 0;
+}
+
+.content-report-meta b,
+.content-report-test-case b {
+  color: var(--product-text);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.content-report-test-case {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.content-report-test-case span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content-report-actions {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.content-report-actions textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  padding: 9px 10px;
+  color: var(--product-text);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.content-report-actions textarea:hover {
+  border-color: var(--product-border-strong);
+  background: var(--product-surface-soft);
+}
+
+.content-report-actions textarea:focus {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-surface);
+  box-shadow: 0 0 0 3px var(--product-focus-ring);
+}
+
+.content-report-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.content-report-action-row .btn,
+.content-report-edit-link {
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.content-report-edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--product-border-strong);
+  background: var(--product-surface);
+  color: var(--product-text);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.content-report-edit-link:hover,
+.content-report-edit-link:focus-visible {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .content-report-summary-card.active,
+html[data-theme="dark"] .content-report-summary-card:hover,
+html[data-theme="dark"] .content-report-summary-card:focus-visible {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .content-report-card:hover,
+html[data-theme="dark"] .content-report-card:focus-within {
+  background: var(--product-surface-soft);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 980px) {
+  .content-report-summary,
+  .content-report-toolbar,
+  .content-report-card,
+  .content-report-meta,
+  .content-report-test-case {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .content-report-action-row {
+    display: grid;
+  }
+
+  .content-report-action-row .btn,
+  .content-report-edit-link {
+    width: 100%;
+  }
+}

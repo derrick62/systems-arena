@@ -1,0 +1,811 @@
+.admin-user-detail {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+  color: var(--product-text);
+}
+
+.admin-user-detail .admin-kicker {
+  display: inline-flex;
+  margin-bottom: 5px;
+  color: var(--product-primary);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.admin-user-detail h1,
+.admin-user-detail h2,
+.admin-user-detail h3,
+.admin-user-detail p {
+  margin: 0;
+}
+
+.admin-user-detail h1 {
+  color: var(--product-text);
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.admin-user-detail h2,
+.admin-user-detail h3 {
+  color: var(--product-text);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.admin-user-detail p {
+  color: var(--product-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.admin-user-detail button {
+  font: inherit;
+}
+
+.admin-user-detail .admin-nav-btn,
+.admin-user-detail .admin-refresh-btn,
+.admin-user-detail .admin-account-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-user-detail .admin-nav-btn,
+.admin-user-detail .admin-refresh-btn {
+  padding: 7px 11px;
+}
+
+.admin-user-detail .admin-account-btn {
+  padding: 8px 13px;
+}
+
+.admin-user-detail .admin-nav-btn:hover,
+.admin-user-detail .admin-nav-btn:focus-visible,
+.admin-user-detail .admin-refresh-btn:hover,
+.admin-user-detail .admin-refresh-btn:focus-visible,
+.admin-user-detail .admin-account-btn:hover,
+.admin-user-detail .admin-account-btn:focus-visible {
+  outline: none;
+  border-color: var(--product-info-border);
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+}
+
+.admin-user-detail .admin-account-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-user-detail .admin-account-btn.primary {
+  border-color: var(--product-primary);
+  background: var(--product-primary);
+  color: #ffffff;
+}
+
+.admin-user-detail .admin-account-btn.primary:hover:not(:disabled),
+.admin-user-detail .admin-account-btn.primary:focus-visible:not(:disabled) {
+  border-color: var(--product-primary-hover);
+  background: var(--product-primary-hover);
+  color: #ffffff;
+}
+
+.admin-user-detail .admin-account-btn.danger {
+  border-color: var(--product-error-border);
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.admin-user-detail .admin-account-btn.danger:hover:not(:disabled),
+.admin-user-detail .admin-account-btn.danger:focus-visible:not(:disabled) {
+  border-color: var(--product-error-border);
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.admin-back-btn {
+  justify-self: start;
+}
+
+.user-detail-header,
+.user-profile-card,
+.learner-support-panel,
+.admin-reward-ledger,
+.role-management-panel,
+.user-actions,
+.match-list,
+.match-summary-strip {
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.user-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+}
+
+.user-detail-header > div:first-child {
+  min-width: 0;
+}
+
+.user-detail-header p {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.user-detail-side {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.user-detail-badges {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.role-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.role-admin {
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.role-user {
+  background: var(--product-selected-surface);
+  color: var(--product-info-text);
+}
+
+.status-active {
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+}
+
+.status-disabled {
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.user-joined {
+  color: var(--product-text-muted);
+}
+
+.user-profile-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 18px;
+}
+
+.user-avatar-large {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--product-info-bg);
+  color: var(--product-info-text);
+  font-size: 1.2rem;
+  font-weight: 950;
+}
+
+.user-profile-card p {
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.profile-win-rate {
+  min-width: 112px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.profile-win-rate span,
+.detail-stat-label,
+.admin-reward-summary-grid span {
+  color: var(--product-text-muted);
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.profile-win-rate strong {
+  color: var(--product-text);
+  font-size: 1.4rem;
+}
+
+.detail-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.detail-stat-card {
+  min-height: 76px;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+}
+
+.detail-stat-value {
+  color: var(--product-text);
+  font-size: 1.35rem;
+  font-weight: 950;
+}
+
+.detail-stat-card.stat-win .detail-stat-value {
+  color: var(--product-success-text);
+}
+
+.detail-stat-card.stat-loss .detail-stat-value {
+  color: #b91c1c;
+}
+
+.admin-reward-ledger,
+.learner-support-panel,
+.role-management-panel,
+.user-actions {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.admin-reward-heading,
+.learner-support-heading,
+.role-save-row,
+.user-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.support-status-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.support-status-controls select {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.support-risk-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.support-risk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.support-risk-pill.high {
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.support-risk-pill.medium {
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.support-risk-pill.calm {
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.support-block,
+.support-notes-panel {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface-soft);
+}
+
+.support-block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--product-text);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.support-recommendation,
+.support-recovery-list,
+.support-timeline,
+.support-note-list {
+  display: grid;
+  gap: 8px;
+}
+
+.support-recommendation strong,
+.support-recommendation span,
+.support-recommendation small,
+.support-recovery-list span,
+.support-timeline-row strong,
+.support-timeline-row span,
+.support-timeline-row small,
+.support-note-row strong,
+.support-note-row span,
+.support-note-row small {
+  display: block;
+}
+
+.support-recommendation strong {
+  color: var(--product-text);
+  font-size: 0.92rem;
+}
+
+.support-recommendation span,
+.support-recommendation small,
+.support-recovery-list span,
+.support-timeline-row span,
+.support-timeline-row small,
+.support-note-row span,
+.support-note-row small {
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.support-recovery-list span,
+.support-timeline-row,
+.support-note-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--product-border);
+}
+
+.support-recovery-list b,
+.support-timeline-row strong,
+.support-note-row strong {
+  color: var(--product-text);
+  font-size: 0.84rem;
+  text-transform: capitalize;
+}
+
+.support-notes-panel textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: 10px 11px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface);
+  color: var(--product-text);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.support-notes-panel textarea:focus {
+  outline: none;
+  border-color: var(--product-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.support-note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.support-note-actions span {
+  color: var(--product-text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.support-note-actions strong {
+  color: var(--product-text);
+  text-transform: capitalize;
+}
+
+.admin-reward-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.admin-reward-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-reward-summary-grid div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface-soft);
+}
+
+.admin-reward-summary-grid strong {
+  color: var(--product-text);
+  font-size: 1.08rem;
+}
+
+.admin-reward-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-reward-breakdown span {
+  display: inline-flex;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.admin-reward-events {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-reward-events-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--product-text);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.admin-reward-event-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--product-border);
+}
+
+.admin-reward-event-row strong,
+.admin-reward-event-row span,
+.admin-reward-event-values small {
+  display: block;
+}
+
+.admin-reward-event-row strong {
+  color: var(--product-text);
+  font-size: 0.86rem;
+}
+
+.admin-reward-event-row span,
+.admin-reward-event-values small {
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.admin-reward-event-values {
+  min-width: 92px;
+  text-align: right;
+}
+
+.admin-reward-event-values b {
+  color: var(--product-success-text);
+  font-size: 0.86rem;
+}
+
+.role-management-panel > div:first-child p,
+.danger-zone p {
+  margin-top: 5px;
+}
+
+.role-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.role-option-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 13px;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  background: var(--product-surface);
+  cursor: pointer;
+}
+
+.role-option-card:hover,
+.role-option-card:focus-within {
+  border-color: var(--product-info-border);
+  background: var(--product-hover-surface);
+}
+
+.role-option-card.selected {
+  border-color: var(--product-primary);
+  background: var(--product-selected-surface);
+}
+
+.role-option-card input {
+  margin-top: 3px;
+}
+
+.role-option-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.role-option-main strong {
+  color: var(--product-text);
+  font-size: 0.88rem;
+}
+
+.role-option-main small {
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.role-permission-list {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.role-permission-list b {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--product-surface);
+  color: var(--product-text-muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.role-save-row {
+  align-items: center;
+  padding-top: 2px;
+}
+
+.role-save-row span {
+  color: var(--product-text-muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.role-save-row strong {
+  color: var(--product-text);
+}
+
+.danger-zone {
+  border-color: var(--product-error-border);
+  background: var(--product-error-bg);
+}
+
+.section-title {
+  color: var(--product-text);
+  font-size: 1rem;
+}
+
+.match-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.match-summary-strip span {
+  color: var(--product-text-muted);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.match-list {
+  overflow: hidden;
+}
+
+.match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.match-row:last-child {
+  border-bottom: 0;
+}
+
+.match-opponent,
+.match-date {
+  display: block;
+}
+
+.match-opponent {
+  color: var(--product-text);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.match-date {
+  margin-top: 2px;
+  color: var(--product-text-muted);
+  font-size: 0.78rem;
+}
+
+.result-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--product-hover-surface);
+  color: var(--product-text-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.badge-win {
+  background: var(--product-success-bg);
+  color: var(--product-success-text);
+}
+
+.badge-loss {
+  background: var(--product-error-bg);
+  color: var(--product-error-text);
+}
+
+.badge-draw {
+  background: var(--product-warning-bg);
+  color: var(--product-warning-text);
+}
+
+.empty-text {
+  padding: 14px;
+  border: 1px dashed var(--product-border-strong);
+  border-radius: 8px;
+  background: var(--product-surface-soft);
+  color: var(--product-text-muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .user-detail-header,
+  .admin-reward-heading,
+  .learner-support-heading,
+  .role-save-row,
+  .support-note-actions,
+  .user-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-detail-side {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .user-detail-badges {
+    justify-content: flex-start;
+  }
+
+  .detail-stats-grid,
+  .admin-reward-summary-grid,
+  .support-grid,
+  .role-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-user-detail {
+    gap: 14px;
+  }
+
+  .user-profile-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .profile-win-rate {
+    grid-column: 1 / -1;
+    justify-items: start;
+    min-width: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--product-border);
+  }
+
+  .detail-stats-grid,
+  .admin-reward-summary-grid,
+  .support-grid,
+  .role-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-reward-event-row,
+  .match-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-reward-event-values {
+    min-width: 0;
+    text-align: left;
+  }
+}

@@ -1,0 +1,506 @@
+.game-rules-page {
+  min-height: 100vh;
+  background: var(--product-page-bg);
+  padding-top: var(--app-header-height);
+}
+
+.game-rules-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 16px 16px 44px;
+}
+
+.game-rules-hero {
+  min-height: 210px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: end;
+  gap: 24px;
+  padding: 34px;
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-radius-panel);
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94)),
+    #111827;
+  color: #f8fafc;
+  box-shadow: var(--product-shadow-md);
+}
+
+.game-rules-kicker {
+  display: block;
+  color: #2563eb;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.game-rules-hero .game-rules-kicker {
+  color: #93c5fd;
+}
+
+.game-rules-hero h1 {
+  margin: 0;
+  max-width: 680px;
+  font-size: 2.35rem;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.game-rules-hero p {
+  max-width: 650px;
+  margin: 16px 0 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+
+.game-rules-hero-panel {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 160px;
+  padding: 18px;
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.game-rules-hero-panel span {
+  color: #bfdbfe;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.game-rules-hero-panel strong {
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.game-rules-hero-panel small {
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.game-rules-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.game-rules-highlight,
+.game-rules-section {
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-radius-panel);
+  background: var(--product-surface);
+  box-shadow: var(--product-shadow-sm);
+}
+
+.game-rules-highlight {
+  padding: 18px;
+}
+
+.game-rules-highlight svg,
+.game-rules-arena-grid svg,
+.game-rules-list svg,
+.game-rules-footer svg {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.game-rules-highlight strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--product-text);
+  font-size: 0.98rem;
+}
+
+.game-rules-highlight p {
+  margin: 8px 0 0;
+  color: var(--product-text-muted);
+  font-size: 0.88rem;
+}
+
+.game-rules-section {
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.game-rules-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.game-rules-section h2 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.game-rules-section p {
+  margin: 10px 0 0;
+  color: var(--product-text-muted);
+  font-size: 0.94rem;
+}
+
+.game-rules-list {
+  display: grid;
+  gap: 10px;
+}
+
+.game-rules-list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-radius-card);
+  background: var(--product-surface-soft);
+  color: var(--product-text);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.game-rules-section-heading {
+  max-width: 720px;
+}
+
+.game-rules-arena-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.game-rules-arena-grid article {
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--product-radius-card);
+  background: var(--product-primary-soft);
+}
+
+.game-rules-arena-grid strong {
+  display: block;
+  margin-top: 10px;
+  color: #1e3a8a;
+  font-size: 0.96rem;
+}
+
+.game-rules-arena-grid p {
+  font-size: 0.86rem;
+}
+
+.game-rules-check-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-rules-check-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--product-text);
+  font-size: 0.9rem;
+}
+
+.game-rules-check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.54em;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: #16a34a;
+}
+
+.game-rules-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-rules-table {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.game-rules-table div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.game-rules-table div:last-child {
+  border-bottom: 0;
+}
+
+.game-rules-table strong {
+  color: var(--product-text);
+  font-size: 0.9rem;
+}
+
+.game-rules-table span {
+  color: var(--product-text-muted);
+  font-size: 0.88rem;
+}
+
+.game-rules-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.game-rules-flow ol {
+  width: min(100%, 560px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rules-flow;
+}
+
+.game-rules-flow li {
+  counter-increment: rules-flow;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid #dcfce7;
+  border-radius: var(--product-radius-card);
+  background: var(--product-success-bg);
+  color: #14532d;
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.game-rules-flow li::before {
+  content: counter(rules-flow);
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 9px;
+  border-radius: 99px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.game-rules-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--product-border-strong);
+  border-radius: var(--product-radius-panel);
+  background: var(--product-surface);
+  box-shadow: var(--product-shadow-sm);
+}
+
+.game-rules-footer > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 650px;
+  color: var(--product-text);
+  font-size: 0.9rem;
+  font-weight: 780;
+}
+
+.game-rules-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-rules-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .game-rules-hero,
+  .game-rules-split,
+  .game-rules-two-column,
+  .game-rules-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .game-rules-hero {
+    align-items: start;
+  }
+
+  .game-rules-highlight-grid,
+  .game-rules-arena-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-rules-flow {
+    display: grid;
+  }
+
+  .game-rules-flow ol {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .game-rules-shell {
+    width: min(100%, 1120px);
+    padding: 12px 10px 36px;
+  }
+
+  .game-rules-hero,
+  .game-rules-section {
+    padding: 18px;
+  }
+
+  .game-rules-hero {
+    min-height: 0;
+  }
+
+  .game-rules-hero h1 {
+    font-size: 1.72rem;
+  }
+
+  .game-rules-highlight-grid,
+  .game-rules-arena-grid,
+  .game-rules-check-list,
+  .game-rules-flow ol {
+    grid-template-columns: 1fr;
+  }
+
+  .game-rules-table div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .game-rules-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .game-rules-actions {
+    justify-content: stretch;
+  }
+
+  .game-rules-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Compact rhythm pass: onboarding should fit more useful context above the fold. */
+.game-rules-shell.product-container {
+  gap: 10px;
+  padding: 12px 14px 30px;
+}
+
+.game-rules-hero {
+  min-height: 170px;
+  gap: 18px;
+  padding: 22px;
+}
+
+.game-rules-hero h1 {
+  font-size: 2rem;
+}
+
+.game-rules-hero p {
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+.game-rules-hero-panel {
+  min-height: 130px;
+  padding: 14px;
+}
+
+.game-rules-highlight-grid {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.game-rules-highlight,
+.game-rules-section,
+.game-rules-footer {
+  padding: 14px;
+}
+
+.game-rules-section {
+  margin-top: 10px;
+}
+
+.game-rules-split,
+.game-rules-two-column,
+.game-rules-flow {
+  gap: 12px;
+}
+
+.game-rules-arena-grid,
+.game-rules-table,
+.game-rules-list,
+.game-rules-check-list {
+  gap: 8px;
+}
+
+.game-rules-arena-grid,
+.game-rules-table,
+.game-rules-check-list {
+  margin-top: 10px;
+}
+
+.game-rules-list div,
+.game-rules-arena-grid article,
+.game-rules-flow li {
+  padding: 10px;
+}
+
+.game-rules-flow li {
+  min-height: 78px;
+}
+
+.game-rules-footer {
+  margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .game-rules-shell.product-container {
+    padding: 10px 8px 26px;
+  }
+
+  .game-rules-hero,
+  .game-rules-highlight,
+  .game-rules-section,
+  .game-rules-footer {
+    padding: 12px;
+  }
+
+  .game-rules-hero h1 {
+    font-size: 1.5rem;
+  }
+}

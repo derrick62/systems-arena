@@ -1,0 +1,195 @@
+/**
+ * AdminConcepts.css - Concept Management Styles
+ * ---------------------------------------------
+ */
+
+.admin-concepts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-concepts h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--product-text);
+}
+
+.concept-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.concept-summary-card {
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    background: var(--product-surface);
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.concept-summary-card span {
+    display: block;
+    color: var(--product-text-muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.concept-summary-card strong {
+    display: block;
+    margin-top: 2px;
+    color: var(--product-text);
+    font-size: 1.2rem;
+}
+
+.concepts-list,
+.concept-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.concept-level-section {
+    border: 1px solid var(--product-border);
+    border-radius: 8px;
+    background: var(--product-surface);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.concept-level-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    background: var(--product-surface-soft);
+    border-bottom: 1px solid var(--product-border);
+}
+
+.concept-level-header h2 {
+    margin: 2px 0 0;
+    color: var(--product-text);
+    font-size: 1rem;
+}
+
+.level-index {
+    color: var(--product-text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.level-topic-count {
+    border-radius: 999px;
+    background: var(--product-selected-surface);
+    color: var(--product-info-text);
+    padding: 4px 9px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.concept-card-list {
+    padding: 10px;
+}
+
+.concept-card {
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+    background: var(--product-surface);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.concept-info {
+    min-width: 0;
+}
+
+.concept-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.concept-info h4 {
+    margin: 0;
+    color: var(--product-text);
+    font-size: 0.98rem;
+}
+
+.concept-info p {
+    margin: 0;
+    color: var(--product-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.concept-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.concept-meta-row span {
+    border-radius: 999px;
+    background: var(--product-hover-surface);
+    color: var(--product-text-muted);
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.concept-readiness {
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.concept-readiness.ready {
+    background: var(--product-success-bg);
+    color: var(--product-success-text);
+}
+
+.concept-readiness.needs-work {
+    background: var(--product-warning-bg);
+    color: #9a3412;
+}
+
+.concept-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.empty-text {
+    text-align: center;
+    color: var(--product-text-faint);
+    padding: 24px;
+}
+
+@media (max-width: 760px) {
+    .concept-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .concept-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
