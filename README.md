@@ -59,6 +59,7 @@ Start with [the documentation index](./docs/README.md).
 Important foundation documents:
 
 - [Product vision](./docs/PRODUCT_VISION.md)
+- [Canonical roadmap](./docs/product/ROADMAP.md)
 - [MVP scope](./docs/product/MVP_SCOPE.md)
 - [Removal and reuse matrix](./docs/planning/REMOVAL_AND_REUSE_MATRIX.md)
 - [Phase 0 baseline](./docs/planning/PHASE_0_BASELINE.md)

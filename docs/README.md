@@ -33,6 +33,7 @@ implementation remains operational truth until the relevant phase is completed.
 | [Phase 1 product shell](./planning/PHASE_1_PRODUCT_SHELL.md) | Current implementation | New routes, branding, previews, and redirects |
 | [Product identity](./product/PRODUCT_IDENTITY.md) | Accepted | Naming, terminology, tone, and visual direction |
 | [Incident lifecycle](./architecture/INCIDENT_LIFECYCLE.md) | Target design | Session states and future authority |
+| [Canonical roadmap](./product/ROADMAP.md) | Active | Phases 0–18, dependencies, deliverables, and exit criteria |
 
 ## Documentation areas
 

@@ -1,491 +1,719 @@
-# Product Roadmap: Now, Next, Later
+# Systems Arena roadmap
 
-This document turns the broader product identity roadmap into an execution order.
+Status: Active working roadmap
+Owner: Product and engineering
+Last reviewed: July 16, 2026
 
-The goal is to keep LiveCode Arena moving toward a product that feels purposeful, shippable, and alive without losing the core mission: helping learners understand programming fundamentals, practice deliberately, and solve problems under pressure.
+## Purpose
 
-## Classification Logic
+This is the canonical delivery roadmap for Systems Arena. It defines the order
+in which the inherited LiveCode Arena codebase will become a realistic systems
+debugging and incident-response training platform.
 
-Roadmap items are grouped by product value, implementation risk, and dependency order.
+Individual phase documents may add implementation detail, but they must not
+silently contradict this roadmap. When priorities change, update this file and
+record a decision when the change is architecturally significant.
 
-This roadmap should be treated as a decision filter, not permission to build every idea immediately. The product should grow through small, useful, verified improvements that strengthen the core learning loop.
+## Status definitions
 
-Practical rule:
+| Status | Meaning |
+|---|---|
+| Complete | Exit criteria have been met and verified |
+| In progress | Active implementation phase |
+| Next | Approved immediate next phase |
+| Planned | Accepted future work |
+| Proposed | Direction requires further validation |
+| Deferred | Intentionally postponed |
+
+## Roadmap summary
+
+| Phase | Name | Status | Primary outcome |
+|---:|---|---|---|
+| 0 | Fork baseline | Complete | Independent, verified Systems Arena repository |
+| 1 | Product shell | Complete | Systems Arena routes, navigation, branding, and previews |
+| 2 | Scenario domain foundation | Next | Persisted scenarios and incident sessions |
+| 3 | Incident-session lifecycle | Planned | Authoritative, resumable session state machine |
+| 4 | First scenario runtime | Planned | Real reproducible Worker Queue Outage environment |
+| 5 | Evidence and observability | Planned | Live logs, health, queue state, and system events |
+| 6 | Controlled engineering workspace | Planned | Safe configuration, terminal, query, and service actions |
+| 7 | Investigation notebook | Planned | Recorded hypotheses, evidence, notes, and timeline |
+| 8 | Recovery verification | Planned | Observable and hidden assertions prove safe recovery |
+| 9 | Resolution report and evaluation | Planned | Complete incident evaluated with explainable feedback |
+| 10 | Competency progression | Planned | Evidence-backed learner skill profile and recommendations |
+| 11 | Scenario administration | Planned | Versioned scenario authoring, validation, and publishing |
+| 12 | Retire inherited competition domains | Planned | Systems Arena-only product and codebase |
+| 13 | Security and isolation hardening | Planned | Safe execution of untrusted learner actions |
+| 14 | Operations and deployment | Planned | Reliable hosted scenario infrastructure |
+| 15 | Additional scenarios | Planned | Broader failure catalogue and competency coverage |
+| 16 | Guided learning | Planned | Structured instruction and progressive independence |
+| 17 | Team incident response | Proposed | Collaborative, role-based incident training |
+| 18 | Production readiness and launch | Planned | Defensible public beta |
+
+## Milestones
+
+### Foundation milestone — complete
+
+Phases 0–1 establish the independent repository and visible product direction.
+
+### First complete learning loop
+
+Phases 2–9 produce the first end-to-end scenario:
 
 ```text
-If it does not help the user know what to do next, learn better, practice better, compete better, or help us ship safely, it waits.
+Briefing
+→ provision failing system
+→ investigate live evidence
+→ record hypotheses
+→ apply mitigation
+→ verify recovery
+→ submit root-cause report
+→ receive evaluation
 ```
 
-Every proposed feature should answer these questions before implementation:
+### Productization milestone
 
-- What user problem does this solve?
-- What existing data or system can we use?
-- What is the smallest useful version?
-- How will we verify it works?
-- Does it preserve the core learning purpose?
+Phases 10–14 add progression, administration, codebase retirement, security,
+and hosted operations.
 
-This keeps the roadmap focused on product value instead of feature volume.
+### Expansion and launch milestone
 
-### Now
+Phases 15–18 expand scenario coverage, add learning and team modes, and prepare
+the platform for public use.
 
-Work that strengthens the current product using systems already in place. These items should improve the user experience and production readiness without requiring a deep redesign.
+---
 
-### Next
+## Phase 0 — Fork baseline
 
-Work that builds the deeper learning engine. These items are important, but they depend on stronger data modeling, curriculum logic, or more careful UX.
+Status: Complete
 
-### Later
+### Objective
 
-Work that can create long-term differentiation, retention, and community energy, but should wait until the core learning loop is stable and meaningful.
+Create an independent Systems Arena repository from a verified LiveCode Arena
+baseline without modifying the original project.
 
-## Practical Product Guardrails
+### Delivered
 
-These guardrails should shape all roadmap execution.
+- Independent project and Git repository
+- Exact source provenance
+- Clean Systems Arena root history for GitHub
+- Local inherited-history archive
+- Baseline backend, frontend, and runner verification
+- Package identity changes
+- Initial documentation system and ADR process
 
-### Build Small, Useful Versions First
+### Exit criteria
 
-Each roadmap item should start with the smallest version that improves the current product. A useful feature that ships cleanly is better than a large system that delays learning and creates maintenance risk.
+- [x] Original LiveCode Arena repository remains unchanged
+- [x] Systems Arena has an independent remote
+- [x] Clean source snapshot is pushed to GitHub
+- [x] Baseline tests and build pass
+- [x] Fork provenance is documented
 
-For example:
+Detailed evidence: [Phase 0 baseline](../planning/PHASE_0_BASELINE.md).
 
-- Start with a simple "next recommended action" before building a full recommendation engine.
-- Start with readable concept status labels before building complex mastery scoring.
-- Start with a compact match summary before building a full replay or analysis system.
+## Phase 1 — Product shell
 
-Reasoning:
+Status: Complete
 
-- The system is still becoming production-ready.
-- Smaller changes are easier to test and reason about.
-- The product will improve faster when each release teaches us something.
+### Objective
 
-### Use Existing Data Before Creating New Systems
+Make Systems Arena visibly and structurally operate as its own product before
+removing inherited domains.
 
-Prefer using data already available from users, practice progress, sessions, submissions, rewards, achievements, and admin analytics before adding new tables or services.
+### Delivered
 
-Reasoning:
+- Engineer dashboard
+- Scenario catalogue
+- Worker Queue Outage briefing
+- Preview incident workspace
+- Activity-history destination
+- Systems Arena navigation and primary branding
+- Redirects from inherited player routes
+- Product identity, user journey, lifecycle, and boundary documentation
 
-- Existing data can already support better user guidance.
-- New models should be added only when existing data cannot answer the product question.
-- This reduces database complexity and migration risk.
+### Exit criteria
 
-### Make Learning The Center
+- [x] New product routes render behind existing authentication
+- [x] Navigation no longer exposes Practice or Compete
+- [x] Scenario can be browsed from dashboard to preview workspace
+- [x] Preview limitations are clearly disclosed
+- [x] Frontend build and regression suites pass
 
-Progression, competition, rewards, and visuals should always point back to learning fundamentals and improving problem-solving ability.
+Detailed evidence: [Phase 1 product shell](../planning/PHASE_1_PRODUCT_SHELL.md).
 
-Reasoning:
+## Phase 2 — Scenario domain foundation
 
-- The core product is not a generic game.
-- XP, badges, and arena wins are useful only when they reinforce real growth.
-- The product should reward understanding, consistency, and better thinking.
+Status: Next
 
-### Avoid Heavy Features Until The Core Loop Is Strong
+### Objective
 
-Some ideas are valuable later but risky now:
+Introduce the first real Systems Arena backend domain and replace static
+frontend scenario fixtures with persisted data.
 
-- seasons
-- public profiles
-- social feeds
-- AI coaching
-- complex adaptive learning
-- large visual redesigns
-- heavy analytics dashboards
-- new systems without immediate use
+### Deliverables
 
-Reasoning:
+- Scenario and scenario-version models
+- Competencies and learning objectives
+- Scenario services, artifacts, evidence definitions, and hints
+- Incident-session records
+- Reviewed database migration
+- Scenario catalogue and briefing APIs
+- Frontend integration with real APIs
+- Minimal administrator scenario visibility
+- Domain and API tests
 
-- These features can distract from the learning loop.
-- They require more moderation, design, data, or operational maturity.
-- They work best after users already understand why they should return.
+### Dependencies
 
-### Verify Every Change
+- Phase 1 route and frontend boundaries
+- Database migration discipline inherited from LiveCode Arena
 
-Each meaningful change should include verification appropriate to its risk.
+### Exit criteria
 
-Expected verification:
+- A published scenario is read from the database rather than a frontend fixture
+- An authenticated learner can create an incident-session record
+- Scenario versions remain stable for already-created sessions
+- Invalid or unpublished scenarios cannot start sessions
+- APIs, migrations, tests, and current-state documentation agree
 
-- frontend build for UI changes
-- focused tests where logic changes
-- backend tests for API or service changes
-- MySQL 8.4-compatible SQL for database queries
-- documentation updates when behavior changes
+## Phase 3 — Incident-session lifecycle
 
-Reasoning:
+Status: Planned
 
-- Production readiness depends on repeatable confidence.
-- Quiet CI and clean builds reduce release friction.
-- MySQL 8.4 compatibility remains a standing requirement.
+### Objective
 
-### Keep The Experience Clear
+Implement the backend-authoritative, resumable incident lifecycle.
 
-The product should feel more alive without becoming busy. A user should know what changed, why it matters, and what to do next.
+### Deliverables
 
-Reasoning:
+- Lifecycle states and transition rules
+- Start, resume, abandon, expire, and reset operations
+- Session ownership and authorization
+- Idempotent transition handling
+- Session timeline foundation
+- Recovery after browser or API interruption
+- Lifecycle tests and operational failure contracts
 
-- A focused interface creates confidence.
-- Too many signals can make progress feel confusing.
-- Clear direction is more valuable than decorative excitement.
+### Dependencies
 
-## Now
+- Persisted scenarios and incident sessions from Phase 2
 
-### 1. Dashboard As Training Command Center
+### Exit criteria
 
-The dashboard is the first major screen after login. It should immediately answer: where am I, what am I becoming, and what should I do next?
+- The backend rejects invalid state transitions
+- A learner can resume the correct active session
+- Duplicate start requests do not create duplicate runtimes or attempts
+- Expired and abandoned sessions have explicit terminal states
+- Browser state is never authoritative for lifecycle status
 
-What to build:
+## Phase 4 — First scenario runtime
 
-- current level and title emphasis
-- next recommended action
-- "Continue mastering X" concept card
-- daily training entry point
-- arena readiness signal
-- recent achievement or improvement summary
-- next milestone preview
+Status: Planned
 
-Why now:
+### Objective
 
-- The system already has XP, levels, achievements, practice data, and arena data.
-- This gives the product more life quickly.
-- It reduces user uncertainty after login.
-- It makes existing systems feel connected instead of scattered.
+Provision a reproducible, genuinely failing Worker Queue Outage environment.
 
-Expected impact:
+### Deliverables
 
-- clearer daily return loop
-- stronger first impression
-- better user direction
-- more meaningful dashboard
+- Scenario runtime contract
+- API, worker, Redis, queue, and database components
+- Incorrect Redis worker configuration fault
+- Synthetic order traffic
+- Provisioning worker
+- Runtime identity and session isolation
+- Health monitoring
+- Reset, teardown, timeout, and cleanup
+- Provisioning failure recovery
 
-### 2. Profile As Growth Record
+### Dependencies
 
-The profile should become a record of the user's development, not only an account/statistics page.
+- Incident lifecycle from Phase 3
+- An accepted runtime-isolation ADR
 
-What to build:
+### Exit criteria
 
-- stronger level identity
-- achievement timeline
-- mastered concepts section
-- learning streak summary
-- arena record summary
-- recent progress history
-- personal bests where available
+- Starting a session creates an isolated failing environment
+- The same scenario starts in a deterministic initial state
+- One learner cannot affect another learner’s runtime
+- Reset restores the original fault and data state
+- Expired sessions are cleaned automatically
 
-Why now:
+## Phase 5 — Evidence and observability
 
-- Profile already displays progression and achievements.
-- The reward system and user progress endpoint already provide useful data.
-- This turns progress into identity, which gives users a reason to care.
+Status: Planned
 
-Expected impact:
+### Objective
 
-- users can see their journey
-- achievements feel more meaningful
-- profile becomes a motivation surface
-- the product feels more personal
+Make the incident workspace reflect real runtime state and evidence.
 
-### 3. Reward And Achievement Language Polish
+### Deliverables
 
-Rewards now exist technically. The next step is making them feel intentional and educational.
+- Structured application and worker logs
+- Service-health signals
+- Queue depth and job-age signals
+- Configuration and deployment history
+- System events
+- Correlation identifiers
+- Evidence filtering and searching
+- Socket.io evidence streaming
+- Evidence retention for replay
 
-What to build:
+### Dependencies
 
-- refined level titles
-- clearer achievement names
-- better achievement descriptions
-- reward language tied to learning behavior
-- documentation of reward philosophy
+- Running scenario environment from Phase 4
 
-Why now:
+### Exit criteria
 
-- Low implementation risk.
-- High product identity value.
-- It improves the emotional meaning of the reward system.
-- It prevents XP and badges from feeling generic.
+- Workspace evidence originates from the learner’s runtime
+- Evidence timestamps share a consistent clock model
+- Reconnection recovers missed evidence without silent gaps
+- Evidence cannot leak between sessions
+- The root cause can be discovered from available evidence
 
-Expected impact:
+## Phase 6 — Controlled engineering workspace
 
-- more purposeful progression
-- stronger user motivation
-- clearer product personality
-- better consistency across UI and docs
+Status: Planned
 
-### 4. Admin Reward And Product Visibility
+### Objective
 
-Production systems need operational visibility. If users earn XP and achievements, admins need to understand the reward economy.
+Allow learners to investigate and change the scenario safely.
 
-What to build:
+### Deliverables
 
-- global reward analytics
-- top XP earners
-- achievement unlock counts
-- reward event volume
-- recent reward activity
-- unusual reward pattern indicators later
+- Configuration viewer and editor
+- Source viewer or scoped editor
+- Controlled terminal commands
+- Safe database-query interface
+- Service restart and rollback actions
+- Command allowlists and authorization
+- CPU, memory, process, output, and time limits
+- Complete action audit trail
+- Clear distinction between read and mutation actions
 
-Why now:
+### Dependencies
 
-- Per-user Reward Ledger already exists.
-- This is a natural extension of the admin support surface.
-- It helps validate whether rewards are working as intended.
+- Runtime isolation from Phase 4
+- Evidence pipeline from Phase 5
+- Accepted threat model and controlled-execution ADR
 
-Expected impact:
+### Exit criteria
 
-- better production support
-- easier reward auditing
-- stronger confidence in the progression system
-- useful data for future tuning
+- Learners can diagnose and fix the worker configuration fault
+- Disallowed commands and paths are blocked server-side
+- Every mutation is attributable and timestamped
+- Resource limits prevent runaway actions
+- Scenario secrets and platform infrastructure are inaccessible
 
-### 5. Docs And Release Readiness
+## Phase 7 — Investigation notebook
 
-As the product grows, the system must remain explainable and maintainable.
+Status: Planned
 
-What to build:
+### Objective
 
-- update product identity docs
-- keep reward system docs current
-- keep API docs current
-- keep Docker/MySQL workflow docs current
-- maintain production release notes
-- maintain migration and clean-install notes
+Record the learner’s reasoning as part of the training experience.
 
-Why now:
+### Deliverables
 
-- The product is changing quickly.
-- Clear docs reduce confusion and regressions.
-- Production readiness is not only code; it is also operational clarity.
+- Hypotheses with proposed, supported, rejected, and confirmed states
+- Evidence attachments
+- Investigation notes
+- Timeline of learner and system actions
+- Progressive hints
+- Hint-use records
+- Reflection prompts
+- Resume-safe notebook persistence
 
-Expected impact:
+### Dependencies
 
-- smoother development
-- easier onboarding
-- safer releases
-- better long-term maintainability
+- Durable sessions from Phase 3
+- Evidence identifiers from Phase 5
 
-## Current First-Version Learning Loop
+### Exit criteria
 
-These items are now implemented as practical first versions. They should be hardened and deepened before large new product surfaces are added.
+- Hypotheses and notes survive reconnection
+- Evidence can be attached without duplicating its full payload
+- Timeline ordering is deterministic
+- Hint use is visible to the learner and evaluator
+- Evaluation can distinguish methodical investigation from random changes
 
-### 1. Concept Mastery Model
+## Phase 8 — Recovery verification
 
-XP shows general progression, but concept mastery shows whether the learner is actually understanding fundamentals.
+Status: Planned
 
-Current status:
+### Objective
 
-- concept status labels: Not Started, Practicing, Strong, Mastered
-- score, reason, next action, risk signals, readiness target, and remaining solves
-- penalties for skipped problems, failed attempts, and high-attempt unsolved work
-- readiness-aware labels used across practice and progress surfaces
+Determine whether the system has recovered safely rather than merely appearing
+healthy momentarily.
 
-What remains:
+### Deliverables
 
-- concept mastery history
-- stronger longitudinal confidence
-- richer admin visibility into mastery/risk signals
-- careful copy so `Mastered` is not overstated
+- Public health checks
+- Hidden recovery assertions
+- Queue-drain verification
+- Duplicate-order detection
+- Regression checks
+- Stability observation window
+- Partial-recovery detection
+- Verification reports
+- Repeatable and idempotent verification jobs
 
-Expected impact:
+### Dependencies
 
-- clearer learning progress
-- better recommendations
-- stronger practice-to-arena connection
-- more educational value than XP alone
+- Mutable workspace from Phase 6
+- Runtime state and traffic from Phase 4
 
-### 2. Better Practice Feedback
+### Exit criteria
 
-Practice should teach, not only judge.
+- Correct configuration restores worker processing
+- Queue backlog returns below the defined threshold
+- New and queued orders complete without duplication
+- Superficial restarts without root recovery fail verification
+- Verification explains failed outcome categories without exposing hidden answers
 
-Current status:
+## Phase 9 — Resolution report and evaluation
 
-- concept reinforcement messages
-- post-solve and post-miss guidance
-- skip guidance that saves the problem as recovery work
-- top recovery queue for skipped and attempted-unsolved practice problems
-- direct routes back to recovery problems where possible
+Status: Planned
 
-What remains:
+### Objective
 
-- common mistake hints that depend on stronger content metadata
-- deeper submitted-code analysis
-- optional recovery session modes after the simple queue proves useful
+Complete the first learning loop with a structured incident report and
+explainable evaluation.
 
-Expected impact:
+### Deliverables
 
-- users understand why a solution works
-- mistakes become learning moments
-- practice becomes more deliberate
-- the system feels more like a coach
+- Impact, symptoms, root cause, evidence, mitigation, prevention, and follow-up
+  report fields
+- Evaluation rubric
+- Diagnosis and evidence assessment
+- Operational-safety assessment
+- Verification assessment
+- Communication-quality assessment
+- Hint-dependence and investigation-efficiency signals
+- Evaluation summary and session replay
 
-### 3. Arena Readiness
+### Dependencies
 
-Users should understand when they are prepared to compete in a concept.
+- Notebook and timeline from Phase 7
+- Recovery assertions from Phase 8
 
-Current status:
+### Exit criteria
 
-- readiness labels per concept
-- practice thresholds before arena recommendation
-- "Ready for Arena" dashboard/profile signal where appropriate
-- concept-specific arena recommendations
+- A learner can complete the Worker Queue Outage scenario end to end
+- Evaluation separates recovery from diagnosis quality
+- Feedback cites observable actions and outcomes
+- Multiple valid recovery approaches can receive credit
+- Evaluation results are durable and reviewable
 
-What remains:
+## Phase 10 — Competency progression
 
-- stronger readiness calculation beyond solved percentage and current mastery signals
-- continued UX review so readiness remains helpful rather than noisy
+Status: Planned
 
-Expected impact:
+### Objective
 
-- better confidence before competing
-- healthier competitive experience
-- stronger learning loop
-- less random arena participation
+Convert scenario evidence into a meaningful engineering development profile.
 
-### 4. Match Reflection
+### Deliverables
 
-Competitive matches should become learning moments.
+- Competency evidence records
+- Proficiency-level model
+- Dashboard progress summaries
+- Strength and development-area feedback
+- Recommended next scenarios
+- Activity and evaluation history
+- Protection against overstating mastery from one attempt
 
-Current status:
+### Dependencies
 
-- durable match review endpoint: `GET /api/match/:sessionId/review`
-- reloadable Match Result reflection
-- concept tested summary
-- round-by-round performance
-- player and opponent summary
-- recommended practice after missed/lost rounds
+- Explainable evaluation from Phase 9
 
-What remains:
+### Exit criteria
 
-- deeper speed-vs-correctness summary
-- richer opponent comparison
-- no full replay or AI review until persisted analytics justify it
+- Every competency claim links to supporting scenario evidence
+- Failed and assisted attempts contribute appropriately
+- Recommendations reflect demonstrated gaps and prerequisites
+- A single aggregate score is not the sole representation of ability
 
-Expected impact:
+## Phase 11 — Scenario administration
 
-- losses become useful
-- wins become explainable
-- competition reinforces learning
-- users know how to improve after matches
+Status: Planned
 
-## Later
+### Objective
 
-### 1. Seasons And Leaderboards
+Allow authorized staff to create, validate, version, and publish scenarios.
 
-Seasons can create return energy and community excitement, but they should not become the center of the product before the learning loop is strong.
+### Deliverables
 
-What to build later:
+- Scenario editor
+- Draft, review, published, and archived workflow
+- Immutable published versions
+- Fault and runtime configuration
+- Evidence and hint configuration
+- Recovery-assertion configuration
+- Preview and validation sessions
+- Publishing readiness checks
+- Administrative audit events
 
-- weekly leaderboard
-- monthly arena season
-- concept-specific rankings
-- seasonal badges
-- historical rank summaries
+### Dependencies
 
-Why later:
+- Stable requirements learned from the first complete scenario
+- Scenario versioning from Phase 2
 
-- Competition can distort behavior if introduced too heavily too early.
-- The product should first make learning meaningful.
-- Leaderboards work better when there is enough user activity.
+### Exit criteria
 
-Expected impact:
+- A scenario can be maintained without direct database editing
+- Publishing fails closed when runtime or recovery checks are incomplete
+- Existing sessions retain their original scenario version
+- Sensitive scenario answers are permission-protected
 
-- stronger retention
-- friendly rivalry
-- clearer competitive goals
-- reasons to return over weeks and months
+## Phase 12 — Retire inherited competition domains
 
-### 2. Community And Social Identity
+Status: Planned
 
-Social features can make the arena feel alive, but they require care around privacy, moderation, and activity volume.
+### Objective
 
-What to build later:
+Remove LiveCode Arena functionality after Systems Arena replacements are
+operational.
 
-- public profiles
-- friend challenges
-- activity feed
-- milestone announcements
-- shareable progress cards
-- team or cohort challenges
+### Removal order
 
-Why later:
+1. Lobby challenges
+2. Matchmaking
+3. Arena rounds and lives
+4. Match results and reviews
+5. Practice curriculum
+6. Algorithm problems and test cases
+7. Elo, rewards, achievements, and competitive analytics
+8. Obsolete Socket.io events and timers
+9. Obsolete database tables and migrations
+10. Unneeded execution providers
+11. Vendored Piston source
+12. C++-specific product assumptions
 
-- Social features need enough active users to feel meaningful.
-- They introduce moderation and privacy concerns.
-- The personal learning loop should be strong first.
+### Dependencies
 
-Expected impact:
+- Scenario, session, evaluation, progression, and admin replacements
 
-- stronger word-of-mouth
-- more reasons to invite others
-- sense of belonging
-- more visible user identity
+### Exit criteria
 
-### 3. AI Or Adaptive Coaching
+- No user route or backend API depends on competitive domains
+- No production configuration starts unused competition services
+- Database removals preserve required account and audit history
+- Tests and documentation contain only intentional historical references
+- Fresh installation produces a Systems Arena-only system
 
-Adaptive coaching could become powerful, but only after the product has a clear learning model.
+## Phase 13 — Security and isolation hardening
 
-What to build later:
+Status: Planned
 
-- personalized explanations
-- code review hints
-- adaptive practice recommendations
-- weakness detection
-- coach-style next steps
+### Objective
 
-Why later:
+Prepare the platform to execute untrusted learner actions safely.
 
-- It can become expensive or inconsistent if added too early.
-- It should depend on solid concept mastery and feedback systems.
-- The product should first know what it wants to teach before adding adaptive intelligence.
+### Deliverables
 
-Expected impact:
+- Formal threat model
+- Container and process isolation
+- Network egress and service-access restrictions
+- Read-only and writable filesystem boundaries
+- CPU, memory, process, disk, and time quotas
+- Per-session credentials and secret isolation
+- Abuse detection and rate limiting
+- Emergency runtime termination
+- Security test suite and review checklist
 
-- more personalized learning
-- stronger support for struggling users
-- better practice recommendations
-- higher perceived product intelligence
+### Dependencies
 
-### 4. Advanced Product Research
+- Real controlled-action behavior from Phase 6
+- Mature scenario runtime from Phase 4
 
-Research should sharpen product decisions, not delay obvious improvements.
+### Exit criteria
 
-Research areas:
+- Learner actions cannot access the host or another session
+- Secrets are scoped and automatically rotated or destroyed
+- Resource exhaustion is contained
+- Security-critical actions are audited
+- Threat-model mitigations have automated or rehearsed verification
 
-- mastery learning
-- habit formation
-- educational game design
-- competitive motivation
-- onboarding psychology
-- learning retention
-- community design
+## Phase 14 — Operations and deployment
 
-Why later:
+Status: Planned
 
-- There is already enough clarity to improve the product now.
-- Deeper research becomes more useful once real users create behavior data.
-- Research should be tied to specific product decisions.
+### Objective
 
-Expected impact:
+Operate hosted scenario sessions reliably and cost-consciously.
 
-- better long-term product strategy
-- stronger learning design
-- clearer retention model
-- more defensible product choices
+### Deliverables
 
-## Recommended Execution Order
+- Staging and production deployment architecture
+- Scenario provisioning workers
+- Runtime capacity and admission controls
+- Queue, cleanup, and dependency monitoring
+- Metrics, alerts, and structured logs
+- Backup and restore procedures
+- Migration release discipline
+- Cost and idle-runtime controls
+- Operational dashboards and runbooks
+- Failure and recovery drills
 
-1. Dashboard as Training Command Center
-2. Profile as Growth Record
-3. Reward and achievement language polish
-4. Admin reward and product visibility
-5. Docs and release readiness
-6. Concept mastery model first version
-7. Better practice feedback and recovery first version
-8. Arena readiness first version
-9. Durable match reflection first version
-10. Seasons and leaderboards
-11. Community and social identity
-12. AI or adaptive coaching
-13. Advanced product research
+### Dependencies
 
-## Current Recommendation
+- Hardened runtime from Phase 13
 
-The next product push should deepen the current learning loop rather than expand the product surface. Match review, mastery, recovery, and recommendations now exist as first versions; the next work should improve their accuracy, verification, and calm presentation.
+### Exit criteria
 
-After that, seasons, community, and adaptive coaching can build on a more trustworthy learning engine.
+- Staging can run the complete scenario repeatedly
+- Provisioning and cleanup failures alert operators
+- Capacity limits fail gracefully
+- Restore and migration rollback procedures are rehearsed
+- Per-session infrastructure cost can be measured
+
+## Phase 15 — Additional scenarios
+
+Status: Planned
+
+### Objective
+
+Expand competency coverage after the first scenario engine is proven.
+
+### Suggested scenario order
+
+1. Missing database index causing latency
+2. Authentication failure caused by environment configuration
+3. Duplicate processing caused by unsafe retries
+4. Background worker silently stopping
+5. Database connection-pool exhaustion
+6. Message ordering failure
+7. Cache invalidation incident
+8. Faulty database migration
+9. Expired certificate
+10. Authorization or security incident
+
+### Dependencies
+
+- Scenario authoring and validation from Phase 11
+- Hosted runtime from Phase 14
+
+### Exit criteria
+
+- Scenarios cover distinct competencies and failure categories
+- Every scenario meets runtime, evidence, recovery, and teaching standards
+- Catalogue difficulty and prerequisites are evidence based
+- Adding scenarios does not require new platform-specific code by default
+
+## Phase 16 — Guided learning
+
+Status: Planned
+
+### Objective
+
+Turn the simulator into a progressive learning environment.
+
+### Deliverables
+
+- Guided and independent modes
+- Progressive contextual hints
+- Technique explanations
+- Prerequisites and learning paths
+- Post-incident teaching notes
+- Completed-scenario walkthroughs
+- Recovery exercises
+- Instructor visibility
+
+### Dependencies
+
+- Multiple validated scenarios from Phase 15
+- Competency model from Phase 10
+
+### Exit criteria
+
+- Guidance teaches investigation methods rather than revealing answers
+- Learners can progress from supported to independent scenarios
+- Learning paths adapt to demonstrated competency evidence
+- Instructor summaries are useful without exposing unnecessary private detail
+
+## Phase 17 — Team incident response
+
+Status: Proposed
+
+### Objective
+
+Support collaborative, role-based incident training.
+
+### Deliverables
+
+- Team sessions and invitations
+- Incident commander and specialist roles
+- Shared timeline, notes, and hypotheses
+- Role-aware evidence and permissions
+- Coordination and communication events
+- Team resolution report
+- Team evaluation and replay
+
+### Dependencies
+
+- Stable solo lifecycle, runtime, evaluation, and operations
+- An accepted collaboration and authority design
+
+### Exit criteria
+
+- Multiple engineers can act without corrupting session state
+- Incident authority and responsibility are explicit
+- Communication and coordination can be reviewed fairly
+- Reconnection and participant loss do not invalidate the session
+
+## Phase 18 — Production readiness and launch
+
+Status: Planned
+
+### Objective
+
+Prepare Systems Arena for a defensible public beta.
+
+### Deliverables
+
+- End-to-end and failure-path coverage
+- Load, capacity, and soak testing
+- Independent security review
+- Accessibility review
+- Legal-document rewrite and counsel review
+- Privacy, retention, and deletion verification
+- Scenario-quality standards
+- Backup, restore, and disaster-recovery drills
+- Cost model and launch limits
+- Beta feedback and support process
+- Public setup, user, admin, and operational documentation
+
+### Dependencies
+
+- Productization and hosted operations from Phases 10–16
+- Team mode is not required for the initial public beta
+
+### Exit criteria
+
+- Critical user journeys pass end to end in production-like staging
+- Security and privacy launch blockers are resolved
+- Capacity and cost limits are enforced
+- Operators can detect, mitigate, and recover from defined failures
+- Product claims match implemented behavior
+- A controlled public beta can be supported safely
+
+---
+
+## Working rules
+
+1. Work on one primary phase at a time unless a security or correctness issue
+   requires interruption.
+2. Do not mark a phase complete until its exit criteria are verified.
+3. Create a detailed phase document when that phase begins.
+4. Update this roadmap when phase scope or order changes.
+5. Record consequential architectural choices as ADRs.
+6. Keep current implementation separate from target design in documentation.
+7. Keep the application runnable and tested through domain retirement.
+8. Do not expand the scenario catalogue before the first complete learning loop
+   is proven.
+
+## Immediate next action
+
+Begin Phase 2 by designing the scenario domain and database migration. Before
+implementation, agree on scenario versioning, incident-session ownership, and
+the minimal API contracts needed to replace `frontend/src/data/scenarioPreview.js`.
