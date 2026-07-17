@@ -70,7 +70,6 @@ router.post("/legal/accept", authMiddleware, authController.acceptCurrentLegalDo
 router.get("/me", authMiddleware, authController.getCurrentUser);
 router.patch("/onboarding", authMiddleware, authController.acknowledgeOnboarding);
 router.get("/progress", authMiddleware, authController.getUserProgress);
-router.get("/active-match", authMiddleware, authController.getActiveMatch);
 router.post(
   "/forgot-password",
   authLimiter,

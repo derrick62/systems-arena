@@ -189,7 +189,7 @@ const ProfileSecurity = () => {
       const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement("a");
       link.href = blobUrl;
-      link.download = `livecode-account-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `systems-arena-account-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();

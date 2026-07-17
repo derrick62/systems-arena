@@ -9,23 +9,17 @@ const logger = require("../config/logger");
 
 const BASE_SCHEMA_FILE = path.resolve(
   __dirname,
-  "../config/db_versions/working_version/livecode v6.sql",
-);
-
-const SEED_V7_FILE = path.resolve(
-  __dirname,
-  "../config/db_versions/working_version/seed v7.sql",
+  "../config/db_versions/working_version/systems_arena.sql",
 );
 
 const REQUIRED_BASE_TABLES = Object.freeze([
   "users",
-  "curriculum_levels",
-  "concepts",
-  "problems",
-  "test_cases",
-  "sessions",
-  "submissions",
-  "game_settings",
+  "scenario_definitions",
+  "scenario_versions",
+  "incident_sessions",
+  "incident_timeline_events",
+  "incident_resolution_reports",
+  "competency_progress",
   "schema_migrations",
 ]);
 
@@ -116,14 +110,14 @@ async function initializeBaseSchema({ connection = null } = {}) {
 
     if (state.action === "fail") {
       throw new Error(
-        `Database ${databaseName} contains an incomplete LiveCode Arena schema. ` +
+        `Database ${databaseName} contains an incomplete Systems Arena schema. ` +
           `Refusing to overwrite existing data. Missing required tables: ${state.missingTables.join(", ")}.`,
       );
     }
 
     if (state.action === "skip") {
       console.log(
-        `Database ${databaseName} already contains the base schema. Skipping schema and seed import.`,
+        `Database ${databaseName} already contains the base schema. Skipping schema import.`,
       );
       return {
         database: databaseName,
@@ -133,18 +127,11 @@ async function initializeBaseSchema({ connection = null } = {}) {
       };
     }
 
-    const [schemaSql, seedSql] = await Promise.all([
-      fs.readFile(BASE_SCHEMA_FILE, "utf8"),
-      fs.readFile(SEED_V7_FILE, "utf8"),
-    ]);
+    const schemaSql = await fs.readFile(BASE_SCHEMA_FILE, "utf8");
 
     console.log(`Installing base schema into ${databaseName}...`);
     await activeConnection.query(targetDatabaseSql(schemaSql, databaseName));
     console.log("Base schema imported successfully.");
-
-    console.log(`Importing seed v7.sql into ${databaseName}...`);
-    await activeConnection.query(targetDatabaseSql(seedSql, databaseName));
-    console.log("seed v7.sql imported successfully.");
 
     const installedTables = await getExistingTables(activeConnection, databaseName);
     const installedState = evaluateDatabaseState(installedTables);
@@ -158,7 +145,7 @@ async function initializeBaseSchema({ connection = null } = {}) {
       database: databaseName,
       createdDatabase,
       installedSchema: true,
-      seeded: true,
+      seeded: false,
     };
   } finally {
     if (ownsConnection) await activeConnection.end();
@@ -169,7 +156,7 @@ async function main() {
   const result = await initializeBaseSchema();
   console.log(
     result.installedSchema
-      ? `Database ${result.database} is installed and seeded.`
+      ? `Database ${result.database} is installed.`
       : `Database ${result.database} was preserved; clean installation was skipped.`,
   );
 }

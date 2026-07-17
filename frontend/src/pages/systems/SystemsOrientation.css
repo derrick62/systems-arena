@@ -1,0 +1,22 @@
+.game-rules-page { min-height: 100vh; }
+.game-rules-shell { padding-block: 2rem 4rem; }
+.game-rules-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr); gap: 1.5rem; align-items: center; }
+.game-rules-kicker { display: block; margin-bottom: .5rem; color: var(--product-accent); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.game-rules-hero h1, .game-rules-section h2 { margin: 0 0 .75rem; }
+.game-rules-hero p, .game-rules-section p, .game-rules-highlight p { color: var(--product-text-muted); line-height: 1.65; }
+.game-rules-hero-panel { display: grid; gap: .35rem; padding: 1.25rem; border: 1px solid var(--product-border); border-radius: 1rem; background: var(--product-surface); }
+.game-rules-hero-panel strong { font-size: 1.35rem; }
+.game-rules-hero-panel small { color: var(--product-text-muted); }
+.game-rules-highlight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.game-rules-highlight, .game-rules-section { padding: 1.25rem; border: 1px solid var(--product-border); border-radius: 1rem; background: var(--product-surface); }
+.game-rules-highlight svg, .game-rules-list svg, .game-rules-footer svg { color: var(--product-accent); }
+.game-rules-highlight strong { display: block; margin-top: .75rem; }
+.game-rules-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.game-rules-list { display: grid; gap: .75rem; }
+.game-rules-list div { display: flex; gap: .65rem; align-items: flex-start; }
+.game-rules-footer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.game-rules-footer > div:first-child { display: flex; gap: .8rem; align-items: flex-start; }
+.game-rules-footer p { margin: .3rem 0 0; }
+.game-rules-error { color: var(--product-danger-text); }
+@media (max-width: 900px) { .game-rules-highlight-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .game-rules-hero, .game-rules-split, .game-rules-highlight-grid { grid-template-columns: 1fr; } .game-rules-footer { align-items: stretch; flex-direction: column; } }

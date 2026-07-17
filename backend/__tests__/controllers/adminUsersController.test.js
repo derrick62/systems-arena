@@ -332,8 +332,8 @@ describe("admin usersController", () => {
     expect(sqlCalls).toContain("UPDATE users");
     expect(sqlCalls).toContain("username = ?");
     expect(sqlCalls).toContain("deletion_status = 'anonymized'");
-    expect(sqlCalls).toContain("UPDATE submissions SET code = NULL");
-    expect(sqlCalls).toContain("UPDATE user_practice_progress");
+    expect(sqlCalls).toContain("DELETE FROM notifications WHERE user_id = ?");
+    expect(sqlCalls).toContain("DELETE FROM user_active_sessions WHERE user_id = ?");
     expect(refreshTokenService.revokeUserRefreshTokens).toHaveBeenCalledWith("2");
     expect(authMiddleware.clearAuthStateCacheForUser).toHaveBeenCalledWith("2");
     expect(disconnectSockets).toHaveBeenCalledWith(true);

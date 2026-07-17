@@ -5,7 +5,7 @@ const path = require("path");
 const { checksumSql, compareMigrationFileNames } = require("../database/migrate");
 
 const migrationsDir = path.resolve(__dirname, "../config/db_versions/working_version");
-const baselinePath = path.join(migrationsDir, "livecode v6.sql");
+const baselinePath = path.join(migrationsDir, "systems_arena.sql");
 
 const baseline = fs.readFileSync(baselinePath, "utf8");
 const ACTIVE_MIGRATION_BASELINE_VERSION = 18;

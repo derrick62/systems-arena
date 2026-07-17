@@ -1,12 +1,12 @@
-name: livecodearena
+name: systems-arena
 
 services:
   mysql:
     image: mysql:8.4
-    container_name: livecode-mysql
+    container_name: systems-arena-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: live_code
+      MYSQL_DATABASE: systems_arena
     ports:
       - "3307:3306"
     volumes:
@@ -16,76 +16,17 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-    restart: always
-
-  phpmyadmin:
-    image: phpmyadmin:5-apache
-    container_name: livecode-phpmyadmin
-    environment:
-      PMA_HOST: mysql
-      PMA_PORT: 3306
-      UPLOAD_LIMIT: 256M
-    ports:
-      - "8081:80"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    restart: always
+    restart: unless-stopped
 
   redis:
     image: redis:7-alpine
-    container_name: livecode-redis
+    container_name: systems-arena-redis
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
-    restart: always
-
-  piston:
-    image: ghcr.io/engineer-man/piston:latest
-    container_name: livecode-piston
-    privileged: true
-    ports:
-      - "2000:2000"
-    volumes:
-      - piston_packages:/piston/packages
-    tmpfs:
-      - /tmp:exec
-    restart: always
-
-  isolated-cpp-runner:
-    build:
-      context: .
-      dockerfile: cpp-runner-service/Dockerfile
-    container_name: livecode-isolated-cpp-runner
-    ports:
-      - "4010:4010"
-    environment:
-      NODE_ENV: production
-      PORT: 4010
-      RUNNER_API_KEY: local-dev-runner-secret
-      COMPILE_TIMEOUT_MS: 10000
-      RUN_TIMEOUT_MS: 3000
-      MAX_OUTPUT_BYTES: 10240
-      MAX_PARALLEL_TESTS: 5
-      MAX_REQUEST_BYTES: 1048576
-      MAX_CODE_BYTES: 262144
-      MAX_TEST_CASES: 50
-      RATE_LIMIT_WINDOW_MS: 60000
-      RATE_LIMIT_MAX_REQUESTS: 120
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    pids_limit: 64
-    mem_limit: 512m
-    cpus: 1
-    read_only: true
-    tmpfs:
-      - /tmp:exec,size=128m
-    restart: always
+    restart: unless-stopped
 
 volumes:
   mysql_data:
   redis_data:
-  piston_packages:

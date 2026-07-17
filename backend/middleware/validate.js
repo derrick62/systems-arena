@@ -201,62 +201,6 @@ const changePassword = [
   handleValidationErrors,
 ];
 
-/**
- * Validation chain for code submission.
- * Validates: userId, roundId, code
- */
-const submitCode = [
-  body("userId")
-    .notEmpty()
-    .withMessage("User ID is required")
-    .isInt({ min: 1 })
-    .withMessage("Invalid user ID"),
-  body("roundId")
-    .notEmpty()
-    .withMessage("Round ID is required")
-    .isInt({ min: 1 })
-    .withMessage("Invalid round ID"),
-  body("code")
-    .notEmpty()
-    .withMessage("Code submission cannot be empty")
-    .isLength({ max: 10000 })
-    .withMessage("Code must be under 10,000 characters"),
-  handleValidationErrors,
-];
-
-/**
- * Validation chain for match creation.
- * Validates: opponentId (optional, for competitive mode), mode
- */
-const createMatch = [
-  body("mode")
-    .optional()
-    .isIn(["competitive", "solo"])
-    .withMessage("Mode must be 'competitive' or 'solo'"),
-  body("opponentId")
-    .optional()
-    .isInt({ min: 1 })
-    .withMessage("Invalid opponent ID"),
-  handleValidationErrors,
-];
-
-/**
- * Validation chain for matchmaking join.
- * Validates: userId, mode
- */
-const joinMatchmaking = [
-  body("userId")
-    .notEmpty()
-    .withMessage("User ID is required")
-    .isInt({ min: 1 })
-    .withMessage("Invalid user ID"),
-  body("mode")
-    .optional()
-    .isIn(["competitive", "solo"])
-    .withMessage("Mode must be 'competitive' or 'solo'"),
-  handleValidationErrors,
-];
-
 // ==============================
 // Exports
 // ==============================
@@ -268,7 +212,4 @@ module.exports = {
   forgotPassword,
   resetPassword,
   changePassword,
-  submitCode,
-  createMatch,
-  joinMatchmaking,
 };

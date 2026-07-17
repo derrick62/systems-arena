@@ -132,28 +132,6 @@ const ownerBootstrapLimiter = createLimiter({
   label: "Initial owner bootstrap",
 });
 
-/**
- * Submission rate limiter.
- * Applied to the code submission endpoint.
- *
- * 30 requests per minute per IP.
- * Allows rapid testing (submitting every 2 seconds) while preventing
- * automated spam or denial-of-service through the execution engine.
- */
-const submissionLimiter = createLimiter({
-  windowMs: config.rateLimit.submission.windowMs,
-  max: config.rateLimit.submission.max,
-  message: "You're submitting code too quickly. Please wait a moment between submissions.",
-  label: "Code Submission",
-});
-
-const executionPreviewLimiter = createLimiter({
-  windowMs: config.rateLimit.executionPreview.windowMs,
-  max: config.rateLimit.executionPreview.max,
-  message: "You're running code very quickly. Pause briefly, then try again.",
-  label: "Preview Execution",
-});
-
 // ==============================
 // Exports
 // ==============================
@@ -163,6 +141,4 @@ module.exports = {
   authLimiter,
   credentialRateLimitKey,
   ownerBootstrapLimiter,
-  submissionLimiter,
-  executionPreviewLimiter,
 };

@@ -12,7 +12,7 @@ const REFRESH_IDLE_TIMEOUT_MINUTES = Number(
   process.env.REFRESH_IDLE_TIMEOUT_MINUTES || 240,
 );
 const REFRESH_TOKEN_COOKIE_NAME =
-  process.env.REFRESH_TOKEN_COOKIE_NAME || "livecode_refresh";
+  process.env.REFRESH_TOKEN_COOKIE_NAME || "systems_arena_refresh";
 
 const hashToken = (token) =>
   crypto.createHash("sha256").update(String(token)).digest("hex");

@@ -32,8 +32,8 @@ const ProtectedRoute = ({ children }) => {
   }
 
   const onboardingComplete = Boolean(user?.onboarding_complete && user?.terms_accepted);
-  if (!onboardingComplete && location.pathname !== "/game-rules") {
-    return <Navigate to="/game-rules" replace state={{ from: location.pathname }} />;
+  if (!onboardingComplete && location.pathname !== "/orientation") {
+    return <Navigate to="/orientation" replace state={{ from: location.pathname }} />;
   }
 
   // User is authenticated, render the protected content

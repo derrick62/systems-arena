@@ -62,7 +62,7 @@ const LegalIndex = () => {
     <main className="legal-page">
       <section className="legal-shell">
         <header className="legal-header legal-index-header">
-          <p className="legal-kicker">LiveCode Arena Legal</p>
+          <p className="legal-kicker">Systems Arena Legal</p>
           <h1>Terms & Privacy</h1>
           <p>
             Effective and last updated July 5, 2026 · Version {LEGAL_VERSION}
@@ -117,7 +117,7 @@ const LegalIndex = () => {
         <footer className="legal-footer">
           <strong>Questions or rights requests?</strong>
           <p>Use the account support channel for privacy requests, deletion, corrections, policy questions, or enforcement appeals.</p>
-          <p className="legal-review-note">These operational drafts require review by qualified counsel for every jurisdiction in which LiveCode Arena is offered.</p>
+          <p className="legal-review-note">These operational drafts require review by qualified counsel for every jurisdiction in which Systems Arena is offered.</p>
         </footer>
       </section>
     </main>

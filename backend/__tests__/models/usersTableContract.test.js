@@ -16,7 +16,7 @@ const schemaPath = path.join(
   "config",
   "db_versions",
   "working_version",
-  "livecode v6.sql",
+  "systems_arena.sql",
 );
 
 const getUsersSchemaBlock = () => {
@@ -159,7 +159,6 @@ describe("users table contract", () => {
     expect(sqlCalls[0]).toContain("u.onboarding_completed_at");
     expect(sqlCalls[0]).toContain("LEFT JOIN user_lifecycle");
     expect(sqlCalls[0]).toContain("LEFT JOIN user_activity_summary");
-    expect(sqlCalls[0]).toContain("LEFT JOIN user_progress_summary");
     expect(sqlCalls[0]).toContain("LEFT JOIN user_preferences");
     expect(sqlCalls[0]).toContain("LEFT JOIN user_account_security");
     expect(sqlCalls[0]).toContain("ul.self_deactivated_at");
@@ -170,8 +169,6 @@ describe("users table contract", () => {
     expect(sqlCalls[0]).toContain("up.profile_privacy");
     expect(sqlCalls[0]).toContain("uact.last_seen_at");
     expect(sqlCalls[0]).toContain("COALESCE(uact.active_seconds_total, 0)");
-    expect(sqlCalls[0]).toContain("COALESCE(ups.current_streak, 0)");
-    expect(sqlCalls[0]).toContain("COALESCE(ups.total_xp, 0)");
     expect(sqlCalls[0]).not.toContain("u.notification_preferences");
     expect(sqlCalls[0]).not.toContain("u.current_streak");
   });

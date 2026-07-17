@@ -60,7 +60,7 @@ const verifyServiceHealth = async () => {
 };
 
 const run = async () => {
-  logger.info("Starting LiveCode Arena deployment initialization");
+  logger.info("Starting Systems Arena deployment initialization");
   verifyEnvironment();
 
   const initialization = await initializeBaseSchema();

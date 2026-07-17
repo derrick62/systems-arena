@@ -17,7 +17,6 @@ const userAccountSecurityModel = require("../models/userAccountSecurityModel");
 const userIdentityModel = require("../models/userIdentityModel");
 const userLifecycleModel = require("../models/userLifecycleModel");
 const userProfileSettingsModel = require("../models/userProfileSettingsModel");
-const userProgressSummaryModel = require("../models/userProgressSummaryModel");
 const jwt = require("../config/jwt");
 const config = require("../config/env");
 const { AppError } = require("../middleware/errorHandler");
@@ -28,11 +27,8 @@ const refreshTokenService = require("../services/refreshTokenService");
 const passwordResetService = require("../services/passwordResetService");
 const accountSecurityService = require("../services/accountSecurityService");
 const activityService = require("../services/activityService");
-const progressionService = require("../services/progressionService");
-const rewardService = require("../services/rewardService");
-const recommendationService = require("../services/recommendationService");
-const dashboardService = require("../services/dashboardService");
 const accountService = require("../services/accountService");
+const learnerIncidentService = require("../services/learnerIncidentService");
 const legalDocumentService = require("../services/legalDocumentService");
 const notificationService = require("../services/notificationService");
 const emailService = require("../services/emailService");
@@ -79,7 +75,6 @@ const generateToken = (user) => {
 };
 
 const sanitizeUser = (user) => {
-  const progression = progressionService.getProgression(user.total_xp || 0);
   const onboardingCompletedAt = user.onboarding_completed_at || null;
   const termsAcceptedAt = user.terms_accepted_at || null;
 
@@ -90,15 +85,6 @@ const sanitizeUser = (user) => {
     is_admin: user.is_admin || false,
     admin_role: user.admin_role || (user.is_admin ? "admin" : "user"),
     auth_version: Number(user.auth_version || 0),
-    total_matches: user.total_matches || 0,
-    wins: user.wins || 0,
-    losses: user.losses || 0,
-    elo: user.elo || 1200,
-    current_streak: user.current_streak || 0,
-    longest_streak: user.longest_streak || 0,
-    total_xp: progression.totalXp,
-    level: progression.level,
-    progression,
     onboarding_completed_at: onboardingCompletedAt,
     terms_accepted_at: termsAcceptedAt,
     onboarding_complete: Boolean(onboardingCompletedAt),
@@ -289,8 +275,6 @@ exports.registerUser = async (req, res, next) => {
       ? "Owner account created successfully."
       : "Account created successfully!";
 
-    const progression = progressionService.getProgression(0);
-
     return res.status(201).json({
       success: true,
       message,
@@ -302,15 +286,6 @@ exports.registerUser = async (req, res, next) => {
         is_admin: ownerWasBootstrapped,
         admin_role: adminRole,
         auth_version: 0,
-        total_matches: 0,
-        wins: 0,
-        losses: 0,
-        elo: 1200,
-        current_streak: 0,
-        longest_streak: 0,
-        total_xp: 0,
-        level: progression.level,
-        progression,
         onboarding_completed_at: null,
         terms_accepted_at: new Date().toISOString(),
         onboarding_complete: false,
@@ -444,93 +419,6 @@ exports.loginUser = async (req, res, next) => {
     // --------------------------------------------------
     // ✅ STREAK TRACKING: Update login streak on successful auth
     // --------------------------------------------------
-    const today = new Date().toISOString().split("T")[0];
-
-    // Safely parse last_active_date - it could be a Date object, string, or null
-    let lastActive = null;
-    if (user.last_active_date) {
-      try {
-        const parsed = new Date(user.last_active_date);
-        if (!isNaN(parsed.getTime())) {
-          lastActive = parsed.toISOString().split("T")[0];
-        }
-      } catch (e) {
-        // If parsing fails, treat as no previous activity
-        lastActive = null;
-      }
-    }
-
-    let newStreak = user.current_streak || 0;
-
-    if (!lastActive) {
-      // First ever login
-      newStreak = 1;
-    } else if (lastActive === today) {
-      // Already logged in today - no streak change
-      // Keep existing streak
-    } else {
-      // Check if last login was yesterday
-      const yesterday = new Date(Date.now() - 86400000)
-        .toISOString()
-        .split("T")[0];
-      if (lastActive === yesterday) {
-        newStreak = (user.current_streak || 0) + 1;
-      } else {
-        // Streak broken - reset
-        newStreak = 1;
-      }
-    }
-
-    // Only update if streak changed
-    if (newStreak !== user.current_streak || lastActive !== today) {
-      await userProgressSummaryModel.updateStreak(user.user_id, newStreak, today);
-    }
-
-    let awardedLoginXp = 0;
-
-    // Daily login XP (only award once per day)
-    if (lastActive !== today) {
-      const reward = await rewardService.addRewardEvent({
-        userId: user.user_id,
-        eventKey: `daily_login:${today}`,
-        eventType: "daily_login",
-        xpAmount: 5,
-        sourceType: "login",
-        metadata: { date: today },
-      });
-      awardedLoginXp += Number(reward?.xpAmount || 0);
-    }
-
-    // Streak milestones
-    if (newStreak === 7 && user.current_streak !== 7) {
-      const reward = await rewardService.addRewardEvent({
-        userId: user.user_id,
-        eventKey: "login_streak:7",
-        eventType: "login_streak_milestone",
-        xpAmount: 25,
-        sourceType: "login_streak",
-        sourceId: 7,
-        metadata: { streak: 7 },
-      });
-      awardedLoginXp += Number(reward?.xpAmount || 0);
-    }
-    if (newStreak === 30 && user.current_streak !== 30) {
-      const reward = await rewardService.addRewardEvent({
-        userId: user.user_id,
-        eventKey: "login_streak:30",
-        eventType: "login_streak_milestone",
-        xpAmount: 100,
-        sourceType: "login_streak",
-        sourceId: 30,
-        metadata: { streak: 30 },
-      });
-      awardedLoginXp += Number(reward?.xpAmount || 0);
-    }
-
-    console.log(
-      `🔥 Streak for ${user.username}: ${newStreak} days (was ${user.current_streak || 0})`,
-    );
-
     // --------------------------------------------------
     // Generate token and respond
     // --------------------------------------------------
@@ -542,23 +430,16 @@ exports.loginUser = async (req, res, next) => {
       userId: user.user_id,
       eventType: "login",
       context: "auth",
-      metadata: { streak: newStreak, awardedLoginXp },
+      metadata: { authentication: "password" },
     });
 
     console.log(`✅ User logged in: ${user.username} (ID: ${user.user_id})`);
-
-    const responseUser = {
-      ...user,
-      current_streak: newStreak,
-      longest_streak: Math.max(user.longest_streak || 0, newStreak),
-      total_xp: (user.total_xp || 0) + awardedLoginXp,
-    };
 
     return res.json({
       success: true,
       message: "Login successful!",
       token,
-      user: sanitizeUser(responseUser),
+      user: sanitizeUser(user),
     });
   } catch (error) {
     if (error instanceof AppError) return next(error);
@@ -841,7 +722,7 @@ exports.exportAccountData = async (req, res, next) => {
     }
 
     const data = await accountService.exportAccountData(userId);
-    const filename = `livecode-account-${userId}-${new Date().toISOString().slice(0, 10)}.json`;
+    const filename = `systems-arena-account-${userId}-${new Date().toISOString().slice(0, 10)}.json`;
     res.setHeader("Content-Type", "application/json");
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
     return res.json(data);
@@ -1025,7 +906,7 @@ exports.acceptCurrentLegalDocuments = async (req, res, next) => {
 };
 
 // ==============================
-// PROGRESS (with ELO + practice stats)
+// INCIDENT AND COMPETENCY PROGRESS
 // ==============================
 
 exports.getUserProgress = async (req, res, next) => {
@@ -1034,8 +915,7 @@ exports.getUserProgress = async (req, res, next) => {
     if (!userId)
       throw new AppError("Authentication required.", 401, "AUTH_REQUIRED");
 
-    const progress = await dashboardService.getUserProgressSummary(userId);
-    if (!progress) throw new AppError("User not found.", 404, "USER_NOT_FOUND");
+    const progress = await learnerIncidentService.progress(userId);
 
     return res.json({
       success: true,
@@ -1045,73 +925,6 @@ exports.getUserProgress = async (req, res, next) => {
     if (error instanceof AppError) return next(error);
     return next(
       new AppError("Failed to load progress.", 500, "PROGRESS_FAILED"),
-    );
-  }
-};
-
-// ==============================
-// ACTIVE MATCH
-// ==============================
-
-exports.getActiveMatch = async (req, res, next) => {
-  try {
-    const userId = req.user?.userId;
-    if (!userId)
-      throw new AppError("Authentication required.", 401, "AUTH_REQUIRED");
-
-    const [sessions] = await db.query(
-      `SELECT s.session_id, s.status, s.player1_lives, s.player2_lives,
-              s.player1_id, s.player2_id,
-              p1.username AS player1_name, p2.username AS player2_name,
-              c.name AS concept_name,
-              (SELECT COUNT(*) FROM rounds WHERE session_id = s.session_id) AS total_rounds,
-              (SELECT COUNT(*) FROM rounds WHERE session_id = s.session_id AND status = 'ended') AS completed_rounds,
-              (SELECT round_number FROM rounds WHERE session_id = s.session_id AND status IN ('reading', 'coding', 'waiting') ORDER BY round_number ASC LIMIT 1) AS current_round
-       FROM sessions s
-       JOIN users p1 ON s.player1_id = p1.user_id
-       JOIN users p2 ON s.player2_id = p2.user_id
-       LEFT JOIN concepts c ON s.selected_concept_id = c.concept_id
-       WHERE s.status = 'active'
-       AND (s.player1_id = ? OR s.player2_id = ?)
-       LIMIT 1`,
-      [userId, userId],
-    );
-
-    if (sessions.length === 0) {
-      return res.json({ success: true, data: null });
-    }
-
-    const session = sessions[0];
-    const isSolo = session.player1_id === session.player2_id;
-
-    return res.json({
-      success: true,
-      data: {
-        sessionId: session.session_id,
-        opponent: isSolo
-          ? "Practice Mode"
-          : session.player1_id === userId
-            ? session.player2_name
-            : session.player1_name,
-        myLives:
-          session.player1_id === userId
-            ? session.player1_lives
-            : session.player2_lives,
-        opponentLives:
-          session.player1_id === userId
-            ? session.player2_lives
-            : session.player1_lives,
-        currentRound: session.current_round || 1,
-        totalRounds: session.total_rounds,
-        completedRounds: session.completed_rounds,
-        concept: session.concept_name,
-        solo: isSolo,
-      },
-    });
-  } catch (error) {
-    console.error("Active match error:", error);
-    return next(
-      new AppError("Failed to check active match", 500, "ACTIVE_MATCH_FAILED"),
     );
   }
 };

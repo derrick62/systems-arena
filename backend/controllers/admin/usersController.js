@@ -737,7 +737,7 @@ const reviewDeletionRequest = async (req, res, next) => {
 
     if (isAnonymize) {
       const deletedUsername = `deleted_user_${id}`;
-      const deletedEmail = `deleted_user_${id}@deleted.livecode.local`;
+      const deletedEmail = `deleted_user_${id}@deleted.systems-arena.local`;
       const deletedPassword = await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 12);
 
       await db.withTransaction(async (connection) => {
@@ -777,14 +777,6 @@ const reviewDeletionRequest = async (req, res, next) => {
           [id],
         );
         await connection.query("DELETE FROM user_preferences WHERE user_id = ?", [id]);
-        await connection.query("UPDATE submissions SET code = NULL WHERE user_id = ?", [id]);
-        await connection.query(
-          `UPDATE user_practice_progress
-              SET last_submitted_code = NULL,
-                  accepted_code = NULL
-            WHERE user_id = ?`,
-          [id],
-        );
         await connection.query("DELETE FROM notifications WHERE user_id = ?", [id]);
         await connection.query("DELETE FROM refresh_tokens WHERE user_id = ?", [id]);
         await connection.query(
@@ -807,18 +799,6 @@ const reviewDeletionRequest = async (req, res, next) => {
           [id],
         );
         await connection.query(
-          `UPDATE system_event_metrics
-              SET user_id = NULL, socket_id = NULL, metadata = NULL
-            WHERE user_id = ?`,
-          [id],
-        );
-        await connection.query(
-          `UPDATE content_reports
-              SET message = '[redacted after account deletion]', admin_notes = NULL
-            WHERE user_id = ?`,
-          [id],
-        );
-        await connection.query(
           `UPDATE admin_audit_logs
               SET admin_user_id = NULL, metadata = NULL,
                   ip_address = NULL, user_agent = NULL,
@@ -829,11 +809,6 @@ const reviewDeletionRequest = async (req, res, next) => {
         );
         await connection.query("DELETE FROM password_reset_tokens WHERE user_id = ?", [id]);
         await connection.query("DELETE FROM user_active_sessions WHERE user_id = ?", [id]);
-        await connection.query(
-          "UPDATE learner_support_notes SET admin_user_id = NULL WHERE admin_user_id = ?",
-          [id],
-        );
-        await connection.query("DELETE FROM learner_support_notes WHERE user_id = ?", [id]);
       });
 
       await refreshTokenService.revokeUserRefreshTokens(id);

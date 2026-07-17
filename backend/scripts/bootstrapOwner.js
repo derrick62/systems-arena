@@ -60,7 +60,7 @@ const postBootstrap = async ({ apiUrl, payload, fetchImpl = fetch }) => {
 
 const run = async ({ argv, input = process.stdin, output = process.stdout, fetchImpl = fetch } = {}) => {
   const apiUrl = parseApiUrl(argv || process.argv.slice(2));
-  output.write(`\nLiveCode Arena initial owner setup\nTarget: ${apiUrl}\n\n`);
+  output.write(`\nSystems Arena initial owner setup\nTarget: ${apiUrl}\n\n`);
 
   const username = await readVisible("Username: ", input, output);
   const email = await readVisible("Email: ", input, output);

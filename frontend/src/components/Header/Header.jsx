@@ -55,7 +55,7 @@ const Header = ({ title = APP_BRAND, onRefresh }) => {
    */
   const hideMobileBottomNav =
     location.pathname.startsWith("/incidents/") ||
-    location.pathname.startsWith("/game-rules");
+    location.pathname.startsWith("/orientation");
 
   const handleNavigate = useCallback((path) => {
     setUserMenuOpen(false);
@@ -165,7 +165,7 @@ const Header = ({ title = APP_BRAND, onRefresh }) => {
                   <UserCircle size={15} aria-hidden="true" />
                   Profile
                 </button>
-                <button onClick={() => handleNavigate("/game-rules")} role="menuitem">
+                <button onClick={() => handleNavigate("/orientation")} role="menuitem">
                   <BookOpenCheck size={15} aria-hidden="true" />
                   Platform Guide
                 </button>

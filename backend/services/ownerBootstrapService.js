@@ -8,7 +8,7 @@ const legalDocumentService = require("./legalDocumentService");
 const auditService = require("./auditService");
 const { AppError } = require("../middleware/errorHandler");
 
-const OWNER_BOOTSTRAP_LOCK = "livecode_arena_owner_bootstrap";
+const OWNER_BOOTSTRAP_LOCK = "systems_arena_owner_bootstrap";
 const BCRYPT_SALT_ROUNDS = 12;
 
 const secureTokenMatches = (provided, expected) => {

@@ -5,7 +5,7 @@ const directory = path.join(__dirname,"../../config/db_versions/working_version"
 const evidenceMigration = fs.readFileSync(path.join(directory,"production_v34_runtime_evidence.sql"),"utf8");
 const workflowMigration = fs.readFileSync(path.join(directory,"production_v35_learner_incident_workflow.sql"),"utf8");
 const stabilityMigration = fs.readFileSync(path.join(directory,"production_v37_recovery_stability.sql"),"utf8");
-const baseline = fs.readFileSync(path.join(directory,"livecode v6.sql"),"utf8");
+const baseline = fs.readFileSync(path.join(directory,"systems_arena.sql"),"utf8");
 
 describe("learner MVP database contract",()=>{
   test("retains replayable, filterable runtime evidence",()=>{

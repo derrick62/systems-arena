@@ -93,53 +93,6 @@ const createNotificationSafe = async (input) => {
   }
 };
 
-const notifyMatchResult = async ({ userId, sessionId, result, opponentName, rewards = [] }) => {
-  const rewardXp = rewards
-    .filter((reward) => Number(reward.userId) === Number(userId))
-    .reduce((total, reward) => total + Number(reward.xpAmount || 0), 0);
-  const title =
-    result === "Won" ? "You won the match" : result === "Draw" ? "Match ended in a draw" : "Match complete";
-
-  return createNotificationSafe({
-    userId,
-    eventKey: `match_result:${sessionId}:${userId}`,
-    type: "match_result",
-    title,
-    message: `${opponentName ? `Against ${opponentName}. ` : ""}${rewardXp > 0 ? `+${rewardXp} XP earned.` : "Review your match summary."}`,
-    actionUrl: `/match-result/${sessionId}`,
-    metadata: { sessionId, result, opponentName, rewardXp },
-  });
-};
-
-const notifyAchievementUnlocked = async ({ userId, achievement, reward }) =>
-  createNotificationSafe({
-    userId,
-    eventKey: `achievement_unlocked:${achievement.id}:${userId}`,
-    type: "achievement_unlocked",
-    title: "Achievement unlocked",
-    message: `${achievement.title}${achievement.xp ? ` (+${achievement.xp} XP)` : ""}`,
-    actionUrl: "/profile",
-    metadata: {
-      achievementId: achievement.id,
-      title: achievement.title,
-      description: achievement.description,
-      tier: achievement.tier,
-      reward,
-    },
-  });
-
-const notifyConceptCompleted = async ({ userId, conceptId, reward }) =>
-  createToastSafe({
-    userId,
-    type: "success",
-    title: "Concept completed",
-    message: reward?.xpAmount
-      ? `You completed a concept and earned +${reward.xpAmount} XP.`
-      : "You completed a concept.",
-    actionUrl: "/practice",
-    metadata: { conceptId, reward },
-  });
-
 const notifyAccountUpdated = async ({ userId, title, message, metadata = {} }) =>
   createNotificationSafe({
     userId,
@@ -326,12 +279,8 @@ module.exports = {
   createNotification,
   createNotificationSafe,
   createToastSafe,
-  notifyAchievementUnlocked,
-  notifyAdminsContentReport,
   notifyAdminsAccountDeletionRequest,
   notifyAdminsSecurityEvent,
   notifyAdminsUserSelfDeactivated,
-  notifyConceptCompleted,
   notifyAccountUpdated,
-  notifyMatchResult,
 };

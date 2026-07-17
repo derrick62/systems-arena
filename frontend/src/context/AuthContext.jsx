@@ -38,7 +38,7 @@ import { appEnv } from "../config/env";
  * @type {React.Context}
  */
 const AuthContext = createContext(null);
-const IDLE_ACTIVITY_KEY = "livecode.lastActivityAt";
+const IDLE_ACTIVITY_KEY = "systemsArena.lastActivityAt";
 const LOGIN_MESSAGE_KEY = "loginMessage";
 const IDLE_TIMEOUT_MINUTES = appEnv.idleLogoutMinutes;
 const IDLE_WARNING_SECONDS = appEnv.idleWarningSeconds;

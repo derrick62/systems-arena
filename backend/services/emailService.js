@@ -9,9 +9,9 @@
 
 const logger = require("../config/logger");
 
-const APP_NAME = process.env.APP_NAME || "LiveCode Arena";
+const APP_NAME = process.env.APP_NAME || "Systems Arena";
 const FROM_EMAIL =
-  process.env.PASSWORD_RESET_FROM_EMAIL || process.env.FROM_EMAIL || "no-reply@livecode.local";
+  process.env.PASSWORD_RESET_FROM_EMAIL || process.env.FROM_EMAIL || "no-reply@systems-arena.local";
 const EMAIL_PROVIDER =
   process.env.EMAIL_PROVIDER || (process.env.NODE_ENV === "production" ? "resend" : "console");
 const RESEND_API_URL = "https://api.resend.com/emails";

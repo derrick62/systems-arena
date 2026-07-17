@@ -56,7 +56,7 @@ const REQUEST_TIMEOUT = 30000;
 
 /**
  * Set of pending request keys to prevent duplicate submissions.
- * Particularly important for code submission endpoints.
+ * Particularly important for incident action endpoints.
  *
  * @constant {Set<string>}
  */

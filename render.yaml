@@ -1,129 +1,22 @@
 services:
   - type: web
-    name: livecode-backend
+    name: systems-arena-api
     runtime: node
-    plan: free
     branch: main
-    buildCommand: |
-      cd backend
-      npm ci
-    startCommand: cd backend && npm run deploy:init && npm run start
-    autoDeploy: true
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm run deploy:init && npm start
+    healthCheckPath: /health/live
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: "5000"
-      - key: LOG_LEVEL
-        value: info
-      - key: RUN_SUBMISSION_WORKER_IN_API
-        value: "false"
-      - key: ARENA_SUBMISSION_RESULT_GRACE_MS
-        value: "10000"
-      - key: PROBLEM_EXECUTION_CACHE_TTL_MS
-        value: "60000"
-
-      - key: EXECUTION_ENGINE
-        value: isolated_cpp
-      - key: EXECUTION_PROVIDER_ORDER
-        value: isolated_cpp
-      - key: ALLOW_NATIVE_CPP_RUNNER
-        value: "false"
-      - key: ALLOW_NATIVE_CPP_RUNNER_IN_PRODUCTION
-        value: "false"
-
-      - key: ISOLATED_CPP_RUNNER_URL
-        sync: false
-      - key: ISOLATED_CPP_RUNNER_TIMEOUT_MS
-        value: "30000"
-
-      # Shared secret used by the backend to authenticate with the public runner.
-      # Set the same value on livecode-cpp-runner in the Render dashboard.
-      - key: RUNNER_API_KEY
-        sync: false
-
       - key: FRONTEND_URL
-        value: https://live-code-arena.vercel.app
-      - key: SUPPORTED_LANGUAGES
-        value: cpp
-
-      # Database credentials. Set these from your Render/Aiven MySQL service.
-      - key: DB_HOST
         sync: false
-      - key: DB_PORT
-        value: "3306"
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_NAME
-        value: live_code
-      - key: DB_SSL_ENABLED
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "true"
-      - key: DB_SSL_CA
-        sync: false
-
-      # Redis credentials. Set these from your Render Redis/Key Value service.
-      - key: REDIS_HOST
-        sync: false
-      - key: REDIS_PORT
-        value: "6379"
-      - key: REDIS_PASSWORD
-        sync: false
-      - key: SOCKET_REDIS_ADAPTER_ENABLED
-        value: "false"
-
-      # Secrets. Set these in Render dashboard.
       - key: JWT_SECRET
         sync: false
       - key: OWNER_BOOTSTRAP_TOKEN
         sync: false
-      - key: CORS_ORIGIN
-        value: https://live-code-arena.vercel.app
-
-    healthCheckPath: /health/live
-
-  - type: worker
-    name: livecode-submission-worker
-    runtime: node
-    plan: free
-    branch: main
-    buildCommand: |
-      cd backend
-      npm ci
-    startCommand: cd backend && npm run worker:submissions
-    autoDeploy: true
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: LOG_LEVEL
-        value: info
-
-      - key: EXECUTION_ENGINE
-        value: isolated_cpp
-      - key: EXECUTION_PROVIDER_ORDER
-        value: isolated_cpp
-      - key: ALLOW_NATIVE_CPP_RUNNER
-        value: "false"
-      - key: ALLOW_NATIVE_CPP_RUNNER_IN_PRODUCTION
-        value: "false"
-      - key: SUPPORTED_LANGUAGES
-        value: cpp
-      - key: ISOLATED_CPP_RUNNER_TIMEOUT_MS
-        value: "30000"
-
-      - key: ISOLATED_CPP_RUNNER_URL
-        sync: false
-      - key: RUNNER_API_KEY
-        sync: false
-
-      - key: FRONTEND_URL
-        value: https://live-code-arena.vercel.app
-      - key: JWT_SECRET
-        sync: false
-
       - key: DB_HOST
         sync: false
       - key: DB_PORT
@@ -133,69 +26,18 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: DB_NAME
-        value: live_code
-      - key: DB_CONNECTION_LIMIT
-        value: "5"
+        value: systems_arena
       - key: DB_SSL_ENABLED
         value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
         value: "true"
       - key: DB_SSL_CA
         sync: false
-
+      - key: SOCKET_REDIS_ADAPTER_ENABLED
+        value: "false"
       - key: REDIS_HOST
         sync: false
       - key: REDIS_PORT
         value: "6379"
       - key: REDIS_PASSWORD
         sync: false
-      - key: SUBMISSION_WORKER_CONCURRENCY
-        value: "2"
-      - key: RUN_SUBMISSION_WORKER_IN_API
-        value: "false"
-      - key: ARENA_SUBMISSION_RESULT_GRACE_MS
-        value: "10000"
-      - key: PROBLEM_EXECUTION_CACHE_TTL_MS
-        value: "60000"
-
-  # Free-tier public runner.
-  # This is protected at application level with RUNNER_API_KEY.
-  # Preferred final production option remains a paid private service.
-  - type: web
-    name: livecode-cpp-runner
-    runtime: docker
-    plan: free
-    branch: main
-    dockerfilePath: cpp-runner-service/Dockerfile
-    dockerContext: .
-    autoDeploy: true
-    healthCheckPath: /health/live
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: "4010"
-
-      # Shared secret required for POST /execute.
-      # Must match the backend RUNNER_API_KEY.
-      - key: RUNNER_API_KEY
-        sync: false
-
-      - key: COMPILE_TIMEOUT_MS
-        value: "10000"
-      - key: RUN_TIMEOUT_MS
-        value: "3000"
-      - key: MAX_OUTPUT_BYTES
-        value: "10240"
-      - key: MAX_PARALLEL_TESTS
-        value: "5"
-      - key: MAX_REQUEST_BYTES
-        value: "1048576"
-      - key: MAX_CODE_BYTES
-        value: "262144"
-      - key: MAX_TEST_CASES
-        value: "50"
-      - key: RATE_LIMIT_WINDOW_MS
-        value: "60000"
-      - key: RATE_LIMIT_MAX_REQUESTS
-        value: "120"

@@ -9,7 +9,7 @@ const AdminStepUpPrompt = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    window.__livecodeAdminStepUpPromptMounted = true;
+    window.__systemsArenaAdminStepUpPromptMounted = true;
 
     const handleRequest = (event) => {
       setPassword("");
@@ -20,7 +20,7 @@ const AdminStepUpPrompt = () => {
 
     window.addEventListener("admin-step-up:request", handleRequest);
     return () => {
-      delete window.__livecodeAdminStepUpPromptMounted;
+      delete window.__systemsArenaAdminStepUpPromptMounted;
       window.removeEventListener("admin-step-up:request", handleRequest);
     };
   }, []);

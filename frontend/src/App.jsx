@@ -52,32 +52,18 @@ const ActivityHistory = lazyWithPreload(() => import("./pages/systems/ActivityHi
 const Profile = lazyWithPreload(() => import("./pages/Profile/Profile"));
 const ProfileSecurity = lazyWithPreload(() => import("./pages/Profile/ProfileSecurity"));
 const Notifications = lazyWithPreload(() => import("./pages/Notifications/Notifications"));
-const GameRules = lazyWithPreload(() => import("./pages/GameRules/GameRules"));
+const SystemsOrientation = lazyWithPreload(() => import("./pages/systems/SystemsOrientation"));
 
 
 const AdminLayout = lazyWithPreload(() => import("./components/admin/AdminLayout"));
-const AdminDashboard = lazyWithPreload(() => import("./pages/admin/AdminDashboard"));
 const AdminGuide = lazyWithPreload(() => import("./pages/admin/AdminGuide"));
-const AdminConcepts = lazyWithPreload(() => import("./pages/admin/AdminConcepts"));
-const AdminConceptEditor = lazyWithPreload(() => import("./pages/admin/AdminConceptEditor"));
-const AdminProblems = lazyWithPreload(() => import("./pages/admin/AdminProblems"));
-const AdminContentReports = lazyWithPreload(() => import("./pages/admin/AdminContentReports"));
-const AdminArchivedProblems = lazyWithPreload(() => import("./pages/admin/AdminArchivedProblems"));
-const AdminProblemEditor = lazyWithPreload(() => import("./pages/admin/AdminProblemEditor"));
 const AdminUsers = lazyWithPreload(() => import("./pages/admin/AdminUsers"));
 const AdminDeletionRequests = lazyWithPreload(() => import("./pages/admin/AdminDeletionRequests"));
 const AdminUserDetail = lazyWithPreload(() => import("./pages/admin/AdminUserDetail"));
-const AdminSessions = lazyWithPreload(() => import("./pages/admin/AdminSessions"));
-const AdminSessionDetail = lazyWithPreload(() => import("./pages/admin/AdminSessionDetail"));
-const AdminSettings = lazyWithPreload(() => import("./pages/admin/AdminSettings"));
-const AdminImport = lazyWithPreload(() => import("./pages/admin/AdminImport"));
-const AdminAnalytics = lazyWithPreload(() => import("./pages/admin/AdminAnalytics"));
-const AdminLevels = lazyWithPreload(() => import("./pages/admin/AdminLevels"));
-const AdminLevelEditor = lazyWithPreload(() => import("./pages/admin/AdminLevelEditor"));
 const AdminProfile = lazyWithPreload(() => import("./pages/admin/AdminProfile"));
-const AdminOperations = lazyWithPreload(() => import("./pages/admin/AdminOperations"));
 const AdminAuditLogs = lazyWithPreload(() => import("./pages/admin/AdminAuditLogs"));
 const AdminNotifications = lazyWithPreload(() => import("./pages/admin/AdminNotifications"));
+const AdminScenarios = lazyWithPreload(() => import("./pages/admin/AdminScenarios"));
 
 const preloadAfterFirstPaint = (loaders) => {
   const run = () => {
@@ -100,7 +86,7 @@ const RoleBasedRoutePreloader = () => {
     if (!isAuthenticated || !user) return;
 
     if (!user.onboarding_complete || !user.terms_accepted) {
-      preloadAfterFirstPaint([GameRules]);
+      preloadAfterFirstPaint([SystemsOrientation]);
       return;
     }
 
@@ -108,8 +94,7 @@ const RoleBasedRoutePreloader = () => {
       preloadAfterFirstPaint([
         AdminLayout,
         AdminUsers,
-        AdminProblems,
-        AdminSessions,
+        AdminScenarios,
         AdminNotifications,
       ]);
       return;
@@ -234,18 +219,15 @@ function App() {
               />
 
               <Route
-                path="/game-rules"
+                path="/orientation"
                 element={
                   <ProtectedRoute>
-                    <GameRules />
+                    <SystemsOrientation />
                   </ProtectedRoute>
                 }
               />
 
-              <Route path="/practice/*" element={<Navigate to="/scenarios" replace />} />
-              <Route path="/lobby" element={<Navigate to="/scenarios" replace />} />
-              <Route path="/arena" element={<Navigate to="/scenarios" replace />} />
-              <Route path="/match-result/*" element={<Navigate to="/activity" replace />} />
+              <Route path="/game-rules" element={<Navigate to="/orientation" replace />} />
 
               {/* ============================== */}
               {/* Admin Routes                  */}
@@ -258,31 +240,14 @@ function App() {
                   </ProtectedRoute>
                 }
               >
-                <Route index element={<AdminDashboard />} />
+                <Route index element={<AdminScenarios />} />
                 <Route path="guide" element={<AdminGuide />} />
-                <Route path="concepts" element={<AdminConcepts />} />
-                <Route path="concepts/new" element={<AdminConceptEditor />} />
-                <Route path="concepts/:id/edit" element={<AdminConceptEditor />} />
-                <Route path="problems" element={<AdminProblems />} />
-                <Route path="content-reports" element={<AdminContentReports />} />
-                <Route path="problems/archived" element={<AdminArchivedProblems />} />
-                <Route path="problems/new" element={<AdminProblemEditor />} />
-                <Route path="problems/:id/edit" element={<AdminProblemEditor />} />
-                <Route path="problems/:id" element={<AdminProblemEditor />} />
+                <Route path="scenarios" element={<AdminScenarios />} />
                 <Route path="users" element={<AdminUsers />} />
                 <Route path="deletion-requests" element={<AdminDeletionRequests />} />
                 <Route path="users/:id" element={<AdminUserDetail />} />
-                <Route path="sessions" element={<AdminSessions />} />
-                <Route path="sessions/:id" element={<AdminSessionDetail />} />
-                <Route path="operations" element={<AdminOperations />} />
                 <Route path="notifications" element={<AdminNotifications />} />
                 <Route path="audit-logs" element={<AdminAuditLogs />} />
-                <Route path="settings" element={<AdminSettings />} />
-                <Route path="import" element={<AdminImport />} />
-                <Route path="analytics" element={<AdminAnalytics />} />
-                <Route path="levels" element={<AdminLevels />} />
-                <Route path="levels/new" element={<AdminLevelEditor />} />
-                <Route path="levels/:id/edit" element={<AdminLevelEditor />} />
                 <Route path="profile" element={<AdminProfile />} />
               </Route>
 

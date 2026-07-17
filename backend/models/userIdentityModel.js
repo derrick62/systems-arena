@@ -4,7 +4,6 @@ const createUser = async (username, email, passwordHash, queryRunner = db) => {
   const query = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
   try {
     const [result] = await queryRunner.query(query, [username, email, passwordHash]);
-    await queryRunner.query("INSERT IGNORE INTO user_stats (user_id) VALUES (?)", [result.insertId]);
     return { user_id: result.insertId, username, email };
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {
@@ -54,21 +53,12 @@ const findUserById = async (userId) => {
            COALESCE(uas.email_verified, FALSE) AS email_verified,
            up.notification_preferences,
            up.profile_privacy,
-           COALESCE(ups.current_streak, 0) AS current_streak,
-           COALESCE(ups.longest_streak, 0) AS longest_streak,
-           COALESCE(ups.total_xp, 0) AS total_xp,
-           ups.last_active_date,
-           COALESCE(s.total_matches, 0) AS total_matches,
-           COALESCE(s.wins, 0) AS wins,
-           COALESCE(s.losses, 0) AS losses,
-           COALESCE(s.elo, 1200) AS elo
+           u.created_at AS identity_created_at
     FROM users u
     LEFT JOIN user_lifecycle ul ON ul.user_id = u.user_id
     LEFT JOIN user_activity_summary uact ON uact.user_id = u.user_id
-    LEFT JOIN user_progress_summary ups ON ups.user_id = u.user_id
     LEFT JOIN user_account_security uas ON uas.user_id = u.user_id
     LEFT JOIN user_preferences up ON up.user_id = u.user_id
-    LEFT JOIN user_stats s ON u.user_id = s.user_id
     WHERE u.user_id = ?
   `;
   try {

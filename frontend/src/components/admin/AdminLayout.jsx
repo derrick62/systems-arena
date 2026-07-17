@@ -9,16 +9,8 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import {
-    Activity,
-    ArchiveRestore,
-    BarChart3,
-    BookOpen,
-    BookOpenCheck,
     ChevronDown,
-    Cpu,
-    FileCode2,
-    Flag,
-    Layers,
+    BookOpenCheck,
     LayoutDashboard,
     LogOut,
     Menu,
@@ -27,7 +19,6 @@ import {
     PanelLeftClose,
     PanelLeftOpen,
     ScrollText,
-    Settings,
     Trash2,
     UserCircle,
     Users,
@@ -38,8 +29,6 @@ import AdminNotificationInbox from './AdminNotificationInbox';
 import ThemeControl from '../ThemeControl/ThemeControl';
 import {
     canAccessAdmin,
-    canViewAnalytics,
-    canViewOperations,
     hasAdminPermission,
     hasAnyAdminPermission,
 } from '../../utils/adminPermissions';
@@ -172,13 +161,9 @@ const AdminLayout = () => {
             ],
         },
         {
-            label: 'Curriculum',
+            label: 'Scenarios',
             items: [
-                { to: '/admin/levels', icon: Layers, label: 'Levels', permission: 'manage_content' },
-                { to: '/admin/concepts', icon: BookOpen, label: 'Concepts', permission: 'manage_content' },
-                { to: '/admin/problems', icon: FileCode2, label: 'Problems', permission: 'manage_content' },
-                { to: '/admin/content-reports', icon: Flag, label: 'Reports', permission: 'manage_content' },
-                { to: '/admin/problems/archived', icon: ArchiveRestore, label: 'Archived', permission: 'manage_content' },
+                { to: '/admin/scenarios', icon: MonitorPlay, label: 'Scenarios', permission: 'manage_content' },
             ],
         },
         {
@@ -186,24 +171,11 @@ const AdminLayout = () => {
             items: [
                 { to: '/admin/users', icon: Users, label: 'Users', permission: 'manage_users' },
                 { to: '/admin/deletion-requests', icon: Trash2, label: 'Deletion Requests', permission: 'manage_users' },
-                { to: '/admin/sessions', icon: Activity, label: 'Sessions', permission: 'manage_users' },
-                {
-                    to: '/admin/analytics',
-                    icon: BarChart3,
-                    label: 'Analytics',
-                    canAccess: () => canViewAnalytics(user),
-                },
             ],
         },
         {
             label: 'System',
             items: [
-                {
-                    to: '/admin/operations',
-                    icon: Cpu,
-                    label: 'Operations',
-                    canAccess: () => canViewOperations(user),
-                },
                 {
                     to: '/admin/notifications',
                     icon: Megaphone,
@@ -211,7 +183,6 @@ const AdminLayout = () => {
                     permission: 'manage_settings',
                 },
                 { to: '/admin/audit-logs', icon: ScrollText, label: 'Audit Logs', permission: 'view_audit' },
-                { to: '/admin/settings', icon: Settings, label: 'Settings', permission: 'manage_settings' },
             ],
         },
     ];
@@ -310,7 +281,7 @@ const AdminLayout = () => {
                                     <MonitorPlay size={15} aria-hidden="true" />
                                     Player View
                                 </button>
-                                <button onClick={() => handleAccountNavigate('/game-rules')}>
+                                <button onClick={() => handleAccountNavigate('/orientation')}>
                                     <BookOpenCheck size={15} aria-hidden="true" />
                                     Game Rules
                                 </button>

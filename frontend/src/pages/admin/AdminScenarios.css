@@ -1,0 +1,22 @@
+.scenario-admin { padding: 2rem; display: grid; gap: 1.5rem; }
+.scenario-admin > header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.scenario-admin h1, .scenario-admin h2 { margin: .25rem 0; }
+.scenario-admin header p, .scenario-admin-card small, .scenario-admin-metrics span { color: var(--product-text-muted); }
+.scenario-admin-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 1.25rem; }
+.scenario-admin-layout aside, .scenario-admin-form, .scenario-admin-empty, .scenario-admin-metrics article, .scenario-admin-incidents { border: 1px solid var(--product-border); border-radius: 1rem; background: var(--product-surface); padding: 1rem; }
+.scenario-admin-card { display: grid; gap: .4rem; padding: .8rem; border-bottom: 1px solid var(--product-border); }
+.scenario-admin-card button { border: 0; background: var(--product-surface-soft); text-align: left; padding: .5rem; border-radius: .5rem; cursor: pointer; }
+.scenario-admin-form { display: grid; gap: 1rem; }
+.scenario-admin-heading, .scenario-admin-actions { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.scenario-admin-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.scenario-admin-form label { display: grid; gap: .35rem; font-size: .82rem; font-weight: 700; }
+.scenario-admin-form input, .scenario-admin-form textarea { width: 100%; padding: .65rem; border: 1px solid var(--product-border); border-radius: .5rem; background: var(--product-background); color: var(--product-text); font: inherit; }
+.scenario-admin-form textarea { font-family: ui-monospace,monospace; }
+.scenario-admin-error { color: var(--product-danger-text); }
+.scenario-admin-message { color: var(--product-success-text); }
+.scenario-admin-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+.scenario-admin-metrics article { display: grid; gap: .25rem; }
+.scenario-admin-metrics strong { font-size: 1.5rem; }
+.scenario-admin-table > div { display: grid; grid-template-columns: 1fr 2fr 1fr .5fr; gap: .75rem; padding: .7rem; border-bottom: 1px solid var(--product-border); }
+.scenario-admin-table .head { font-weight: 800; }
+@media (max-width: 800px) { .scenario-admin { padding: 1rem; } .scenario-admin-layout, .scenario-admin-grid, .scenario-admin-metrics { grid-template-columns: 1fr; } .scenario-admin-table > div { grid-template-columns: 1fr 1fr; } }

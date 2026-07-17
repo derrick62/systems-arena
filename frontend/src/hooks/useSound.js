@@ -7,7 +7,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 
-const SOUND_MUTED_KEY = "livecode.soundMuted";
+const SOUND_MUTED_KEY = "systemsArena.soundMuted";
 
 const useSound = () => {
   const audioContext = useRef(null);

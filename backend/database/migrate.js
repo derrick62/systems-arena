@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS schema_migration_statements (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 `;
 
-const MIGRATION_LOCK_NAME = 'livecode_arena_schema_migrations';
+const MIGRATION_LOCK_NAME = 'systems_arena_schema_migrations';
 
 const USAGE = `
 Usage:
@@ -74,7 +74,7 @@ Environment:
   MIGRATIONS_DIR  Optional migration directory. Defaults to config/db_versions/working_version.
 
 Notes:
-  Files named livecode*.sql and seed*.sql are treated as reset/seed files and skipped.
+  Files named systems_arena*.sql and seed*.sql are treated as baseline/seed files and skipped.
   Applied migrations are tracked in schema_migrations by filename and SHA-256 checksum.
 `;
 
@@ -101,7 +101,7 @@ function isMigrationFile(fileName) {
     return false;
   }
 
-  return !/^(livecode|seed)\b/i.test(fileName);
+  return !/^(systems_arena|seed)\b/i.test(fileName);
 }
 
 function getMigrationSortKey(fileName) {

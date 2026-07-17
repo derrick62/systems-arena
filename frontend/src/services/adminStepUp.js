@@ -1,6 +1,6 @@
 import api from "./api";
 
-const STEP_UP_TOKEN_KEY = "livecode.adminStepUpToken";
+const STEP_UP_TOKEN_KEY = "systemsArena.adminStepUpToken";
 
 const isStepUpRequired = (error) =>
   error?.response?.status === 401 &&
@@ -29,7 +29,7 @@ const confirmAdminPassword = async (password) => {
 };
 
 const promptForPassword = (reason) => {
-  if (window.__livecodeAdminStepUpPromptMounted) {
+  if (window.__systemsArenaAdminStepUpPromptMounted) {
     return new Promise((resolve, reject) => {
       window.dispatchEvent(
         new CustomEvent("admin-step-up:request", {

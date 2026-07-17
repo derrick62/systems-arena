@@ -1,6 +1,6 @@
 const db = require("../../config/database");
 const logger = require("../../config/logger");
-const healthService = require("../../services/healthService");
+const healthService = require("../../services/systemsHealthService");
 const auditService = require("../../services/auditService");
 const adminStepUpService = require("../../services/adminStepUpService");
 const { AppError } = require("../../middleware/errorHandler");

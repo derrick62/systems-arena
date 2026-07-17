@@ -47,7 +47,7 @@ const LegalDocument = () => {
         </nav>
 
         <header className="legal-header">
-          <p className="legal-kicker">LiveCode Arena Legal</p>
+          <p className="legal-kicker">Systems Arena Legal</p>
           <h1>{policy.title}</h1>
           <p>
             Effective {policy.effectiveDate} · Version {LEGAL_VERSION}
@@ -83,7 +83,7 @@ const LegalDocument = () => {
         </div>
         <footer className="legal-footer">
           <strong>Questions, rights requests, or enforcement appeals</strong>
-          <p>Contact LiveCode Arena through the account support channel. Include the username and request type, but never send a password, access token, or private source code.</p>
+          <p>Contact Systems Arena through the account support channel. Include the username and request type, but never send a password, access token, or sensitive incident evidence.</p>
           <a href="#top">Back to top</a>
         </footer>
       </article>

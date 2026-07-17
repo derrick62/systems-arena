@@ -1,7 +1,7 @@
 /**
  * server.js
  * ---------
- * Main entry point for the LiveCode Arena backend server.
+ * Main entry point for the Systems Arena backend server.
  * Sets up Express, Socket.io, security middleware, and all routes.
  *
  * Middleware order is intentional:
@@ -26,8 +26,7 @@ const Redis = require("ioredis");
 const config = require("./config/env");
 const logger = require("./config/logger");
 const db = require("./config/database");
-const { registerSubmissionQueueEvents } = require("./queues/submissionQueue");
-const healthService = require("./services/healthService");
+const healthService = require("./services/systemsHealthService");
 const scenarioRuntimeCleanupWorker = require("./workers/scenarioRuntimeCleanupWorker");
 const scenarioEvidenceService = require("./services/scenarioEvidenceService");
 
@@ -59,16 +58,7 @@ const configureSocketAdapter = async (io) => {
 // Import Routes
 // ==============================
 const authRoutes = require("./routes/authRoutes");
-const submissionRoutes = require("./routes/submissionRoutes");
-const roundRoutes = require("./routes/roundRoutes");
-const sessionRoutes = require("./routes/sessionRoutes");
-const lobbyRoutes = require("./routes/lobbyRoutes");
-const matchRoutes = require("./routes/matchRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-const practiceRoutes = require("./routes/practiceRoutes");
-const analyticsRoutes = require("./routes/analyticsRoutes");
-const executionRoutes = require("./routes/executionRoutes");
-const dashboardRoutes = require("./routes/dashboardRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const legalRoutes = require("./routes/legalRoutes");
 const scenarioRoutes = require("./routes/scenarioRoutes");
@@ -88,7 +78,7 @@ const {
 // ==============================
 // Import Socket Handler
 // ==============================
-const { setupSocketHandlers } = require("./socket/socketHandler");
+const { setupSystemsSocketHandlers } = require("./socket/systemsSocketHandler");
 
 // ==============================
 // Initialize Express App
@@ -116,12 +106,8 @@ const io = new Server(server, {
 });
 
 // Make io accessible to services that emit events
-const roundService = require("./services/roundService");
 const notificationService = require("./services/notificationService");
-const submissionProgressService = require("./services/submissionProgressService");
-roundService.setIO(io);
 notificationService.setIO(io);
-submissionProgressService.setIO(io);
 scenarioEvidenceService.setIO(io);
 
 // Make io accessible to routes/controllers via req.app.get('io')
@@ -130,17 +116,12 @@ app.set("io", io);
 // Setup all socket event handlers
 configureSocketAdapter(io)
   .then(() => {
-    setupSocketHandlers(io);
-    registerSubmissionQueueEvents(io);
+    setupSystemsSocketHandlers(io);
   })
   .catch((error) => {
     logger.fatal({ err: error }, "Socket.io adapter setup failed");
     process.exit(1);
   });
-
-if (config.queue.driver === "redis" && config.queue.runSubmissionWorkerInApi) {
-  require("./workers/submissionWorker");
-}
 
 for (const warning of config.validation.warnings) {
   logger.warn({ warning }, "Environment validation warning");
@@ -184,7 +165,7 @@ app.use(express.json({ limit: "1mb" }));
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "LiveCode Arena Backend Running",
+    message: "Systems Arena Backend Running",
     timestamp: new Date().toISOString(),
     environment: config.nodeEnv,
   });
@@ -194,7 +175,7 @@ app.get("/health/live", (req, res) => {
   res.json(healthService.liveness());
 });
 
-// Readiness endpoint checks dependencies used by submissions and live matches.
+// Readiness checks only dependencies required by the Systems Arena runtime.
 const readinessHandler = async (req, res) => {
   try {
     const readiness = await healthService.readiness();
@@ -217,35 +198,17 @@ app.use("/api/auth", authRoutes);
 app.use("/api/legal", legalRoutes);
 app.use(
   [
-    "/api/submissions",
-    "/api/execution",
-    "/api/sessions",
-    "/api/rounds",
-    "/api/lobby",
-    "/api/match",
     "/api/admin",
-    "/api/practice",
-    "/api/analytics",
-    "/api/dashboard",
     "/api/notifications",
     "/api/scenarios",
   ],
   authMiddleware,
   requireCurrentLegalAcceptance,
 );
-app.use("/api/submissions", submissionRoutes);
-app.use("/api/execution", executionRoutes);
 // General API limiting starts after health checks so monitoring traffic does
 // not consume normal user quota.
 app.use("/api", generalLimiter);
-app.use("/api/sessions", sessionRoutes);
-app.use("/api/rounds", roundRoutes);
-app.use("/api/lobby", lobbyRoutes);
-app.use("/api/match", matchRoutes);
 app.use("/api/admin", adminRoutes);
-app.use("/api/practice", practiceRoutes);
-app.use("/api/analytics", analyticsRoutes);
-app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/scenarios", scenarioRoutes);
 // ==============================
@@ -270,9 +233,6 @@ server.listen(PORT, () => {
   logger.info({ port: PORT, env: config.nodeEnv }, 'Server started');
   logger.info('Socket.io ready for connections');
   logger.info({ frontend: config.frontendUrl }, 'Frontend URL');
-  roundService.recoverActiveRounds().catch((error) => {
-    logger.error({ err: error }, 'Failed to recover persisted Arena rounds');
-  });
   scenarioRuntimeCleanupWorker.start();
 });
 
