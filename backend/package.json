@@ -9,6 +9,7 @@
     "worker:submissions": "node workers/submissionWorker.js",
     "backup": "node scripts/runBackup.js",
     "smoke:production": "node scripts/productionSmoke.js",
+    "smoke:learner": "node scripts/learnerMvpSmoke.js",
     "smoke:socket:redis": "node scripts/socketRedisAdapterSmoke.js",
     "e2e:arena": "node scripts/arenaEdgeCaseE2E.js",
     "owner:bootstrap": "node scripts/bootstrapOwner.js",

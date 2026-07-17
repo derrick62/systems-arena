@@ -1,5 +1,16 @@
 # Changelog
 
+## Systems Arena - Learner MVP phases 5–10
+
+- Added retained, filtered, replayable, and live runtime evidence.
+- Added audited allowlisted configuration, command, query, and restart actions.
+- Added persistent investigation hypotheses, notes, evidence references, and hints.
+- Added idempotent recovery verification and partial-recovery feedback.
+- Added structured resolution reports and explainable evaluation.
+- Added competency evidence, incident history, and learner recommendations.
+- Added stability-window verification with post-recovery probe traffic.
+- Added deterministic investigation replay, retry-safe evaluation, and proficiency confidence safeguards.
+
 ## Systems Arena - Phase 4 first scenario runtime
 
 - Added deterministic per-session Worker Queue Outage runtime provisioning.

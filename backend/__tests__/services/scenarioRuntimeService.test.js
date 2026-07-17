@@ -3,6 +3,7 @@ jest.mock("../../models/scenarioRuntimeModel", () => ({
   resetEmbedded: jest.fn(), teardown: jest.fn(), listCleanupCandidates: jest.fn(),
 }));
 jest.mock("../../models/scenarioModel", () => ({ findSessionForUser: jest.fn() }));
+jest.mock("../../services/scenarioEvidenceService", () => ({ append: jest.fn().mockResolvedValue({ evidenceId: 1 }) }));
 
 const runtimeModel = require("../../models/scenarioRuntimeModel");
 const scenarioModel = require("../../models/scenarioModel");

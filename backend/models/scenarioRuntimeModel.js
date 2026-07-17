@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const db = require("../config/database");
+const evidenceModel = require("./scenarioEvidenceModel");
 
 const SERVICE_FIXTURE = [
   ["orders-api", "api", "healthy", { acceptingTraffic: true }],
@@ -28,6 +29,13 @@ const seedRuntime = async (connection, runtimeId, generation) => {
       [runtimeId, `g${generation}-order-${String(index).padStart(3, "0")}`, JSON.stringify({ orderId: 1800 + index })],
     );
   }
+  const generationId = `runtime-generation-${generation}`;
+  await evidenceModel.append({ runtimeId, category: "deployment", source: "platform", severity: "info", message: `Worker Queue Outage generation ${generation} deployed.`, correlationId: generationId, metadata: { generation } }, connection);
+  await evidenceModel.append({ runtimeId, category: "configuration", source: "order-worker", severity: "warning", message: "Worker environment updated: QUEUE_REDIS_PORT=6380", correlationId: generationId, metadata: { key: "QUEUE_REDIS_PORT", value: "6380" } }, connection);
+  await evidenceModel.append({ runtimeId, category: "log", source: "orders-api", severity: "info", message: "POST /orders 201; fulfillment job enqueued.", correlationId: `g${generation}-order-001`, metadata: { statusCode: 201, orderId: 1801 } }, connection);
+  await evidenceModel.append({ runtimeId, category: "log", source: "order-worker", severity: "error", message: "Redis connection refused at redis-primary:6380.", correlationId: generationId, metadata: { host: "redis-primary", port: 6380, attempt: 1 } }, connection);
+  await evidenceModel.append({ runtimeId, category: "metric", source: "order-processing", severity: "warning", message: "Queue backlog contains 25 pending jobs.", correlationId: generationId, metadata: { queuedJobs: 25, oldestJobSeconds: 720 } }, connection);
+  await evidenceModel.append({ runtimeId, category: "health", source: "order-worker", severity: "critical", message: "Worker is disconnected while API, Redis, and MySQL remain healthy.", correlationId: generationId, metadata: { worker: "critical" } }, connection);
 };
 
 const findBySessionId = async (incidentSessionId) => {

@@ -2,17 +2,19 @@ import React, { useEffect, useState } from "react";
 import { ArrowRight, BookOpenCheck, Clock3, Radar, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { listActiveIncidentSessions, listScenarios } from "../../services/scenarioService";
+import { getLearnerProgress, listActiveIncidentSessions, listScenarios } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./EngineerDashboard.css";
 
 const EngineerDashboard = () => {
   const [scenario, setScenario] = useState(null);
   const [activeSession, setActiveSession] = useState(null);
+  const [progress, setProgress] = useState({ history: [], competencies: [], recommendation: "Complete your first incident." });
   useEffect(() => {
     let active = true;
     listScenarios().then((items) => active && setScenario(items[0] || null)).catch(() => {});
     listActiveIncidentSessions().then((items) => active && setActiveSession(items[0] || null)).catch(() => {});
+    getLearnerProgress().then((data) => active && setProgress(data)).catch(() => {});
     return () => { active = false; };
   }, []);
   return (
@@ -75,20 +77,20 @@ const EngineerDashboard = () => {
         <article className="systems-card engineer-summary-card">
           <BookOpenCheck size={20} />
           <span>Completed incidents</span>
-          <strong>0</strong>
-          <small>Your evaluated sessions will appear here.</small>
+          <strong>{progress.history.filter((item) => item.status === "evaluated").length}</strong>
+          <small>{progress.recommendation}</small>
         </article>
         <article className="systems-card engineer-summary-card">
           <ShieldCheck size={20} />
           <span>Recovery verification</span>
-          <strong>—</strong>
-          <small>No completed evidence yet.</small>
+          <strong>{progress.history.find((item) => item.verificationScore != null)?.verificationScore ?? "—"}</strong>
+          <small>Latest recovery-verification score.</small>
         </article>
         <article className="systems-card engineer-summary-card">
           <Radar size={20} />
           <span>Developing competency</span>
-          <strong>Queue diagnosis</strong>
-          <small>Begin the worker outage preview.</small>
+          <strong>{progress.competencies[0]?.name || "Queue diagnosis"}</strong>
+          <small>{progress.competencies[0] ? `${progress.competencies[0].proficiency} · ${progress.competencies[0].confidence} confidence` : "Begin Worker Queue Outage."}</small>
         </article>
       </section>
     </main>

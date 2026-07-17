@@ -1,6 +1,7 @@
 const runtimeModel = require("../models/scenarioRuntimeModel");
 const scenarioModel = require("../models/scenarioModel");
 const { AppError } = require("../middleware/errorHandler");
+const scenarioEvidenceService = require("./scenarioEvidenceService");
 
 const requireOwnedSession = async ({ publicId, userId }) => {
   const session = await scenarioModel.findSessionForUser({ publicId, userId });
@@ -39,7 +40,13 @@ const resetRuntime = async ({ publicId, userId }) => {
     throw new AppError("Runtime cannot be reset in the current incident state.", 409, "RUNTIME_RESET_NOT_ALLOWED");
   }
   await runtimeModel.resetEmbedded(runtime.scenario_runtime_id);
-  return runtimeModel.readSnapshot(runtime.scenario_runtime_id);
+  const snapshot = await runtimeModel.readSnapshot(runtime.scenario_runtime_id);
+  await scenarioEvidenceService.append({
+    runtimeId: runtime.scenario_runtime_id, userId, publicId, category: "system_event",
+    source: "platform", severity: "info", message: `Runtime reset completed; generation ${snapshot.generation} restored.`,
+    correlationId: `runtime-generation-${snapshot.generation}`, metadata: { generation: snapshot.generation },
+  });
+  return snapshot;
 };
 
 const teardownRuntime = async ({ publicId, userId }) => {

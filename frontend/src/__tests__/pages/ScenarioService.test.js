@@ -17,6 +17,10 @@ import {
   startScenarioSession,
   resetScenarioRuntime,
   transitionIncidentSession,
+  getEngineeringWorkspace,
+  runControlledAction,
+  verifyIncidentRecovery,
+  getLearnerProgress,
 } from "../../services/scenarioService";
 
 describe("scenarioService", () => {
@@ -80,5 +84,23 @@ describe("scenarioService", () => {
     api.post.mockResolvedValue({ data: { data: { generation: 2 } } });
     await resetScenarioRuntime("session-1");
     expect(api.post).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/runtime/reset");
+  });
+
+  test("loads and executes only through the controlled workspace API", async () => {
+    api.getDeduped.mockResolvedValue({ data: { data: { allowedCommands: ["queue:stats"] } } });
+    await getEngineeringWorkspace("session-1");
+    expect(api.getDeduped).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/workspace");
+    api.post.mockResolvedValue({ data: { data: { rows: [] } } });
+    await runControlledAction("session-1","command",{command:"queue:stats"});
+    expect(api.post).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/actions",{type:"command",payload:{command:"queue:stats"}});
+  });
+
+  test("runs verification and loads competency progress", async () => {
+    api.post.mockResolvedValue({ data: { data: { status: "passed" } } });
+    await verifyIncidentRecovery("session-1");
+    expect(api.post).toHaveBeenCalledWith("/api/scenarios/sessions/session-1/verify",expect.objectContaining({idempotencyKey:expect.stringContaining("verify:")}));
+    api.getDeduped.mockResolvedValue({ data: { data: { competencies: [] } } });
+    await getLearnerProgress();
+    expect(api.getDeduped).toHaveBeenCalledWith("/api/scenarios/progress");
   });
 });

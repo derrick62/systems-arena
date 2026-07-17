@@ -29,6 +29,7 @@ const db = require("./config/database");
 const { registerSubmissionQueueEvents } = require("./queues/submissionQueue");
 const healthService = require("./services/healthService");
 const scenarioRuntimeCleanupWorker = require("./workers/scenarioRuntimeCleanupWorker");
+const scenarioEvidenceService = require("./services/scenarioEvidenceService");
 
 const configureSocketAdapter = async (io) => {
   if (!config.realtime.redisAdapterEnabled) return;
@@ -121,6 +122,7 @@ const submissionProgressService = require("./services/submissionProgressService"
 roundService.setIO(io);
 notificationService.setIO(io);
 submissionProgressService.setIO(io);
+scenarioEvidenceService.setIO(io);
 
 // Make io accessible to routes/controllers via req.app.get('io')
 app.set("io", io);

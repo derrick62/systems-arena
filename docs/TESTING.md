@@ -1,5 +1,9 @@
 # Testing
 
+## Learner MVP smoke test
+
+From `backend/`, run `npm run smoke:learner`. It exercises Worker Queue Outage from runtime provisioning through mitigation, verification, report evaluation, and competency progression using a disposable database fixture that is removed on completion.
+
 > Competitive timing, race, recovery, and Redis coverage is maintained in [Arena E2E](./testing/ARENA_E2E.md).
 
 Use this guide to decide which checks to run after a change.

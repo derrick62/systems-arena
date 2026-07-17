@@ -1,36 +1,62 @@
 import React, { useEffect, useState } from "react";
-import { Activity, CheckCircle2, FileCode2, Lightbulb, ScrollText, Server, TerminalSquare } from "lucide-react";
+import { Activity, CheckCircle2, FileCode2, ScrollText, Server, TerminalSquare } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import Header from "../../components/Header/Header";
-import { abandonIncidentSession, getIncidentSession, getScenarioRuntime, resetScenarioRuntime } from "../../services/scenarioService";
+import { useSocket } from "../../context/SocketContext";
+import { abandonIncidentSession, attachIncidentEvidence, getIncidentSession, getScenarioRuntime, listScenarioEvidence, resetScenarioRuntime } from "../../services/scenarioService";
 import "./SystemsShell.css";
 import "./IncidentWorkspace.css";
-
-const mockLogs = [
-  "21:14:02 api     INFO  POST /orders 201 order_id=1842",
-  "21:14:04 worker  ERROR Redis connection refused host=redis-primary port=6380",
-  "21:14:09 worker  WARN  retrying connection attempt=6 delay_ms=5000",
-  "21:14:12 queue   WARN  pending_jobs=247 oldest_job_seconds=731",
-];
+import LearnerWorkflowPanel from "./LearnerWorkflowPanel";
 
 const IncidentWorkspace = () => {
   const { sessionId } = useParams();
   const navigate = useNavigate();
-  const [hypothesis, setHypothesis] = useState("");
   const [session, setSession] = useState(null);
   const [error, setError] = useState("");
   const [runtime, setRuntime] = useState(null);
   const [resetting, setResetting] = useState(false);
+  const [evidence, setEvidence] = useState([]);
+  const [evidenceFilters, setEvidenceFilters] = useState({ search: "", category: "", severity: "" });
+  const { socket, connected } = useSocket();
 
   useEffect(() => {
     let active = true;
-    Promise.all([getIncidentSession(sessionId), getScenarioRuntime(sessionId)])
-      .then(([sessionData, runtimeData]) => { if (active) { setSession(sessionData); setRuntime(runtimeData); } })
+    Promise.all([getIncidentSession(sessionId), getScenarioRuntime(sessionId), listScenarioEvidence(sessionId)])
+      .then(([sessionData, runtimeData, evidenceData]) => { if (active) { setSession(sessionData); setRuntime(runtimeData); setEvidence(evidenceData); } })
       .catch((requestError) => active && setError(requestError.userMessage || "Incident runtime could not be loaded."));
     return () => { active = false; };
   }, [sessionId]);
 
+  useEffect(() => {
+    if (!socket) return undefined;
+    const receive = (payload) => {
+      if (payload?.publicId !== sessionId || !payload.evidence) return;
+      setEvidence((items) => items.some((item) => item.evidenceId === payload.evidence.evidenceId) ? items : [...items, payload.evidence]);
+    };
+    socket.on("scenario:evidence", receive);
+    return () => socket.off("scenario:evidence", receive);
+  }, [socket, sessionId]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const afterId = evidence.length ? evidence[evidence.length - 1].evidenceId : 0;
+      listScenarioEvidence(sessionId, { afterId }).then((items) => {
+        if (items.length) setEvidence((current) => [...current, ...items.filter((item) => !current.some((known) => known.evidenceId === item.evidenceId))]);
+      }).catch(() => {});
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [sessionId, evidence]);
+
+  const visibleEvidence = evidence.filter((item) => {
+    const search = evidenceFilters.search.toLowerCase();
+    return (!evidenceFilters.category || item.category === evidenceFilters.category)
+      && (!evidenceFilters.severity || item.severity === evidenceFilters.severity)
+      && (!search || `${item.message} ${item.source} ${item.correlationId || ""}`.toLowerCase().includes(search));
+  });
+
   const scenario = session?.scenario;
+  const workerPort=runtime?.services?.find(service=>service.key==="order-worker")?.details?.configuredRedisPort??"—";
+  const recentChange=[...evidence].reverse().find(item=>item.category==="configuration");
   const abandon = async () => {
     if (!window.confirm("Abandon this incident session? This attempt cannot be resumed.")) return;
     try {
@@ -51,6 +77,7 @@ const IncidentWorkspace = () => {
       setResetting(false);
     }
   };
+  const refreshRuntime = () => getScenarioRuntime(sessionId).then(setRuntime).catch(() => {});
 
   return (
     <div className="systems-page incident-page">
@@ -79,31 +106,33 @@ const IncidentWorkspace = () => {
           </div>
           <pre className="incident-code"><code>{`# order-worker.env
 QUEUE_REDIS_HOST=redis-primary
-QUEUE_REDIS_PORT=6380
+QUEUE_REDIS_PORT=${workerPort}
 QUEUE_NAME=order-processing
 WORKER_CONCURRENCY=4`}</code></pre>
           <div className="incident-preview-lock">
-            Controlled editing and terminal actions will be enabled by the scenario runtime.
+            All commands, queries, and mutations are allowlisted and audited by the backend.
           </div>
-          <div className="incident-notebook">
-            <label htmlFor="incident-hypothesis"><Lightbulb size={16} /> Working hypothesis</label>
-            <textarea
-              id="incident-hypothesis"
-              value={hypothesis}
-              onChange={(event) => setHypothesis(event.target.value)}
-              placeholder="Record what you think is failing and which evidence supports it..."
-            />
-          </div>
+          <LearnerWorkflowPanel sessionId={sessionId} sessionStatus={session?.sessionStatus} onMessage={setError} onRuntimeChanged={refreshRuntime} />
         </section>
 
         <aside className="incident-panel incident-evidence-panel">
-          <div className="incident-panel-heading"><ScrollText size={16} /> Evidence</div>
+          <div className="incident-panel-heading"><ScrollText size={16} /> Evidence · {connected ? "live" : "replay"}</div>
+          <div className="incident-evidence-filters">
+            <input aria-label="Search evidence" placeholder="Search evidence…" value={evidenceFilters.search} onChange={(event) => setEvidenceFilters((value) => ({ ...value, search: event.target.value }))} />
+            <select aria-label="Evidence category" value={evidenceFilters.category} onChange={(event) => setEvidenceFilters((value) => ({ ...value, category: event.target.value }))}>
+              <option value="">All types</option><option value="log">Logs</option><option value="health">Health</option><option value="metric">Metrics</option><option value="configuration">Configuration</option><option value="deployment">Deployments</option><option value="system_event">Events</option>
+            </select>
+            <select aria-label="Evidence severity" value={evidenceFilters.severity} onChange={(event) => setEvidenceFilters((value) => ({ ...value, severity: event.target.value }))}>
+              <option value="">All levels</option><option value="info">Info</option><option value="warning">Warning</option><option value="error">Error</option><option value="critical">Critical</option>
+            </select>
+          </div>
           <div className="incident-log-viewer">
-            {mockLogs.map((line) => <code key={line}>{line}</code>)}
+            {visibleEvidence.map((item) => <div key={item.evidenceId}><code className={`evidence-${item.severity}`}><time>{new Date(item.occurredAt).toLocaleTimeString()}</time> {item.source} {item.severity.toUpperCase()} {item.message}{item.correlationId ? ` [${item.correlationId}]` : ""}</code><button type="button" onClick={()=>attachIncidentEvidence(sessionId,item.evidenceId).then(()=>setError("Evidence attached to notebook.")).catch(e=>setError(e.userMessage||"Could not attach evidence."))}>Attach</button></div>)}
+            {!visibleEvidence.length && <code>No evidence matches the current filters.</code>}
           </div>
           <div className="incident-evidence-summary">
             <strong>Recent change</strong>
-            <p>Worker Redis configuration updated 18 minutes ago.</p>
+            <p>{recentChange?.message||"No configuration change recorded."}</p>
           </div>
         </aside>
       </main>
@@ -114,9 +143,6 @@ WORKER_CONCURRENCY=4`}</code></pre>
             <button type="button" onClick={abandon}>Abandon session</button>
           )}
           <button type="button" onClick={reset} disabled={!runtime || resetting}>{resetting ? "Resetting…" : "Reset runtime"}</button>
-          <button disabled>Apply mitigation</button>
-          <button disabled>Run verification</button>
-          <button disabled>Submit report</button>
         </div>
       </footer>
     </div>

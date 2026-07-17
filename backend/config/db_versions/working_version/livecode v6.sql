@@ -354,7 +354,11 @@ INSERT INTO `schema_migrations` (`migration_id`, `checksum`, `execution_ms`, `st
 ('production_v30_submission_attempt_integrity.sql', 'fb17aa3b9f0c8f197efa96f6b88fe54b2a6fc1855ad64ecd4bd7543547cc4053', 0, 'applied'),
 ('production_v31_scenario_domain.sql', 'adaf8766585655910480da3b8a23fd104b302c4272dd042947e2e1d06b6ae8c8', 0, 'applied'),
 ('production_v32_incident_lifecycle.sql', 'bb7bca25de8ea03ec79adbfbd92649a55e3494d4341b9baed6522fe84c7ac2ad', 0, 'applied'),
-('production_v33_scenario_runtime.sql', '5d70349fadc7344aeabd127af3a54756aa46478320d89436f082e04e8533373c', 0, 'applied');
+('production_v33_scenario_runtime.sql', '5d70349fadc7344aeabd127af3a54756aa46478320d89436f082e04e8533373c', 0, 'applied'),
+('production_v34_runtime_evidence.sql', '8b276ab40c5f472ffc0c6e340776b5bde3bdf197e307e7ed3772bfb4320b77f3', 0, 'applied'),
+('production_v35_learner_incident_workflow.sql', '686572c45884367e4f86eff885bcd4d929b4a6866f163be09a9151dcaafd4b19', 0, 'applied'),
+('production_v36_worker_queue_hints.sql', 'b6a51ffa73bd297fa3249a9b3acc26c22e7c2e114f5274fda2404e4189bdb07b', 0, 'applied'),
+('production_v37_recovery_stability.sql', '6a13bff9d4199e92949d4e4ea63c402d1a840058fb075a621d012f917ad98963', 0, 'applied');
 
 
 -- ============================================
@@ -1106,6 +1110,87 @@ CREATE TABLE IF NOT EXISTS `scenario_runtime_jobs` (
   CONSTRAINT `fk_runtime_job_runtime` FOREIGN KEY (`scenario_runtime_id`) REFERENCES `scenario_runtimes` (`scenario_runtime_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `scenario_runtime_evidence` (
+  `evidence_id` bigint unsigned NOT NULL AUTO_INCREMENT, `scenario_runtime_id` bigint unsigned NOT NULL,
+  `category` enum('log','health','metric','configuration','deployment','system_event') NOT NULL,
+  `source` varchar(80) NOT NULL, `severity` enum('debug','info','warning','error','critical') NOT NULL DEFAULT 'info',
+  `message` varchar(1000) NOT NULL, `correlation_id` varchar(100) DEFAULT NULL, `metadata` json DEFAULT NULL,
+  `occurred_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`evidence_id`), KEY `idx_runtime_evidence_replay` (`scenario_runtime_id`,`evidence_id`),
+  KEY `idx_runtime_evidence_filter` (`scenario_runtime_id`,`category`,`source`,`severity`,`evidence_id`),
+  KEY `idx_runtime_evidence_correlation` (`scenario_runtime_id`,`correlation_id`),
+  CONSTRAINT `fk_runtime_evidence_runtime` FOREIGN KEY (`scenario_runtime_id`) REFERENCES `scenario_runtimes` (`scenario_runtime_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `incident_actions` (
+  `incident_action_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL, `user_id` int NOT NULL,
+  `action_type` varchar(60) NOT NULL, `target` varchar(120) DEFAULT NULL, `request_payload` json DEFAULT NULL,
+  `result_payload` json DEFAULT NULL, `mutation` tinyint(1) NOT NULL DEFAULT 0, `status` enum('succeeded','rejected','failed') NOT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), PRIMARY KEY (`incident_action_id`),
+  KEY `idx_incident_actions_timeline` (`incident_session_id`,`incident_action_id`),
+  CONSTRAINT `fk_incident_actions_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_incident_actions_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_hypotheses` (
+  `hypothesis_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL,
+  `statement` varchar(1000) NOT NULL, `status` enum('proposed','supported','rejected','confirmed') NOT NULL DEFAULT 'proposed',
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), `updated_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`hypothesis_id`), KEY `idx_hypotheses_session` (`incident_session_id`,`hypothesis_id`),
+  CONSTRAINT `fk_hypotheses_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_notes` (
+  `note_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL, `body` text NOT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), `updated_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`note_id`), KEY `idx_notes_session` (`incident_session_id`,`note_id`),
+  CONSTRAINT `fk_notes_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_evidence_attachments` (
+  `incident_session_id` bigint unsigned NOT NULL, `evidence_id` bigint unsigned NOT NULL, `annotation` varchar(500) DEFAULT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), PRIMARY KEY (`incident_session_id`,`evidence_id`),
+  CONSTRAINT `fk_attachment_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_attachment_evidence` FOREIGN KEY (`evidence_id`) REFERENCES `scenario_runtime_evidence` (`evidence_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_hint_usage` (
+  `hint_usage_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL,
+  `scenario_hint_id` int unsigned NOT NULL, `used_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`hint_usage_id`), UNIQUE KEY `uq_incident_hint` (`incident_session_id`,`scenario_hint_id`),
+  CONSTRAINT `fk_hint_usage_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_hint_usage_hint` FOREIGN KEY (`scenario_hint_id`) REFERENCES `scenario_hints` (`scenario_hint_id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_verifications` (
+  `verification_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL,
+  `idempotency_key` varchar(100) NOT NULL, `status` enum('observing','passed','failed') NOT NULL, `checks` json NOT NULL,
+  `observation_started_at` datetime(3) DEFAULT NULL, `completed_at` datetime(3) DEFAULT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), PRIMARY KEY (`verification_id`),
+  UNIQUE KEY `uq_incident_verification_key` (`incident_session_id`,`idempotency_key`),
+  CONSTRAINT `fk_verification_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_reports` (
+  `incident_report_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL,
+  `impact` text NOT NULL, `symptoms` text NOT NULL, `root_cause` text NOT NULL, `evidence_summary` text NOT NULL,
+  `mitigation` text NOT NULL, `prevention` text NOT NULL, `follow_up` text, `submitted_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`incident_report_id`), UNIQUE KEY `uq_incident_report_session` (`incident_session_id`),
+  CONSTRAINT `fk_report_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `incident_evaluations` (
+  `incident_evaluation_id` bigint unsigned NOT NULL AUTO_INCREMENT, `incident_session_id` bigint unsigned NOT NULL,
+  `diagnosis_score` tinyint unsigned NOT NULL, `evidence_score` tinyint unsigned NOT NULL, `safety_score` tinyint unsigned NOT NULL,
+  `verification_score` tinyint unsigned NOT NULL, `communication_score` tinyint unsigned NOT NULL, `overall_score` tinyint unsigned NOT NULL,
+  `summary` text NOT NULL, `feedback` json NOT NULL, `evaluated_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`incident_evaluation_id`), UNIQUE KEY `uq_incident_evaluation_session` (`incident_session_id`),
+  CONSTRAINT `fk_evaluation_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS `competency_evidence` (
+  `competency_evidence_id` bigint unsigned NOT NULL AUTO_INCREMENT, `user_id` int NOT NULL,
+  `incident_session_id` bigint unsigned NOT NULL, `competency_id` int unsigned NOT NULL, `score` tinyint unsigned NOT NULL,
+  `evidence_summary` varchar(500) NOT NULL, `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`competency_evidence_id`), UNIQUE KEY `uq_competency_session` (`incident_session_id`,`competency_id`),
+  KEY `idx_competency_user` (`user_id`,`competency_id`,`created_at`),
+  CONSTRAINT `fk_competency_evidence_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_competency_evidence_session` FOREIGN KEY (`incident_session_id`) REFERENCES `incident_sessions` (`incident_session_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_competency_evidence_competency` FOREIGN KEY (`competency_id`) REFERENCES `competencies` (`competency_id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 INSERT INTO `competencies` (`competency_key`,`name`,`description`) VALUES
 ('log-investigation','Log investigation','Use structured logs and timestamps to isolate failures.'),
 ('queue-diagnosis','Queue diagnosis','Understand asynchronous work, backlogs, retries, and worker health.'),
@@ -1129,3 +1214,7 @@ WHERE `competency_key` IN ('log-investigation','queue-diagnosis','configuration-
 INSERT IGNORE INTO `scenario_services` (`scenario_version_id`,`service_key`,`display_name`,`service_type`,`display_order`) VALUES
 (@worker_version_id,'orders-api','Orders API','api',1),(@worker_version_id,'order-worker','Order Worker','worker',2),
 (@worker_version_id,'redis-primary','Redis Primary','queue',3),(@worker_version_id,'mysql','MySQL','database',4);
+INSERT IGNORE INTO `scenario_hints` (`scenario_version_id`,`hint_order`,`title`,`body`) VALUES
+(@worker_version_id,1,'Separate intake from processing','Compare the API health with the background worker and queue depth.'),
+(@worker_version_id,2,'Inspect the connection endpoint','Compare the worker Redis port with the Redis service port.'),
+(@worker_version_id,3,'Recovery requires a restart','After correcting the worker configuration, restart the worker and verify the queue drains.');

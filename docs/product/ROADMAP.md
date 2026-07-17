@@ -34,12 +34,12 @@ record a decision when the change is architecturally significant.
 | 2 | Scenario domain foundation | Complete | Persisted scenarios and incident sessions |
 | 3 | Incident-session lifecycle | Complete | Authoritative, resumable session state machine |
 | 4 | First scenario runtime | Complete | Reproducible, session-isolated Worker Queue Outage runtime |
-| 5 | Evidence and observability | Next | Live logs, health, queue state, and system events |
-| 6 | Controlled engineering workspace | Planned | Safe configuration, terminal, query, and service actions |
-| 7 | Investigation notebook | Planned | Recorded hypotheses, evidence, notes, and timeline |
-| 8 | Recovery verification | Planned | Observable and hidden assertions prove safe recovery |
-| 9 | Resolution report and evaluation | Planned | Complete incident evaluated with explainable feedback |
-| 10 | Competency progression | Planned | Evidence-backed learner skill profile and recommendations |
+| 5 | Evidence and observability | Complete | Live logs, health, queue state, and system events |
+| 6 | Controlled engineering workspace | Complete | Safe configuration, command, query, and service actions |
+| 7 | Investigation notebook | Complete | Recorded hypotheses, evidence, notes, and timeline |
+| 8 | Recovery verification | Complete | Observable and hidden assertions prove safe recovery |
+| 9 | Resolution report and evaluation | Complete | Complete incident evaluated with explainable feedback |
+| 10 | Competency progression | Complete | Evidence-backed learner skill profile and recommendations |
 | 11 | Scenario administration | Planned | Versioned scenario authoring, validation, and publishing |
 | 12 | Retire inherited competition domains | Planned | Systems Arena-only product and codebase |
 | 13 | Security and isolation hardening | Planned | Safe execution of untrusted learner actions |
@@ -240,7 +240,7 @@ Provision a reproducible, genuinely failing Worker Queue Outage environment.
 
 ## Phase 5 — Evidence and observability
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
@@ -272,7 +272,7 @@ Make the incident workspace reflect real runtime state and evidence.
 
 ## Phase 6 — Controlled engineering workspace
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
@@ -306,7 +306,7 @@ Allow learners to investigate and change the scenario safely.
 
 ## Phase 7 — Investigation notebook
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
@@ -338,7 +338,7 @@ Record the learner’s reasoning as part of the training experience.
 
 ## Phase 8 — Recovery verification
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
@@ -372,7 +372,7 @@ healthy momentarily.
 
 ## Phase 9 — Resolution report and evaluation
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
@@ -406,7 +406,7 @@ explainable evaluation.
 
 ## Phase 10 — Competency progression
 
-Status: Planned
+Status: Complete
 
 ### Objective
 
